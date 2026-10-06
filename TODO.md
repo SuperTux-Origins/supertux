@@ -41,7 +41,7 @@ adapted from Pingus and Windstille.
 - [x] Player state in registry components, logic in PlayerSystems.
 - [x] Sprite-less areas; triggers, climbable, wind and invisible walls
       are archetypes (text-area, unused, stays on TriggerBase).
-- [ ] scriptedobject, spotlight.
+- [x] scriptedobject, spotlight.
 - [ ] Batch behaviors into system passes over component views (needs
       reviewed re-baselining; update order changes).
 - [ ] Maintainer review of objects no shipped level places (walking_candle,

@@ -1,0 +1,10 @@
+; A sprite object driven by level scripts (ScriptedObject API). Levels
+; set name, sprite, solid, physic-enabled, visible, hit-script and layer.
+(supertux-archetype
+  (name "scriptedobject")
+  (base "object")
+  (properties
+    (sprite "images/objects/bonus_block/brick.sprite")
+    (colgroup "moving-static"))
+  (components
+    (scripted-object)))

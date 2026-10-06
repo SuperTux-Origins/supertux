@@ -16,7 +16,9 @@
 
 #include "scripting/spotlight.hpp"
 
-#include "object/spotlight.hpp"
+#include "ecs/registry.hpp"
+#include "ecs/scripted_behaviors.hpp"
+#include "object/archetype_object.hpp"
 
 namespace scripting {
 
@@ -24,70 +26,70 @@ void
 Spotlight::set_direction(std::string direction)
 {
   SCRIPT_GUARD_VOID;
-  object.set_direction(::Spotlight::Direction_from_string(direction));
+  ecs::get<::Spotlight>(object.get_entity()).direction = spotlight::direction_from_string(direction);
 }
 
 void
 Spotlight::set_speed(float speed)
 {
   SCRIPT_GUARD_VOID;
-  object.set_speed(speed);
+  ecs::get<::Spotlight>(object.get_entity()).speed = speed;
 }
 
 void
 Spotlight::fade_speed(float speed, float time)
 {
   SCRIPT_GUARD_VOID;
-  object.ease_speed(time, speed);
+  spotlight::ease_speed(object, time, speed);
 }
 
 void
 Spotlight::ease_speed(float speed, float time, std::string easing)
 {
   SCRIPT_GUARD_VOID;
-  object.ease_speed(time, speed, EasingMode_from_string(easing));
+  spotlight::ease_speed(object, time, speed, EasingMode_from_string(easing));
 }
 
 void
 Spotlight::set_angle(float angle)
 {
   SCRIPT_GUARD_VOID;
-  object.set_angle(angle);
+  ecs::get<::Spotlight>(object.get_entity()).angle = angle;
 }
 
 void
 Spotlight::fade_angle(float angle, float time)
 {
   SCRIPT_GUARD_VOID;
-  object.ease_angle(time, angle);
+  spotlight::ease_angle(object, time, angle);
 }
 
 void
 Spotlight::ease_angle(float angle, float time, std::string easing)
 {
   SCRIPT_GUARD_VOID;
-  object.ease_angle(time, angle, EasingMode_from_string(easing));
+  spotlight::ease_angle(object, time, angle, EasingMode_from_string(easing));
 }
 
 void
 Spotlight::set_color_rgba(float r, float g, float b, float a)
 {
   SCRIPT_GUARD_VOID;
-  object.set_color(Color(r, g, b, a));
+  ecs::get<::Spotlight>(object.get_entity()).color = Color(r, g, b, a);
 }
 
 void
 Spotlight::fade_color_rgba(float r, float g, float b, float a, float time)
 {
   SCRIPT_GUARD_VOID;
-  object.ease_color(time, Color(r, g, b, a));
+  spotlight::ease_color(object, time, Color(r, g, b, a));
 }
 
 void
 Spotlight::ease_color_rgba(float r, float g, float b, float a, float time, std::string easing)
 {
   SCRIPT_GUARD_VOID;
-  object.ease_color(time, Color(r, g, b, a), EasingMode_from_string(easing));
+  spotlight::ease_color(object, time, Color(r, g, b, a), EasingMode_from_string(easing));
 }
 
 

@@ -21,6 +21,7 @@
 #include "ecs/area_behaviors.hpp"
 #include "ecs/badguy_behaviors.hpp"
 #include "ecs/object_behaviors.hpp"
+#include "ecs/scripted_behaviors.hpp"
 #include "ecs/registry.hpp"
 #include "util/file_system.hpp"
 #include "util/log.hpp"
@@ -145,6 +146,10 @@ std::map<std::string, ComponentType> const& component_types()
     { "secret-area", object_component_type<SecretArea>() },
     { "sequence-trigger", object_component_type<SequenceTrigger>() },
     { "wind", object_component_type<Wind>() },
+
+    // scripted scenery
+    { "scripted-object", object_component_type<ScriptedObject>() },
+    { "spotlight", object_component_type<Spotlight>() },
   };
   return types;
 }

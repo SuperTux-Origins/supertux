@@ -1,0 +1,9 @@
+; A rotating spotlight, drawn from its own sprites. Levels set angle,
+; speed, r-direction, color and layer. Scriptable as a Spotlight.
+(supertux-archetype
+  (name "spotlight")
+  (base "object")
+  (properties
+    (colgroup "disabled"))
+  (components
+    (spotlight)))

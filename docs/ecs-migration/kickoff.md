@@ -33,6 +33,9 @@ disagree with this section, this section is current.
   switches, climbables, script, secret-area and sequence triggers,
   wind and invisible walls are archetypes; the player references the
   climbable it climbs by entity.
+- **Scripted scenery:** scriptedobject and spotlight are archetypes
+  (`src/ecs/scripted_behaviors.cpp`); their scripting wrappers work on
+  the components.
 - **Player:** its state lives in registry components
   (`src/ecs/player_components.hpp`: swim, wall jump, jump, life,
   movement, appearance), and its per-frame, input and drawing logic in
@@ -44,7 +47,6 @@ disagree with this section, this section is current.
   concrete classes; dispenser, ghost tree and willowisp links are
   entities or UIDs, not raw pointers.
 - **Not migrated yet:**
-  - Scripted scenery used by few levels: scriptedobject, spotlight.
   - Level infrastructure that has no gameplay behavior (camera,
     backgrounds, gradients, decals, particle systems, music).
   - Objects no shipped level places; see the checklist. Some are still

@@ -73,6 +73,7 @@ public:
   using MovingSprite::set_action;
   using MovingObject::m_col;
   using MovingObject::set_group;
+  using GameObject::m_fade_helpers;
 
 protected:
   /** For hand-written subclasses that add their behaviors in code */

@@ -145,3 +145,8 @@ touch, lose-touch and activate (up pressed) events to the behaviors'
 - [x] sequencetrigger — `data/archetypes/sequencetrigger.archetype` (level end in 1 targeted run)
 - [x] wind — `data/archetypes/wind.archetype` (2 targeted runs; scriptable as before)
 - [ ] text-area — kept on `TriggerBase`: no shipped level places it
+
+## Scripted scenery
+
+- [x] scriptedobject — `data/archetypes/scriptedobject.archetype` (castle_of_nolok, yeti_cutscene, tower_of_ghosts runs; scriptable as before)
+- [x] spotlight — `data/archetypes/spotlight.archetype` (sprite-less, colgroup disabled; draws its own sprites; script fades point into the component, which is pointer-stable)

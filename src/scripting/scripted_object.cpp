@@ -16,7 +16,11 @@
 
 #include "scripting/scripted_object.hpp"
 
-#include "object/scripted_object.hpp"
+#include "ecs/registry.hpp"
+#include "ecs/scripted_behaviors.hpp"
+#include "object/archetype_object.hpp"
+#include "sprite/sprite.hpp"
+#include "supertux/physic.hpp"
 
 namespace scripting {
 
@@ -24,7 +28,7 @@ void
 ScriptedObject::set_action(std::string const& animation)
 {
   SCRIPT_GUARD_VOID;
-  object.set_action(animation);
+  object.m_sprite->set_action(animation);
 }
 
 std::string
@@ -38,7 +42,7 @@ void
 ScriptedObject::move(float x, float y)
 {
   SCRIPT_GUARD_VOID;
-  object.move(x, y);
+  object.m_col.m_bbox.move(Vector(x, y));
 }
 
 void
@@ -52,77 +56,77 @@ float
 ScriptedObject::get_pos_x() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.get_pos_x();
+  return object.get_pos().x;
 }
 
 float
 ScriptedObject::get_pos_y() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.get_pos_y();
+  return object.get_pos().y;
 }
 
 void
 ScriptedObject::set_velocity(float x, float y)
 {
   SCRIPT_GUARD_VOID;
-  object.set_velocity(x, y);
+  scripted_object::set_velocity(object, Vector(x, y));
 }
 
 float
 ScriptedObject::get_velocity_x() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.get_velocity_x();
+  return ecs::get<Physic>(object.get_entity()).get_velocity_x();
 }
 
 float
 ScriptedObject::get_velocity_y() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.get_velocity_y();
+  return ecs::get<Physic>(object.get_entity()).get_velocity_y();
 }
 
 void
 ScriptedObject::enable_gravity(bool f)
 {
   SCRIPT_GUARD_VOID;
-  object.enable_gravity(f);
+  ecs::get<Physic>(object.get_entity()).enable_gravity(f);
 }
 
 bool
 ScriptedObject::gravity_enabled() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.gravity_enabled();
+  return ecs::get<Physic>(object.get_entity()).gravity_enabled();
 }
 
 void
 ScriptedObject::set_visible(bool visible)
 {
   SCRIPT_GUARD_VOID;
-  object.set_visible(visible);
+  ecs::get<::ScriptedObject>(object.get_entity()).visible = visible;
 }
 
 bool
 ScriptedObject::is_visible() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.is_visible();
+  return ecs::get<::ScriptedObject>(object.get_entity()).visible;
 }
 
 void
 ScriptedObject::set_solid(bool solid)
 {
   SCRIPT_GUARD_VOID;
-  return object.set_solid(solid);
+  scripted_object::set_solid(object, solid);
 }
 
 bool
 ScriptedObject::is_solid() const
 {
   SCRIPT_GUARD_DEFAULT;
-  return object.is_solid();
+  return ecs::get<::ScriptedObject>(object.get_entity()).solid;
 }
 
 std::string

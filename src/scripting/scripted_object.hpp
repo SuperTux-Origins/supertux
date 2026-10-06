@@ -22,14 +22,14 @@
 
 #include "scripting/game_object.hpp"
 
-class ScriptedObject;
+class ArchetypeObject;
 #endif
 
 namespace scripting {
 
 class ScriptedObject final
 #ifndef SCRIPTING_API
-  : public GameObject<::ScriptedObject>
+  : public GameObject<::ArchetypeObject>
 #endif
 {
 #ifndef SCRIPTING_API

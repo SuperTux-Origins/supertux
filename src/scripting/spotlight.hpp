@@ -22,18 +22,18 @@
 
 #include "scripting/game_object.hpp"
 
-class Spotlight;
+class ArchetypeObject;
 #endif
 
 namespace scripting {
 
 class Spotlight final
 #ifndef SCRIPTING_API
-  : public GameObject<::Spotlight>
+  : public GameObject<::ArchetypeObject>
 #endif
 {
 #ifndef SCRIPTING_API
-private:
+public:
   using GameObject::GameObject;
 
 private:
