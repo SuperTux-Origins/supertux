@@ -42,8 +42,11 @@ adapted from Pingus and Windstille.
 - [x] Sprite-less areas; triggers, climbable, wind and invisible walls
       are archetypes (text-area, unused, stays on TriggerBase).
 - [x] scriptedobject, spotlight.
-- [ ] Batch behaviors into system passes over component views (needs
-      reviewed re-baselining; update order changes).
+- [~] Batch behaviors into system passes over component views:
+      `ecs::update_systems()` runs doors, switches, wind and spotlights.
+      Badguys, platforms, carryables and the player still update per
+      object (moving them changes the update order; needs reviewed
+      re-baselining).
 - [ ] Maintainer review of objects no shipped level places (walking_candle,
       rcrystallo, scrystallo, plant, totem, angrystone, fish-swimming,
       fish-chasing, fish-harmless, kamikazesnowball, kugelblitz, ...);

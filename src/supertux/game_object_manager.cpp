@@ -19,6 +19,7 @@
 
 #include "ecs/object_ref.hpp"
 #include "ecs/registry.hpp"
+#include "ecs/systems.hpp"
 
 
 #include "object/tilemap.hpp"
@@ -146,6 +147,8 @@ GameObjectManager::update(float dt_sec)
 
     object->update(dt_sec);
   }
+
+  ecs::update_systems(*this, dt_sec);
 }
 
 void
@@ -258,11 +261,14 @@ GameObjectManager::this_before_object_add(GameObject& object)
   { // by_type_index
     m_objects_by_type_index[std::type_index(typeid(object))].push_back(&object);
   }
+
+  ecs::registry().emplace_or_replace<ecs::InManager>(object.get_entity(), this);
 }
 
 void
 GameObjectManager::this_before_object_remove(GameObject& object)
 {
+  ecs::registry().remove<ecs::InManager>(object.get_entity());
 
   { // by_name
     std::string const& name = object.get_name();

@@ -39,6 +39,20 @@ void activate(GameObject& object, Player& player);
 
 } // namespace trigger
 
+class GameObjectManager;
+
+/** System passes, see ecs::update_systems() */
+namespace area_systems {
+
+/** Open and close doors */
+void update_doors(GameObjectManager const& manager, float dt_sec);
+/** Animate switches and run their scripts */
+void update_switches(GameObjectManager const& manager, float dt_sec);
+/** Emit wind particles */
+void update_winds(GameObjectManager const& manager, float dt_sec);
+
+} // namespace area_systems
+
 namespace wind {
 
 void start(ArchetypeObject& self);

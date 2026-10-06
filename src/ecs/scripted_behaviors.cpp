@@ -18,6 +18,7 @@
 #include <stdexcept>
 
 #include "ecs/registry.hpp"
+#include "ecs/systems.hpp"
 #include "math/random.hpp"
 #include "object/archetype_object.hpp"
 #include "object/player.hpp"
@@ -121,12 +122,11 @@ void spotlight_construct(ArchetypeObject& self)
   spot.lightcone.value = SpriteManager::current()->create("images/objects/spotlight/lightcone.sprite");
 }
 
-void spotlight_update(ArchetypeObject& self, float dt_sec)
+void spotlight_update(ArchetypeObject& self, Spotlight& spot, float dt_sec)
 {
   // run the script fades
   self.GameObject::update(dt_sec);
 
-  Spotlight& spot = ecs::get<Spotlight>(self.get_entity());
   switch (spot.direction)
   {
     case Spotlight::Direction::CLOCKWISE:
@@ -200,6 +200,17 @@ void set_velocity(ArchetypeObject& self, Vector const& velocity)
 
 } // namespace scripted_object
 
+namespace scripted_systems {
+
+void update_spotlights(GameObjectManager const& manager, float dt_sec)
+{
+  ecs::each<Spotlight>(manager, [dt_sec](GameObject& object, Spotlight& spot) {
+    spotlight_update(static_cast<ArchetypeObject&>(object), spot, dt_sec);
+  });
+}
+
+} // namespace scripted_systems
+
 namespace spotlight {
 
 Spotlight::Direction direction_from_string(std::string const& text)
@@ -257,7 +268,6 @@ ObjectBehavior const& object_behavior_of<Spotlight>()
     .construct = &spotlight_construct,
     .expose = &spotlight_expose,
     .unexpose = &spotlight_unexpose,
-    .update = &spotlight_update,
     .draw = &spotlight_draw,
   };
   return behavior;

@@ -21,7 +21,7 @@
 
 #include "ecs/runtime_state.hpp"
 #include "math/vector.hpp"
-#include "sprite/sprite_ptr.hpp"
+#include "sprite/sprite.hpp"
 #include "util/reader.hpp"
 #include "util/reader_mapping.hpp"
 #include "video/color.hpp"

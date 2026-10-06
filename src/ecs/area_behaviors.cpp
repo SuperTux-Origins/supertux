@@ -23,6 +23,7 @@
 #include "control/controller.hpp"
 #include "ecs/object_behaviors.hpp"
 #include "ecs/registry.hpp"
+#include "ecs/systems.hpp"
 #include "math/random.hpp"
 #include "object/archetype_object.hpp"
 #include "object/particles.hpp"
@@ -102,9 +103,8 @@ void door_construct(ArchetypeObject& self)
   SoundManager::current()->preload(DOOR_SOUND);
 }
 
-void door_update(ArchetypeObject& self, float /*dt_sec*/)
+void door_update(ArchetypeObject& self, Door& door)
 {
-  Door& door = ecs::get<Door>(self.get_entity());
   switch (door.state) {
     case Door::State::CLOSED:
       break;
@@ -181,9 +181,8 @@ void switch_run_script(ArchetypeObject& self, std::string const& script)
   Sector::get().run_script(script, location.str());
 }
 
-void switch_update(ArchetypeObject& self, float /*dt_sec*/)
+void switch_update(ArchetypeObject& self, Switch& sw)
 {
-  Switch& sw = ecs::get<Switch>(self.get_entity());
   switch (sw.state) {
     case Switch::State::OFF:
       break;
@@ -461,9 +460,8 @@ void sequence_trigger_draw(ArchetypeObject& self, DrawingContext& context)
 
 // Wind ---------------------------------------------------------------
 
-void wind_update(ArchetypeObject& self, float dt_sec)
+void wind_update(ArchetypeObject& self, Wind& wind, float dt_sec)
 {
-  Wind& wind = ecs::get<Wind>(self.get_entity());
   wind.dt_sec = dt_sec;
 
   if (!wind.blowing) return;
@@ -585,6 +583,31 @@ void activate(GameObject& object, Player& player)
 
 } // namespace trigger
 
+namespace area_systems {
+
+void update_doors(GameObjectManager const& manager, float /*dt_sec*/)
+{
+  ecs::each<Door>(manager, [](GameObject& object, Door& door) {
+    door_update(static_cast<ArchetypeObject&>(object), door);
+  });
+}
+
+void update_switches(GameObjectManager const& manager, float /*dt_sec*/)
+{
+  ecs::each<Switch>(manager, [](GameObject& object, Switch& sw) {
+    switch_update(static_cast<ArchetypeObject&>(object), sw);
+  });
+}
+
+void update_winds(GameObjectManager const& manager, float dt_sec)
+{
+  ecs::each<Wind>(manager, [dt_sec](GameObject& object, Wind& wind) {
+    wind_update(static_cast<ArchetypeObject&>(object), wind, dt_sec);
+  });
+}
+
+} // namespace area_systems
+
 namespace wind {
 
 void start(ArchetypeObject& self)
@@ -614,7 +637,6 @@ ObjectBehavior const& object_behavior_of<Door>()
 {
   static ObjectBehavior const behavior = {
     .construct = &door_construct,
-    .update = &door_update,
     .collision = &door_collision,
     .trigger = &door_trigger,
   };
@@ -626,7 +648,6 @@ ObjectBehavior const& object_behavior_of<Switch>()
 {
   static ObjectBehavior const behavior = {
     .construct = &switch_construct,
-    .update = &switch_update,
     .trigger = &switch_trigger,
   };
   return behavior;
@@ -682,7 +703,6 @@ ObjectBehavior const& object_behavior_of<Wind>()
   static ObjectBehavior const behavior = {
     .expose = &wind_expose,
     .unexpose = &wind_unexpose,
-    .update = &wind_update,
     .collision = &wind_collision,
   };
   return behavior;

@@ -52,9 +52,15 @@ disagree with this section, this section is current.
   - Objects no shipped level places; see the checklist. Some are still
     dispensed by shipped levels (kamikazesnowball, leafshot), so check
     those before removing them.
-- **Updates still run per object** in `GameObjectManager` order. Batching
-  behaviors into real system passes over component views is a separate,
-  explicitly re-baselined step.
+- **System passes:** `GameObjectManager::update()` runs
+  `ecs::update_systems()` (`src/ecs/systems.cpp`) after the objects'
+  own updates. Systems iterate component views with `ecs::each<T...>()`,
+  limited to the manager's entities by the `InManager` component (the
+  registry is global and inactive sectors keep their entities). Doors,
+  switches, wind and spotlights update there. All other behaviors still
+  run per object in `GameObjectManager` order, because badguys, the
+  player and the objects they ride or carry depend on that order;
+  moving them changes gameplay and needs a reviewed re-baseline.
 - **Verification:** the golden suite (152 runs, `tests/golden/`) has been
   identical across every migration except for new sprite action tags:
   the torch, door and switch dumps gained one when these became sprite

@@ -23,6 +23,16 @@
 template<> ObjectBehavior const& object_behavior_of<ScriptedObject>();
 template<> ObjectBehavior const& object_behavior_of<Spotlight>();
 
+class GameObjectManager;
+
+/** System passes, see ecs::update_systems() */
+namespace scripted_systems {
+
+/** Rotate spotlights and run their script fades */
+void update_spotlights(GameObjectManager const& manager, float dt_sec);
+
+} // namespace scripted_systems
+
 namespace scripted_object {
 
 void set_solid(ArchetypeObject& self, bool solid);
