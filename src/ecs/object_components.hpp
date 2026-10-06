@@ -552,9 +552,7 @@ struct PushButton
 
 inline void read_component(ReaderMapping const& mapping, PushButton& button)
 {
-  if (!mapping.read("script", button.script)) {
-    log_warning("No script set for pushbutton.");
-  }
+  mapping.read("script", button.script);
   mapping.read("upside-down", button.upside_down);
 }
 

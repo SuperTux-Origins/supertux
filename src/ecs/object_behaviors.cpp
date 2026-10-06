@@ -3780,6 +3780,9 @@ const std::string BUTTON_SOUND = "sounds/switch.ogg";
 
 void pushbutton_construct(ArchetypeObject& self)
 {
+  if (ecs::get<PushButton>(self.get_entity()).script.empty()) {
+    log_warning("No script set for pushbutton.");
+  }
   SoundManager::current()->preload(BUTTON_SOUND);
   self.set_action("off", -1);
   self.m_col.m_bbox.set_size(self.m_sprite->get_current_hitbox_width(), self.m_sprite->get_current_hitbox_height());
