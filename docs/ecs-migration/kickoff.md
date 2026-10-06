@@ -4,7 +4,7 @@ Companion to `plan.md` (long-range target architecture) and `audit.md`
 (verified facts). This file changes the plan's **ordering** based on the
 audit, and lists the concrete first commits.
 
-## Current state (2026-10-04)
+## Current state (2026-10-06)
 
 The step sections below record how the migration started; where they
 disagree with this section, this section is current.
@@ -26,6 +26,13 @@ disagree with this section, this section is current.
   (`src/ecs/object_behaviors.cpp`): blocks, bonus blocks, platforms,
   coins, powerups, crushers, rocks and trampolines, candles, torches,
   pushbuttons, ispies. `Lantern` is a code-built `PortableObject`.
+- **Areas and triggers:** an object archetype without a sprite is a
+  sprite-less area sized by the level object (see `MovingSprite`).
+  The `trigger` component sends touch, lose-touch and activate events
+  to `trigger` handlers (`src/ecs/area_behaviors.cpp`). Doors,
+  switches, climbables, script, secret-area and sequence triggers,
+  wind and invisible walls are archetypes; the player references the
+  climbable it climbs by entity.
 - **Player:** its state lives in registry components
   (`src/ecs/player_components.hpp`: swim, wall jump, jump, life,
   movement, appearance), and its per-frame, input and drawing logic in
@@ -37,10 +44,6 @@ disagree with this section, this section is current.
   concrete classes; dispenser, ghost tree and willowisp links are
   entities or UIDs, not raw pointers.
 - **Not migrated yet:**
-  - Sprite-less areas: triggers (door, switch, climbable, script,
-    secret-area and sequence triggers), wind, invisible walls. They
-    need a sprite-less "area" shell; triggers are entangled with Player
-    (`start_climbing(Climbable&)`, remove listeners).
   - Scripted scenery used by few levels: scriptedobject, spotlight.
   - Level infrastructure that has no gameplay behavior (camera,
     backgrounds, gradients, decals, particle systems, music).
@@ -50,10 +53,11 @@ disagree with this section, this section is current.
 - **Updates still run per object** in `GameObjectManager` order. Batching
   behaviors into real system passes over component views is a separate,
   explicitly re-baselined step.
-- **Verification:** the golden suite (144 runs, `tests/golden/`) has been
-  identical across every migration except the torch dumps. Those gained
-  a sprite action tag when the torch became a sprite object and were
-  re-baselined.
+- **Verification:** the golden suite (152 runs, `tests/golden/`) has been
+  identical across every migration except for new sprite action tags:
+  the torch, door and switch dumps gained one when these became sprite
+  objects, and were re-baselined after checking that nothing else
+  changed.
 
 ## What changes vs. plan.md
 

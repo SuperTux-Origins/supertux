@@ -30,6 +30,13 @@ class Player;
 class DrawingContext;
 class GameObject;
 
+/** Events a Trigger component sends to its object's trigger handlers */
+enum class TriggerEvent {
+  TOUCH,     /**< a player came into contact */
+  LOSETOUCH, /**< a player lost contact */
+  ACTIVATE   /**< a player in contact pressed up */
+};
+
 /** Handlers that give a component behavior on an ArchetypeObject, the
     generic shell for non-badguy objects (see BadGuyBehavior for the
     dispatch rules). "all" handlers run for every behavior in archetype
@@ -43,6 +50,8 @@ struct ObjectBehavior
   void (*construct)(ArchetypeObject& self) = nullptr;
   /** all: the sector is complete, named objects can be resolved */
   void (*finish_construction)(ArchetypeObject& self) = nullptr;
+  /** all: the object is destroyed, its components still exist */
+  void (*destroy)(ArchetypeObject& self) = nullptr;
   /** all: register a scripting wrapper if the object has a name */
   void (*expose)(ArchetypeObject& self, HSQUIRRELVM vm, SQInteger table_idx) = nullptr;
   void (*unexpose)(ArchetypeObject& self, HSQUIRRELVM vm, SQInteger table_idx) = nullptr;
@@ -58,6 +67,8 @@ struct ObjectBehavior
   void (*collision_solid)(ArchetypeObject& self, CollisionHit const& hit) = nullptr;
   /** first, default: true */
   bool (*collides)(ArchetypeObject const& self, GameObject& other, CollisionHit const& hit) = nullptr;
+  /** all: an event from the object's Trigger component */
+  void (*trigger)(ArchetypeObject& self, Player& player, TriggerEvent event) = nullptr;
   /** first, default: nothing; e.g. a block hit by the player */
   void (*hit)(ArchetypeObject& self, Player& player) = nullptr;
   /** first, only for PortableObject (base "portable"), default: the

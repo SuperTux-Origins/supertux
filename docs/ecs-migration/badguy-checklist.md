@@ -109,7 +109,7 @@ Non-badguy objects use the same pattern: `ArchetypeObject` (base
 - [x] weak_block — `data/archetypes/weak_block.archetype` (not exercised: needs fire or explosions)
 - [x] magicblock — `data/archetypes/magicblock.archetype` (solid/normal switching verified via group+action dump)
 - [x] firefly (checkpoint) — `data/archetypes/firefly.archetype` (ringing not exercised)
-- [ ] invisible_wall — kept: sprite-less static collider without behavior (level geometry)
+- [x] invisible_wall — `data/archetypes/invisible_wall.archetype` (sprite-less area, colgroup static, no components)
 - [x] bonusblock — `data/archetypes/bonusblock.archetype` (block + bonus-block components; hit in 14 golden runs)
 - [x] brick, heavy-brick — `data/archetypes/brick.archetype`, `heavy-brick.archetype` (3 runs)
 - [x] invisible_block — `data/archetypes/invisible_block.archetype` (not exercised)
@@ -128,3 +128,20 @@ Non-badguy objects use the same pattern: `ArchetypeObject` (base
 - [x] torch — `data/archetypes/torch.archetype` (scriptable as before; dumps re-baselined for the new sprite action tag only)
 - [x] pushbutton — `data/archetypes/pushbutton.archetype` (pressed in 1 targeted run)
 - [x] ispy — `data/archetypes/ispy.archetype` (alert/hiding/showing in 1 run)
+
+## Areas and triggers
+
+Sprite-less areas are `ArchetypeObject`s whose archetype has no
+sprite; the level object's x, y, width and height (default 32x32) give
+the area. The `trigger` component (`src/ecs/area_behaviors.cpp`) sends
+touch, lose-touch and activate (up pressed) events to the behaviors'
+`trigger` handlers; players are referenced by entity.
+
+- [x] door — `data/archetypes/door.archetype` (door + trigger; teleports back and forth in 1 targeted `up` run; dumps re-baselined for the new sprite action tag only)
+- [x] switch — `data/archetypes/switch.archetype` (switch + trigger; flipped in 1 targeted `up` run; re-baselined for the action tag only)
+- [x] climbable — `data/archetypes/climbable.archetype` (trigger + climbable; climbed in 1 targeted `up` run; the player links it by entity)
+- [x] scripttrigger — `data/archetypes/scripttrigger.archetype` (crystal_mine teleport scripts in 2 runs)
+- [x] secretarea — `data/archetypes/secretarea.archetype` (found in 1 targeted run; counted by component in `Level::get_total_secrets()`)
+- [x] sequencetrigger — `data/archetypes/sequencetrigger.archetype` (level end in 1 targeted run)
+- [x] wind — `data/archetypes/wind.archetype` (2 targeted runs; scriptable as before)
+- [ ] text-area — kept on `TriggerBase`: no shipped level places it

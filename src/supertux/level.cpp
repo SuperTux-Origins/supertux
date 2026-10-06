@@ -21,7 +21,8 @@
 #include "ecs/registry.hpp"
 #include "ecs/object_components.hpp"
 #include "supertux/sector.hpp"
-#include "trigger/secretarea_trigger.hpp"
+#include "ecs/area_components.hpp"
+#include "object/archetype_object.hpp"
 
 #include <numeric>
 
@@ -133,7 +134,9 @@ int
 Level::get_total_secrets() const
 {
   auto get_secret_count = [](int accumulator, std::unique_ptr<Sector> const& sector) {
-    return accumulator + sector->get_object_count<SecretAreaTrigger>();
+    return accumulator + sector->get_object_count<ArchetypeObject>([] (ArchetypeObject const& object) {
+      return ecs::try_get<SecretArea>(object.get_entity()) != nullptr;
+    });
   };
   return std::accumulate(m_sectors.begin(), m_sectors.end(), 0, get_secret_count);
 }

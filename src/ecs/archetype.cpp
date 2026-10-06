@@ -18,6 +18,7 @@
 #include <physfs.h>
 #include <stdexcept>
 
+#include "ecs/area_behaviors.hpp"
 #include "ecs/badguy_behaviors.hpp"
 #include "ecs/object_behaviors.hpp"
 #include "ecs/registry.hpp"
@@ -134,6 +135,16 @@ std::map<std::string, ComponentType> const& component_types()
     { "haywire", component_type<Haywire>() },
     { "goldbomb", component_type<GoldBomb>() },
     { "livefire", component_type<LiveFire>() },
+
+    // areas and triggers
+    { "trigger", object_component_type<Trigger>() },
+    { "door", object_component_type<Door>() },
+    { "switch", object_component_type<Switch>() },
+    { "climbable", object_component_type<Climbable>() },
+    { "script-trigger", object_component_type<ScriptTrigger>() },
+    { "secret-area", object_component_type<SecretArea>() },
+    { "sequence-trigger", object_component_type<SequenceTrigger>() },
+    { "wind", object_component_type<Wind>() },
   };
   return types;
 }
@@ -179,6 +190,13 @@ Archetype::get_sprite() const
     throw std::runtime_error("archetype '" + m_name + "' has no sprite");
   }
   return sprite;
+}
+
+bool
+Archetype::has_sprite() const
+{
+  std::string sprite;
+  return m_properties.read("sprite", sprite);
 }
 
 int

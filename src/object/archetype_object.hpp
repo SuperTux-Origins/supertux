@@ -27,9 +27,11 @@
 class Archetype;
 
 /** Generic non-badguy object whose behavior comes from ECS components
-    with ObjectBehavior handlers (ecs/object_behaviors.cpp), configured
-    by data/archetypes/ with base "object". The public section below is
-    the state that behavior handlers may use. */
+    with ObjectBehavior handlers (ecs/object_behaviors.cpp,
+    ecs/area_behaviors.cpp), configured by data/archetypes/ with base
+    "object". An archetype without a sprite makes a sprite-less area
+    (triggers, wind, invisible walls) sized by the level object. The
+    public section below is the state that behavior handlers may use. */
 class ArchetypeObject : public MovingSprite,
                         public virtual ScriptInterface
 {
@@ -55,6 +57,9 @@ public:
 
   /** Hit by the player, e.g. a block from below */
   void hit(Player& player);
+
+  /** An event from the object's Trigger component */
+  void trigger_event(Player& player, TriggerEvent event);
 
   /** MovingSprite::draw(), for behaviors that wrap it */
   void default_draw(DrawingContext& context) { MovingSprite::draw(context); }

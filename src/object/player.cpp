@@ -38,7 +38,7 @@
 #include "supertux/gameconfig.hpp"
 #include "supertux/resources.hpp"
 #include "supertux/sector.hpp"
-#include "trigger/climbable.hpp"
+#include "ecs/area_behaviors.hpp"
 #include "video/surface.hpp"
 #include <sstream>
 
@@ -75,8 +75,7 @@ Player::Player(PlayerStatus& player_status, std::string const& name_, int player
   m_grabbed_object(nullptr),
   m_grabbed_object_remove_listener(new GrabListener(*this)),
   m_released_object(false),
-  m_climbing(nullptr),
-  m_climbing_remove_listener(nullptr),
+  m_climbing(entt::null),
   m_ending_direction(0),
   // if/when we have complete penny gfx, we can
   // load those instead of Tux's sprite in the
@@ -116,7 +115,7 @@ Player::Player(PlayerStatus& player_status, std::string const& name_, int player
 Player::~Player()
 {
   ungrab_object();
-  if (m_climbing) stop_climbing(*m_climbing);
+  if (is_climbing()) stop_climbing();
 }
 
 float
@@ -204,7 +203,7 @@ Player::trigger_sequence(std::string const& sequence_name, SequenceData const* d
 void
 Player::trigger_sequence(Sequence seq, SequenceData const* data)
 {
-  if (m_climbing) stop_climbing(*m_climbing);
+  if (is_climbing()) stop_climbing();
   stop_backflipping();
 
   GameSession::current()->start_sequence(this, seq, data);
@@ -529,12 +528,12 @@ Player::set_bonus(BonusType type, bool animate)
     }
     if (animate) {
       m_look.growing = true;
-      if (m_climbing)
+      if (is_climbing())
         m_sprite->set_action("grow-ladder", m_dir, 1);
       else
         m_sprite->set_action("grow", m_dir , 1);
     }
-    if (m_climbing) stop_climbing(*m_climbing);
+    if (is_climbing()) stop_climbing();
   }
 
   if (type == NO_BONUS) {
@@ -724,10 +723,8 @@ Player::collision(GameObject& other, CollisionHit const& hit)
   assert(dynamic_cast<MovingObject*> (&other) != nullptr);
   auto moving_object = static_cast<MovingObject*> (&other);
   if (moving_object->get_group() == COLGROUP_TOUCHABLE) {
-    auto trigger = dynamic_cast<TriggerBase*> (&other);
-    if (trigger && !m_deactivated) {
-      if (m_controller->pressed(Control::UP))
-        trigger->event(*this, TriggerBase::EVENT_ACTIVATE);
+    if (!m_deactivated && m_controller->pressed(Control::UP)) {
+      trigger::activate(other, *this);
     }
 
     return FORCE_MOVE;
@@ -771,7 +768,7 @@ Player::kill(bool completely)
 
   m_look.growing = false;
 
-  if (m_climbing) stop_climbing(*m_climbing);
+  if (is_climbing()) stop_climbing();
 
   m_physic.set_velocity_x(0);
   m_move.boost = 0.f;
@@ -854,7 +851,7 @@ Player::move(Vector const& vector)
   m_move.duck = false;
   stop_backflipping();
   m_jump.last_ground_y = vector.y;
-  if (m_climbing) stop_climbing(*m_climbing);
+  if (is_climbing()) stop_climbing();
 
   m_physic.reset();
 }
@@ -937,7 +934,7 @@ Player::deactivate()
   m_physic.set_velocity_y(0);
   m_physic.set_acceleration_x(0);
   m_physic.set_acceleration_y(0);
-  if (m_climbing) stop_climbing(*m_climbing);
+  if (is_climbing()) stop_climbing();
 }
 
 void
@@ -964,7 +961,7 @@ Player::set_ghost_mode(bool enable)
   if (m_life.ghost_mode == enable)
     return;
 
-  if (m_climbing) stop_climbing(*m_climbing);
+  if (is_climbing()) stop_climbing();
 
   ungrab_object();
 
@@ -988,12 +985,12 @@ Player::set_edit_mode(bool enable)
 }
 
 void
-Player::start_climbing(Climbable& climbable)
+Player::start_climbing(MovingObject& climbable)
 {
-  if (m_climbing || m_swim.swimming)
+  if (is_climbing() || m_swim.swimming)
     return;
 
-  m_climbing = &climbable;
+  m_climbing = climbable.get_entity();
   m_sprite->set_angle(0.0f);
   m_move.boost = 0.f;
   m_physic.enable_gravity(false);
@@ -1006,11 +1003,11 @@ Player::start_climbing(Climbable& climbable)
 }
 
 void
-Player::stop_climbing(Climbable& /*climbable*/)
+Player::stop_climbing()
 {
-  if (!m_climbing) return;
+  if (!is_climbing()) return;
 
-  m_climbing = nullptr;
+  m_climbing = entt::null;
 
   ungrab_object();
 

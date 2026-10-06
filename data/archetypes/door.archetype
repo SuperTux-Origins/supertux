@@ -1,0 +1,12 @@
+; Opens when a player presses up in front of it, then teleports the
+; player to spawnpoint in sector. Levels may set sprite and script.
+(supertux-archetype
+  (name "door")
+  (base "object")
+  (properties
+    (sprite "images/objects/door/door.sprite")
+    (layer "backgroundtiles+1")
+    (colgroup "touchable"))
+  (components
+    (door)
+    (trigger)))

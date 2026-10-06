@@ -67,6 +67,18 @@ MovingSprite::MovingSprite(ReaderMapping const& reader, std::string const& sprit
 {
   reader.read("x", m_col.m_bbox.get_left());
   reader.read("y", m_col.m_bbox.get_top());
+
+  if (m_default_sprite_name.empty())
+  {
+    // a sprite-less area, MovingObject read width and height
+    if (m_col.m_bbox.get_width() == 0.f)
+      m_col.m_bbox.set_width(32.f);
+    if (m_col.m_bbox.get_height() == 0.f)
+      m_col.m_bbox.set_height(32.f);
+    set_group(collision_group);
+    return;
+  }
+
   reader.read("sprite", m_sprite_name);
 
   //Make the sprite go default when the sprite file is invalid
@@ -106,6 +118,8 @@ MovingSprite::MovingSprite(ReaderMapping const& reader, int layer_, CollisionGro
 void
 MovingSprite::draw(DrawingContext& context)
 {
+  if (!m_sprite)
+    return;
   m_sprite->draw(context.color(), get_pos(), m_layer, m_flip);
 }
 
@@ -117,6 +131,9 @@ MovingSprite::update(float )
 std::string const&
 MovingSprite::get_action() const
 {
+  static std::string const no_action;
+  if (!m_sprite)
+    return no_action;
   return m_sprite->get_action();
 }
 

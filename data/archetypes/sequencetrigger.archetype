@@ -1,0 +1,11 @@
+; Starts a sequence when a player touches the area, by default the end
+; of the level. Levels set width, height, sequence, new_spawnpoint,
+; fade_tilemap and fade.
+(supertux-archetype
+  (name "sequencetrigger")
+  (base "object")
+  (properties
+    (colgroup "touchable"))
+  (components
+    (trigger)
+    (sequence-trigger)))

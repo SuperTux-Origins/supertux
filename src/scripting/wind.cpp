@@ -14,20 +14,23 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "object/wind.hpp"
+#include "scripting/wind.hpp"
+
+#include "ecs/area_behaviors.hpp"
+#include "object/archetype_object.hpp"
 
 namespace scripting {
 
 void Wind::start()
 {
   SCRIPT_GUARD_VOID;
-  object.start();
+  wind::start(object);
 }
 
 void Wind::stop()
 {
   SCRIPT_GUARD_VOID;
-  object.stop();
+  wind::stop(object);
 }
 
 } // namespace scripting

@@ -1,0 +1,10 @@
+; A sprite-less area that players climb after pressing up in it, e.g.
+; a ladder. Levels set width, height and an optional message.
+(supertux-archetype
+  (name "climbable")
+  (base "object")
+  (properties
+    (colgroup "touchable"))
+  (components
+    (trigger)
+    (climbable)))

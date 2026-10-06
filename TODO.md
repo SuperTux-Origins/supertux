@@ -39,7 +39,8 @@ adapted from Pingus and Windstille.
 - [x] Blocks, platforms, coins, powerups, crushers, carryables and
       interactive scenery are object archetypes.
 - [x] Player state in registry components, logic in PlayerSystems.
-- [ ] Sprite-less "area" shell; migrate triggers, climbable, wind.
+- [x] Sprite-less areas; triggers, climbable, wind and invisible walls
+      are archetypes (text-area, unused, stays on TriggerBase).
 - [ ] scriptedobject, spotlight.
 - [ ] Batch behaviors into system passes over component views (needs
       reviewed re-baselining; update order changes).

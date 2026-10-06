@@ -1,0 +1,10 @@
+; Runs script when a player touches the area, or presses up in it with
+; (button #t). Levels set width, height, script, button and oneshot.
+(supertux-archetype
+  (name "scripttrigger")
+  (base "object")
+  (properties
+    (colgroup "touchable"))
+  (components
+    (trigger)
+    (script-trigger)))

@@ -67,7 +67,7 @@ StateDumper::dump(Sector& sector)
 
     // collision group and sprite action, compared exactly
     line += std::format(" g:{}", static_cast<int>(moving->get_group()));
-    if (auto* sprite = dynamic_cast<MovingSprite*>(moving)) {
+    if (auto* sprite = dynamic_cast<MovingSprite*>(moving); sprite && sprite->has_sprite()) {
       line += " a:" + sprite->get_action();
     }
 

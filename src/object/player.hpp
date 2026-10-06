@@ -17,6 +17,8 @@
 #ifndef HEADER_SUPERTUX_OBJECT_PLAYER_HPP
 #define HEADER_SUPERTUX_OBJECT_PLAYER_HPP
 
+#include <entt/entity/entity.hpp>
+
 #include "scripting/player.hpp"
 #include "sprite/sprite_ptr.hpp"
 #include "ecs/player_components.hpp"
@@ -34,7 +36,6 @@
 
 class BadGuy;
 class Portable;
-class Climbable;
 class Controller;
 class CodeController;
 
@@ -212,13 +213,15 @@ public:
       @param data Custom additional sequence data */
   void trigger_sequence(Sequence seq, SequenceData const* data = nullptr);
 
-  /** Requests that the player start climbing the given Climbable */
-  void start_climbing(Climbable& climbable);
+  /** Requests that the player start climbing the given climbable area */
+  void start_climbing(MovingObject& climbable);
 
-  /** Requests that the player stop climbing the given Climbable */
-  void stop_climbing(Climbable& climbable);
+  /** Requests that the player stop climbing */
+  void stop_climbing();
 
   Physic& get_physic() { return m_physic; }
+
+  bool is_climbing() const { return m_climbing != entt::null; }
 
   void activate();
   void deactivate();
@@ -294,8 +297,9 @@ private:
   std::unique_ptr<ObjectRemoveListener> m_grabbed_object_remove_listener;
   bool m_released_object;
 
-  Climbable* m_climbing; /**< Climbable object we are currently climbing, null if none */
-  std::unique_ptr<ObjectRemoveListener> m_climbing_remove_listener;
+  /** the climbable area we are currently climbing, entt::null if none;
+      the area stops our climbing before it is destroyed */
+  entt::entity m_climbing;
 
   int m_ending_direction;
 

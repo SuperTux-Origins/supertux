@@ -55,8 +55,10 @@ public:
   /** Base properties of the shell class (sprite, layer, ...) */
   ReaderMapping const& get_properties() const { return m_properties; }
 
-  /** The "sprite" property, required */
+  /** The "sprite" property, required except for objects, where
+      without it the archetype is a sprite-less area */
   std::string get_sprite() const;
+  bool has_sprite() const;
 
   /** The "layer" property: "objects", "floatingobjects" or "tiles",
       optionally with an offset like "tiles-1". Default "objects". */

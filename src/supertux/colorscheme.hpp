@@ -44,6 +44,8 @@ public:
     static Color heading_color;
     static Color reference_color;
     static Color normal_color;
+    /** messages of secret areas and climbables */
+    static Color message_color;
   };
 };
 

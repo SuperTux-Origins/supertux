@@ -40,10 +40,10 @@
 #include "supertux/game_session.hpp"
 #include "supertux/gameconfig.hpp"
 #include "supertux/globals.hpp"
+#include "supertux/game_object_manager.hpp"
 #include "supertux/resources.hpp"
 #include "supertux/sector.hpp"
 #include "supertux/tile.hpp"
-#include "trigger/climbable.hpp"
 #include "util/fade_helper.hpp"
 #include "video/surface.hpp"
 
@@ -93,7 +93,7 @@ PlayerSystems::update_swimming(Player& self)
       self.m_swim.swimming = false;
     }
 
-    if ((self.on_ground() || self.m_climbing || self.m_jump.does_buttjump) && self.m_swim.water_jump)
+    if ((self.on_ground() || self.is_climbing() || self.m_jump.does_buttjump) && self.m_swim.water_jump)
     {
       if (self.is_big() && !self.m_move.stone && !self.adjust_height(BIG_TUX_HEIGHT))
       {
@@ -139,7 +139,7 @@ PlayerSystems::update_swimming(Player& self)
     }
     else
     {
-      if (can_swim_here && !self.m_climbing)
+      if (can_swim_here && !self.is_climbing())
       {
         self.m_swim.no_water = false;
         self.m_swim.water_jump = false;
@@ -316,7 +316,7 @@ PlayerSystems::spawn_invincible_sparkles(Player& self)
 void
 PlayerSystems::update_climb_animation(Player& self)
 {
-  if (self.m_climbing) {
+  if (self.is_climbing()) {
     if ((self.m_physic.get_velocity_x() == 0) && (self.m_physic.get_velocity_y() == 0))
     {
       self.m_sprite->stop_animation();
@@ -714,7 +714,7 @@ PlayerSystems::handle_input(Player& self)
     PlayerSystems::handle_input_ghost(self);
     return;
   }
-  if (self.m_climbing) {
+  if (self.is_climbing()) {
     PlayerSystems::handle_input_climbing(self);
     return;
   }
@@ -918,7 +918,7 @@ PlayerSystems::handle_input_ghost(Player& self)
 void
 PlayerSystems::handle_input_climbing(Player& self)
 {
-  if (!self.m_climbing) {
+  if (!self.is_climbing()) {
     log_warning("handle_input_climbing called with climbing set to 0. Input handling skipped");
     return;
   }
@@ -933,7 +933,8 @@ PlayerSystems::handle_input_climbing(Player& self)
     self.m_dir = Direction::RIGHT;
     vx += MAX_CLIMB_XM;
   }
-  if (self.m_controller->hold(Control::UP) && self.m_col.m_bbox.get_top() > self.m_climbing->get_bbox().get_top()) {
+  auto const* climbable = static_cast<MovingObject*>(GameObjectManager::get_object_by_entity(self.m_climbing));
+  if (self.m_controller->hold(Control::UP) && climbable && self.m_col.m_bbox.get_top() > climbable->get_bbox().get_top()) {
     vy -= MAX_CLIMB_YM;
   }
   if (self.m_controller->hold(Control::DOWN)) {
@@ -941,14 +942,14 @@ PlayerSystems::handle_input_climbing(Player& self)
   }
   if (self.m_controller->hold(Control::JUMP)) {
     if (self.m_jump.can_jump) {
-      self.stop_climbing(*self.m_climbing);
+      self.stop_climbing();
       return;
     }
   } else {
     self.m_jump.can_jump = true;
   }
   if (self.m_controller->hold(Control::ACTION)) {
-    self.stop_climbing(*self.m_climbing);
+    self.stop_climbing();
     return;
   }
   self.m_physic.set_velocity(vx, vy);
@@ -1100,8 +1101,8 @@ PlayerSystems::try_grab(Player& self)
         // check if we are within reach
         if (moving_object.get_bbox().contains(pos))
         {
-          if (self.m_climbing)
-            self.stop_climbing(*self.m_climbing);
+          if (self.is_climbing())
+            self.stop_climbing();
           self.m_grabbed_object = portable;
 
           moving_object.add_remove_listener(self.m_grabbed_object_remove_listener.get());
@@ -1195,7 +1196,7 @@ PlayerSystems::draw(Player& self, DrawingContext& context)
   else if (self.m_move.stone) {
     self.m_sprite->set_action("earth-stone");
   }
-  else if (self.m_climbing) {
+  else if (self.is_climbing()) {
     self.m_sprite->set_action(sa_prefix+"-climbing"+sa_postfix);
 
     // Avoid flickering briefly after growing on ladder

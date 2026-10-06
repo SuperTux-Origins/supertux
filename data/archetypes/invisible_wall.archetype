@@ -1,0 +1,6 @@
+; A sprite-less solid area. Levels set width and height.
+(supertux-archetype
+  (name "invisible_wall")
+  (base "object")
+  (properties
+    (colgroup "static")))

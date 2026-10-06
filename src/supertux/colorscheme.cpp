@@ -21,8 +21,6 @@
 #include "object/text_object.hpp"
 #include "supertux/levelintro.hpp"
 #include "supertux/player_status_hud.hpp"
-#include "trigger/climbable.hpp"
-#include "trigger/secretarea_trigger.hpp"
 #include "worldmap/worldmap.hpp"
 
 Color LevelIntro::s_header_color(1.f,1.f,0.6f);
@@ -54,10 +52,6 @@ Color FloatingText::text_color(1.f,1.f,0.6f);
 
 Color LevelTime::text_color(1.f,1.f,0.6f);
 
-Color SecretAreaTrigger::text_color(1.f,1.f,0.6f);
-
-Color Climbable::text_color(1.f,1.f,0.6f);
-
 Color worldmap::WorldMap::level_title_color(1.f,1.f,1.f);
 Color worldmap::WorldMap::message_color(1.f,1.f,0.6f);
 Color worldmap::WorldMap::teleporter_message_color(1.f,1.f,1.f);
@@ -66,5 +60,6 @@ Color ColorScheme::Text::small_color(1.f,1.f,1.f);
 Color ColorScheme::Text::heading_color(1.f,1.f,0.6f);
 Color ColorScheme::Text::reference_color(0.2f,0.6f,1.f);
 Color ColorScheme::Text::normal_color(1.f,1.f,1.f);
+Color ColorScheme::Text::message_color(1.f,1.f,0.6f);
 
 /* EOF */

@@ -38,7 +38,8 @@ CollisionGroup colgroup_of(Archetype const& archetype)
 } // namespace
 
 ArchetypeObject::ArchetypeObject(ReaderMapping const& reader, Archetype const& archetype) :
-  MovingSprite(reader, archetype.get_sprite(), archetype.get_layer(), colgroup_of(archetype)),
+  MovingSprite(reader, archetype.has_sprite() ? archetype.get_sprite() : std::string(),
+               archetype.get_layer(), colgroup_of(archetype)),
   m_behaviors(archetype.emplace_object_components(get_entity(), &reader))
 {
   for (auto const* behavior : m_behaviors) {
@@ -72,6 +73,11 @@ ArchetypeObject::ArchetypeObject(Vector const& pos, std::string const& sprite_na
 
 ArchetypeObject::~ArchetypeObject()
 {
+  for (auto const* behavior : m_behaviors) {
+    if (behavior->destroy) {
+      behavior->destroy(*this);
+    }
+  }
 }
 
 std::unique_ptr<ArchetypeObject>
@@ -187,6 +193,16 @@ ArchetypeObject::hit(Player& player)
     if (behavior->hit) {
       behavior->hit(*this, player);
       return;
+    }
+  }
+}
+
+void
+ArchetypeObject::trigger_event(Player& player, TriggerEvent event)
+{
+  for (auto const* behavior : m_behaviors) {
+    if (behavior->trigger) {
+      behavior->trigger(*this, player, event);
     }
   }
 }

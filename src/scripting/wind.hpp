@@ -20,14 +20,14 @@
 #ifndef SCRIPTING_API
 #include "scripting/game_object.hpp"
 
-class Wind;
+class ArchetypeObject;
 #endif
 
 namespace scripting {
 
 class Wind final
 #ifndef SCRIPTING_API
-  : public GameObject<::Wind>
+  : public GameObject<::ArchetypeObject>
 #endif
 {
 #ifndef SCRIPTING_API

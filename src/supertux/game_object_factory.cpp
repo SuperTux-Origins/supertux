@@ -44,7 +44,6 @@
 #include "object/fallblock.hpp"
 #include "object/ghost_particle_system.hpp"
 #include "object/gradient.hpp"
-#include "object/invisible_wall.hpp"
 #include "object/lantern.hpp"
 #include "object/level_time.hpp"
 #include "object/lit_object.hpp"
@@ -62,16 +61,9 @@
 #include "object/textscroller.hpp"
 #include "object/thunderstorm.hpp"
 #include "object/tilemap.hpp"
-#include "object/wind.hpp"
 #include "ecs/archetype.hpp"
 #include "supertux/level.hpp"
 #include "supertux/tile_manager.hpp"
-#include "trigger/climbable.hpp"
-#include "trigger/door.hpp"
-#include "trigger/scripttrigger.hpp"
-#include "trigger/secretarea_trigger.hpp"
-#include "trigger/sequence_trigger.hpp"
-#include "trigger/switch.hpp"
 #include "trigger/text_area.hpp"
 #include "util/reader_document.hpp"
 #include "util/reader_mapping.hpp"
@@ -163,7 +155,6 @@ GameObjectFactory::init_factories()
   add_factory<FallBlock>("fallblock");
   add_factory<GhostParticleSystem>("particles-ghosts");
   add_factory<Gradient>("gradient");
-  add_factory<InvisibleWall>("invisible_wall");
   add_factory<Lantern>("lantern", RegisteredObjectParam::OBJ_PARAM_PORTABLE);
   add_factory<LevelTime>("leveltime");
   add_factory<LitObject>("lit-object");
@@ -180,16 +171,7 @@ GameObjectFactory::init_factories()
   add_factory<TextScroller>("textscroller");
   add_factory<TextArrayObject>("text-array");
   add_factory<Thunderstorm>("thunderstorm");
-  add_factory<Wind>("wind");
   add_factory<TextArea>("text-area");
-
-  // trigger
-  add_factory<Climbable>("climbable");
-  add_factory<Door>("door");
-  add_factory<ScriptTrigger>("scripttrigger");
-  add_factory<SecretAreaTrigger>("secretarea");
-  add_factory<SequenceTrigger>("sequencetrigger");
-  add_factory<Switch>("switch");
 
   // editor stuff
   add_factory<SpawnPointMarker>("spawnpoint");

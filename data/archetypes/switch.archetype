@@ -1,0 +1,12 @@
+; Flipped by pressing up; runs script, and off-script when flipped back
+; (only switches with an off-script stay on). Levels may set sprite.
+(supertux-archetype
+  (name "switch")
+  (base "object")
+  (properties
+    (sprite "images/objects/switch/left.sprite")
+    (layer "tiles")
+    (colgroup "touchable"))
+  (components
+    (switch)
+    (trigger)))

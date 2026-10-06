@@ -1,0 +1,10 @@
+; Pushes players in the area. Levels set width, height, speed-x,
+; speed-y, acceleration, blowing, affects-player, affects-badguys,
+; affects-objects (rocks) and fancy-wind. Scriptable (start, stop).
+(supertux-archetype
+  (name "wind")
+  (base "object")
+  (properties
+    (colgroup "touchable"))
+  (components
+    (wind)))
