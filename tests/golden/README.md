@@ -34,7 +34,8 @@ objects (collision group and sprite action compare exactly) and
 
 ## Inputs
 
-Synthetic patterns (`idle`, `hop`, `run`) only cover the start of a
+Synthetic patterns (`idle`, `hop`, `run`, and `up`, which presses up
+to open doors, flip switches and climb) only cover the start of a
 level: `hop` runs die after about 7 s. For deeper coverage, record real
 demos and add them to `suite.txt`:
 

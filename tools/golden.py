@@ -45,6 +45,9 @@ PATTERNS = {
     "hop": lambda i: (0, 1, 0, 0, 1 if i % 40 < 12 else 0, 0),
     # Run right, jump for 15 of every 50 frames.
     "run": lambda i: (0, 1, 0, 0, 1 if i % 50 < 15 else 0, 1),
+    # Hold up for 20 of every 40 frames: opens doors, flips switches,
+    # climbs.
+    "up": lambda i: (0, 0, 1 if i % 40 < 20 else 0, 0, 0, 0),
 }
 
 

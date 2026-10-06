@@ -168,3 +168,12 @@ data/levels/world2/tux_own_horror_show.stlv idle 600 4512,800
 data/levels/world1/yeti_boss.stlv idle 600 480,400
 # Targeted: Tux landing on a pushbutton
 data/levels/world1/fork_in_the_road.stlv idle 300 7568,760
+# Targeted: triggers and areas
+data/levels/world2/ancient_ruins.stlv up 400 5600,1760
+data/levels/world1/crystal_mine.stlv up 300 3008,400
+data/levels/world1/between_glaciers.stlv up 400 768,1200
+data/levels/world1/between_glaciers.stlv idle 300 140,1590
+data/levels/world1/23rd_airborne.stlv hop 600 15460,400
+data/levels/world1/crystal_mine.stlv idle 300 2960,780
+data/levels/world1/fork_in_the_road.stlv idle 300 100,960
+data/levels/world2/going_underground.stlv idle 300 1650,3300
