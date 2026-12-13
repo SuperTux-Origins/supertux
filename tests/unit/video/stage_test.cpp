@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <gtest/gtest.h>
+#include <glm/gtc/type_ptr.hpp>
 
 #include "video/gl/xr/stage.hpp"
 
@@ -45,4 +46,24 @@ TEST(StageTest, extruded_flipped_tile)
   }
   EXPECT_EQ(0.75f, uv[60]);
   EXPECT_EQ(0.5f, uv[62]);
+}
+
+TEST(StageTest, outward_winding_after_y_flip)
+{
+  std::vector<float> xyz;
+  std::vector<float> uv;
+  stage::append_tile(xyz, uv, Rectf(0, 0, 32, 32), 0, 0, 1, 1, 32, 32);
+  ASSERT_EQ(36u * 3, xyz.size());
+
+  // With Y down, the cross product must point inward before the shader
+  // flips Y. This checks both triangles of all six faces.
+  for (size_t i = 0; i < xyz.size(); i += 9)
+  {
+    const auto a = glm::make_vec3(xyz.data() + i);
+    const auto b = glm::make_vec3(xyz.data() + i + 3);
+    const auto c = glm::make_vec3(xyz.data() + i + 6);
+    const auto normal = glm::cross(b - a, c - a);
+    const glm::vec3 centre(16, 16, -16);
+    EXPECT_LT(glm::dot(normal, a - centre), 0) << i / 9;
+  }
 }

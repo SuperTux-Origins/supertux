@@ -197,7 +197,13 @@ GLPainter::draw_texture(TextureRequest const& request)
                           request.color.blue,
                           request.color.alpha * request.alpha));
 
+  // Adjacent cubes share a wall with opposite winding. Only the side
+  // facing this eye should contribute, even through transparent texels.
+  if (cubes)
+    glEnable(GL_CULL_FACE);
   context.draw_arrays(GL_TRIANGLES, 0, static_cast<GLsizei>(count));
+  if (cubes)
+    glDisable(GL_CULL_FACE);
 
   assert_gl();
 }

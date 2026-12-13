@@ -11,6 +11,8 @@ uniform vec2 displacement_animate;
 
 uniform vec2 stage_size;
 uniform vec4 stage_clip;
+uniform float stage_distance;
+in float extrusion;
 in vec2 stage_pixel;
 in vec3 aperture;
 in vec4 diffuse_var;
@@ -25,6 +27,12 @@ void main(void)
                  any(lessThan(stage_pixel, stage_clip.xy)) ||
                  any(greaterThan(stage_pixel, stage_clip.zw))))
     discard;
+
+  // Eye-space depth interpolation can round differently across overlapping
+  // triangles on a tilted plane. Use the stage normal for visibility so all
+  // flat fragments at one distance tie exactly under GL_LEQUAL.
+  float depth = stage_distance + extrusion;
+  gl_FragDepth = stereo ? depth / (1.0 + depth) : gl_FragCoord.z;
 
   if (backbuffer == 0.0)
   {

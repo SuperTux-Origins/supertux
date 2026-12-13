@@ -1967,6 +1967,13 @@ solid layers at -1 and 0 together. Tiles extend backwards by one tile
 width. Transparent texels leave depth untouched. Clip rectangles use
 logical coordinates and the front opening clips scenery as the head moves.
 
+VR uses the stage normal for the depth test. The shader adds each tile's
+extrusion to the plane distance and maps the result to the depth buffer
+with `d / (1 + d)`. All flat artwork in one band gets the same value,
+so `GL_LEQUAL` preserves draw order even when the viewer turns. Back-face
+culling on cubes keeps adjacent tiles from drawing opposing faces of the
+same wall. The front winding accounts for the Y-down game coordinates.
+
 The depth bands are heuristic. Light and displacement remain flat effects,
 and the mirror has no stereo mouse picking. Use a gamepad or keyboard for
 menus. The desktop path without either flag keeps its orthographic camera.

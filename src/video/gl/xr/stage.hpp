@@ -63,7 +63,8 @@ inline void append_tile(std::vector<float>& positions, std::vector<float>& uvs,
     vertex(b, back, true);
     vertex(a, back, true);
   }
-  for (int j : {0, 1, 2, 0, 2, 3})
+  // Stage coordinates are Y-down, so reverse the front face for GL_CCW.
+  for (int j : {0, 2, 1, 0, 3, 2})
     vertex(j, 0, false);
 }
 

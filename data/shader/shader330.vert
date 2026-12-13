@@ -8,6 +8,7 @@ out vec2 texcoord_var;
 out vec4 diffuse_var;
 out vec2 stage_pixel;
 out vec3 aperture;
+out float extrusion;
 
 uniform mat3 modelviewprojection;
 uniform mat4 eye_vp;
@@ -21,6 +22,7 @@ void main(void)
   texcoord_var = texcoord;
   diffuse_var = diffuse;
   stage_pixel = position.xy;
+  extrusion = 0.0;
   aperture = vec3(0, 0, 1);
   if (stage_size.x > 0.0)
   {
@@ -29,6 +31,7 @@ void main(void)
     float scale = 1.2 * stage_distance / max(stage_size.x, stage_size.y);
     vec3 local = vec3(position.xy - stage_size * 0.5, position.z);
     vec3 world = local * vec3(scale, -scale, scale);
+    extrusion = -world.z;
     world.z -= stage_distance;
     // Project the eye ray onto the front opening. Keep this homogeneous
     // so the clip boundary also interpolates correctly across tile walls.
