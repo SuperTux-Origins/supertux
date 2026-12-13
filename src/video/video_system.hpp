@@ -64,6 +64,8 @@ public:
 
   virtual Viewport const& get_viewport() const = 0;
   virtual void apply_config() = 0;
+  virtual bool is_frame_paced() const { return false; }
+  virtual int begin_views() { return 1; }
   virtual void flip() = 0;
   virtual void on_resize(int w, int h) = 0;
   virtual Size get_window_size() const = 0;

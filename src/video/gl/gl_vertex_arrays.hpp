@@ -32,7 +32,7 @@ public:
 
   void bind();
 
-  void set_positions(float const* data, size_t size);
+  void set_positions(float const* data, size_t size, int components = 2);
 
   /** size is in bytes */
   void set_texcoords(float const* data, size_t size);

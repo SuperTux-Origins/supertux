@@ -73,6 +73,7 @@ struct TextureRequest : public DrawingRequest
   std::vector<Rectf> srcrects;
   std::vector<Rectf> dstrects;
   std::vector<float> angles;
+  bool tiles = false;
   Color color;
 
 private:

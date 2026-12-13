@@ -26,10 +26,15 @@
 , xdgcpp
 , gtest
 
+, openxr-loader ? null
+, libuuid ? null
+, libglvnd ? null
+, vulkan-loader ? null
 , useGLES2 ? false
 , versionFull ? null
 }:
 
+let vr = stdenv.hostPlatform.isLinux && !useGLES2; in
 stdenv.mkDerivation rec {
   pname = "supertux-origins";
   # Prefer flake-supplied version (VERSION + revCount + hash). Fallback reads
@@ -56,6 +61,7 @@ stdenv.mkDerivation rec {
     "-DSUPERTUX_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
     "-DPROJECT_VERSION_FULL=${version}"
   ] ++
+  lib.optional vr "-DENABLE_OPENXR=ON" ++
   lib.optional useGLES2 "-DENABLE_OPENGLES2=ON";
 
   # Transitive runtime DLLs (ogg, vorbis, opus, zlib, …) live under dependency
@@ -73,6 +79,9 @@ stdenv.mkDerivation rec {
   );
 
   postFixup =
+    lib.optionalString vr ''
+      patchelf --add-rpath ${lib.makeLibraryPath [ libuuid libglvnd vulkan-loader ]} "$out/bin/supertux-origins"
+    '' +
     (lib.optionalString stdenv.hostPlatform.isWindows ''
        # Materialize runtime DLLs into $out/bin for Wine / redistribution.
        # Transitive audio deps (libogg → ogg.dll) live under dependency store
@@ -148,6 +157,7 @@ stdenv.mkDerivation rec {
     # checkInputs
     gtest
   ]
+  ++ lib.optional vr openxr-loader
   ++ lib.optional (libGL != null) libGL
   ++ lib.optional (squirrel != null) squirrel
   ++ (lib.optional (!stdenv.hostPlatform.isWindows) xdgcpp);

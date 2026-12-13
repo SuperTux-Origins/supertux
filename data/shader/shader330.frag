@@ -9,6 +9,10 @@ uniform float game_time;
 uniform vec2 animate;
 uniform vec2 displacement_animate;
 
+uniform vec2 stage_size;
+uniform vec4 stage_clip;
+in vec2 stage_pixel;
+in vec3 aperture;
 in vec4 diffuse_var;
 in vec2 texcoord_var;
 
@@ -16,6 +20,12 @@ out vec4 fragColor;
 
 void main(void)
 {
+  bool stereo = stage_size.x > 0.0;
+  if (stereo && (any(greaterThan(abs(aperture.xy), aperture.zz)) ||
+                 any(lessThan(stage_pixel, stage_clip.xy)) ||
+                 any(greaterThan(stage_pixel, stage_clip.zw))))
+    discard;
+
   if (backbuffer == 0.0)
   {
     vec4 color =  diffuse_var * texture(diffuse_texture, texcoord_var.st + (animate * game_time));
@@ -28,7 +38,10 @@ void main(void)
     float alpha = pixel.a;
 
     vec2 uv = (fragcoord2uv * (gl_FragCoord.xyw + vec3(displacement.xy * alpha, 0))).xy;
-    uv = vec2(uv.x, 1.0 - uv.y);
+    if (stereo)
+      uv = (stage_pixel + displacement.xy * alpha) / stage_size;
+    else
+      uv = vec2(uv.x, 1.0 - uv.y);
     vec4 back_color = texture(framebuffer_texture, uv);
 
     vec4 color =  diffuse_var * texture(diffuse_texture, texcoord_var.st + (animate * game_time));
@@ -50,6 +63,8 @@ void main(void)
       else
         fragColor = color;
   }
+  if (stereo && fragColor.a <= 0.0)
+    discard;
 }
 
 /* EOF */

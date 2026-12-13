@@ -354,7 +354,7 @@ TileMap::draw(DrawingContext& context)
       canvas.draw_surface_batch(surface,
                                 std::move(std::get<0>(it.second)),
                                 std::move(std::get<1>(it.second)),
-                                m_current_tint, m_z_pos);
+                                m_current_tint, m_z_pos, true);
     }
   }
 

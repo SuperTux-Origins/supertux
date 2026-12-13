@@ -26,6 +26,12 @@
 #include "video/glutil.hpp"
 #include "video/sdl_surface.hpp"
 #include "video/texture_manager.hpp"
+#ifdef HAVE_OPENXR
+#include "video/gl/gl_program.hpp"
+#include "video/gl/xr/stage.hpp"
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#endif
 #include <cstring>
 #include <sstream>
 
@@ -38,6 +44,10 @@ GLVideoSystem::GLVideoSystem() :
   m_glcontext(),
   m_viewport()
 {
+#ifdef HAVE_OPENXR
+  if (g_config->vr && !g_config->vr_simulate)
+    vr_preload();
+#endif
   create_gl_window();
 
   assert_gl();
@@ -55,10 +65,25 @@ GLVideoSystem::GLVideoSystem() :
   assert_gl();
 
   apply_config();
+#ifdef HAVE_OPENXR
+  if (g_config->vr)
+  {
+    m_vr.reset(vr_open("SuperTux", g_config->vr_simulate));
+    if (!m_vr)
+      throw std::runtime_error("OpenXR initialization failed. Try --vr-simulate without a headset.");
+    log_info("VR: {}", vr_description(m_vr.get()));
+    vr_recenter(m_vr.get());
+    if (!g_config->vr_simulate)
+      set_vsync(0);
+  }
+#endif
 }
 
 GLVideoSystem::~GLVideoSystem()
 {
+#ifdef HAVE_OPENXR
+  m_vr.reset();
+#endif
   SDL_GL_DeleteContext(m_glcontext);
 }
 
@@ -206,10 +231,67 @@ GLVideoSystem::new_texture(SDL_Surface const& image, Sampler const& sampler)
   return TexturePtr(new GLTexture(image, sampler));
 }
 
+#ifdef HAVE_OPENXR
+int
+GLVideoSystem::begin_views()
+{
+  if (!m_vr)
+    return 1;
+
+  m_eye = 0;
+  m_stereo = vr_begin_frame(m_vr.get(), m_eyes) == VR_RENDER;
+  if (vr_exit_requested(m_vr.get()))
+  {
+    SDL_Event event{};
+    event.type = SDL_QUIT;
+    SDL_PushEvent(&event);
+  }
+  return m_stereo ? 2 : 1;
+}
+
+void
+GLVideoSystem::bind_eye()
+{
+  const auto& eye = m_eyes[m_eye];
+  vr_bind_eye(m_vr.get(), m_eye++);
+  glEnable(GL_DEPTH_TEST);
+  glDepthFunc(GL_LEQUAL);
+  glClearColor(0.018f, 0.014f, 0.03f, 1);
+  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+  constexpr float near_z = 0.05f;
+  const auto projection = glm::frustum(near_z * eye.tan_left, near_z * eye.tan_right,
+                                       near_z * eye.tan_down, near_z * eye.tan_up, near_z, 20.f);
+  // Row-major eye orientation read as column-major is the inverse rotation.
+  const glm::mat4 rotation(glm::make_mat3(eye.rot));
+  const auto vp = projection * glm::translate(rotation, -glm::make_vec3(eye.pos));
+  const auto& program = static_cast<GL33CoreContext&>(*m_context).get_program();
+  glUniform3fv(program.get_uniform_location("eye_position"), 1, eye.pos);
+  glUniform1f(program.get_uniform_location("frame_distance"), stage::distance(LAYER_HUD));
+  glUniformMatrix4fv(program.get_uniform_location("eye_vp"), 1, GL_FALSE, glm::value_ptr(vp));
+  glUniform2f(program.get_uniform_location("stage_size"),
+              static_cast<float>(m_viewport.get_screen_width()),
+              static_cast<float>(m_viewport.get_screen_height()));
+}
+#endif
+
 void
 GLVideoSystem::flip()
 {
   assert_gl();
+#ifdef HAVE_OPENXR
+  if (m_stereo)
+  {
+    const auto& program = static_cast<GL33CoreContext&>(*m_context).get_program();
+    glUniform2f(program.get_uniform_location("stage_size"), 0, 0);
+    glDisable(GL_DEPTH_TEST);
+    vr_end_frame(m_vr.get());
+    int w, h;
+    SDL_GL_GetDrawableSize(m_sdl_window.get(), &w, &h);
+    vr_mirror(m_vr.get(), w, h);
+    m_stereo = false;
+  }
+#endif
   SDL_GL_SwapWindow(m_sdl_window.get());
 }
 

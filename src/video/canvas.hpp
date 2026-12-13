@@ -60,13 +60,13 @@ public:
                           std::vector<Rectf> srcrects,
                           std::vector<Rectf> dstrects,
                           Color const& color,
-                          int layer);
+                          int layer, bool tiles = false);
   void draw_surface_batch(SurfacePtr const& surface,
                           std::vector<Rectf> srcrects,
                           std::vector<Rectf> dstrects,
                           std::vector<float> angles,
                           Color const& color,
-                          int layer);
+                          int layer, bool tiles = false);
   void draw_text(FontPtr const& font, std::string const& text,
                  Vector const& position, FontAlignment alignment, int layer, Color const& color = Color(1.0,1.0,1.0));
   /** Draw text to the center of the screen */

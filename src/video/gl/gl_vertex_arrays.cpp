@@ -57,7 +57,7 @@ GLVertexArrays::bind()
 }
 
 void
-GLVertexArrays::set_positions(float const* data, size_t size)
+GLVertexArrays::set_positions(float const* data, size_t size, int components)
 {
   assert_gl();
 
@@ -65,7 +65,7 @@ GLVertexArrays::set_positions(float const* data, size_t size)
   glBufferData(GL_ARRAY_BUFFER, size, data, GL_DYNAMIC_DRAW);
 
   int loc = m_context.get_program().get_attrib_location("position");
-  glVertexAttribPointer(loc, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+  glVertexAttribPointer(loc, components, GL_FLOAT, GL_FALSE, 0, nullptr);
   glEnableVertexAttribArray(loc);
 
   assert_gl();

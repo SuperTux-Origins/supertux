@@ -40,7 +40,7 @@ public:
 
   void blend_func(GLenum src, GLenum dst) override;
 
-  void set_positions(float const* data, size_t size) override;
+  void set_positions(float const* data, size_t size, int components = 2) override;
 
   void set_texcoords(float const* data, size_t size) override;
   void set_texcoord(float u, float v) override;

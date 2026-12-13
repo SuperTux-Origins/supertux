@@ -108,6 +108,10 @@ CommandLineArguments::print_help(char const* arg0) const
     << _("  -g, --geometry WIDTHxHEIGHT  Run SuperTux in given resolution") << "\n"
     << _("  -a, --aspect WIDTH:HEIGHT    Run SuperTux with given aspect ratio") << "\n"
     << _("  -d, --default                Reset video settings to default values") << "\n"
+#ifdef HAVE_OPENXR
+    << _("  --vr                         Experimental OpenXR diorama") << "\n"
+    << _("  --vr-simulate                Preview stereo without a headset") << "\n"
+#endif
     << _("  --renderer RENDERER          Use sdl, opengl, or auto to render") << "\n"
     << "\n"
     << _("Audio Options:") << "\n"
@@ -276,6 +280,13 @@ CommandLineArguments::parse_args(int argc, char** argv)
         }
       }
     }
+#ifdef HAVE_OPENXR
+    else if (arg == "--vr" || arg == "--vr-simulate")
+    {
+      vr = true;
+      vr_simulate = arg == "--vr-simulate";
+    }
+#endif
     else if (arg == "--renderer")
     {
       i += 1;
@@ -453,6 +464,8 @@ CommandLineArguments::merge_into(Config& config)
   merge_option(aspect_size)
   merge_option(use_fullscreen)
   merge_option(video)
+  config.vr = vr;
+  config.vr_simulate = vr_simulate;
   merge_option(show_fps)
   merge_option(show_player_pos)
   merge_option(sound_enabled)

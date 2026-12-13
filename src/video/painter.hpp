@@ -36,6 +36,7 @@ struct TriangleRequest;
 class Painter
 {
 public:
+  virtual void set_layer(int) {}
   Painter() {}
   virtual ~Painter() {}
 

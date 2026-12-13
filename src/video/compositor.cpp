@@ -18,6 +18,7 @@
 #include "video/compositor.hpp"
 
 #include "video/drawing_request.hpp"
+#include "video/layer.hpp"
 #include "video/painter.hpp"
 #include "video/renderer.hpp"
 #include "video/video_system.hpp"
@@ -95,7 +96,9 @@ Compositor::render()
     back_renderer->end_draw();
   }
 
-  // compose the screen
+  // Replay the same draw list for each eye, sharing light and displacement maps.
+  const int views = m_video_system.begin_views();
+  for (int view = 0; view < views; ++view)
   {
     auto& renderer = m_video_system.get_renderer();
 
@@ -130,6 +133,7 @@ Compositor::render()
         request.texture = texture.get();
         request.color = Color::WHITE;
 
+        painter.set_layer(LAYER_LIGHTMAP);
         painter.draw_texture(request);
       }
     }

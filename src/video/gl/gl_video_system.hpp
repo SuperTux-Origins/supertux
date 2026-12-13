@@ -24,6 +24,10 @@
 #include "video/sdlbase_video_system.hpp"
 #include "video/viewport.hpp"
 
+#ifdef HAVE_OPENXR
+#include "video/gl/xr/vr.h"
+#endif
+
 class GLContext;
 class GLLightmap;
 class GLProgram;
@@ -51,6 +55,12 @@ public:
 
   Viewport const& get_viewport() const override { return m_viewport; }
   void apply_config() override;
+#ifdef HAVE_OPENXR
+  bool is_frame_paced() const override { return m_vr && vr_paced(m_vr.get()); }
+  int begin_views() override;
+  bool stereo() const { return m_stereo; }
+  void bind_eye();
+#endif
   void flip() override;
 
   void set_vsync(int mode) override;
@@ -71,6 +81,12 @@ private:
   std::unique_ptr<GLTextureRenderer> m_back_renderer;
   std::unique_ptr<GLContext> m_context;
 
+#ifdef HAVE_OPENXR
+  std::unique_ptr<Vr, decltype(&vr_close)> m_vr{nullptr, vr_close};
+  VrEye m_eyes[2]{};
+  bool m_stereo = false;
+  int m_eye = 0;
+#endif
   SDL_GLContext m_glcontext;
   Viewport m_viewport;
 

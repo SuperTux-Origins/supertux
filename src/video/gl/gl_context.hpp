@@ -40,7 +40,7 @@ public:
 
   virtual void blend_func(GLenum src, GLenum dst) = 0;
 
-  virtual void set_positions(float const* data, size_t size) = 0;
+  virtual void set_positions(float const* data, size_t size, int components = 2) = 0;
 
   virtual void set_texcoords(float const* data, size_t size) = 0;
   virtual void set_texcoord(float u, float v) = 0;

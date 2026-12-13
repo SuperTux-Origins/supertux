@@ -144,9 +144,9 @@ GL33CoreContext::blend_func(GLenum src, GLenum dst)
 }
 
 void
-GL33CoreContext::set_positions(float const* data, size_t size)
+GL33CoreContext::set_positions(float const* data, size_t size, int components)
 {
-  m_vertex_arrays->set_positions(data, size);
+  m_vertex_arrays->set_positions(data, size, components);
 }
 
 void

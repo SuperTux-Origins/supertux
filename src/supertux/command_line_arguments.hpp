@@ -56,6 +56,8 @@ public:
   // std::optional<float> magnification;
 
   std::optional<bool> use_fullscreen;
+  bool vr = false;
+  bool vr_simulate = false;
   std::optional<VideoSystem::Enum> video;
   // std::optional<bool> try_vsync;
   std::optional<bool> show_fps;

@@ -67,6 +67,7 @@ Canvas::render(Renderer& renderer, Filter filter)
     else if (filter == ABOVE_LIGHTMAP && request.layer <= LAYER_LIGHTMAP)
       continue;
 
+    painter.set_layer(m_context.is_overlay() ? LAYER_GUI : request.layer);
     painter.set_clip_rect(request.viewport);
 
     switch (request.type) {
@@ -178,14 +179,14 @@ Canvas::draw_surface_batch(SurfacePtr const& surface,
                            std::vector<Rectf> srcrects,
                            std::vector<Rectf> dstrects,
                            Color const& color,
-                           int layer)
+                           int layer, bool tiles)
 {
   const size_t len = srcrects.size();
   draw_surface_batch(surface,
                      std::move(srcrects),
                      std::move(dstrects),
                      std::vector<float>(len, 0.0f),
-                     color, layer);
+                     color, layer, tiles);
 }
 
 void
@@ -194,7 +195,7 @@ Canvas::draw_surface_batch(SurfacePtr const& surface,
                            std::vector<Rectf> dstrects,
                            std::vector<float> angles,
                            Color const& color,
-                           int layer)
+                           int layer, bool tiles)
 {
   if (!surface) return;
 
@@ -209,6 +210,7 @@ Canvas::draw_surface_batch(SurfacePtr const& surface,
 
   request->srcrects = std::move(srcrects);
   request->dstrects = std::move(dstrects);
+  request->tiles = tiles;
   request->angles = std::move(angles);
 
   for (auto& dstrect : request->dstrects)

@@ -69,6 +69,8 @@ public:
   float magnification;
 
   bool use_fullscreen;
+  bool vr = false;
+  bool vr_simulate = false;
   VideoSystem::Enum video;
   bool try_vsync;
   bool show_fps;

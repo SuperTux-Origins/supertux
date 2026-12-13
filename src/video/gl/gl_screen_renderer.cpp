@@ -17,6 +17,8 @@
 
 #include "video/gl/gl_screen_renderer.hpp"
 
+#include "video/drawing_request.hpp"
+#include "video/layer.hpp"
 #include "video/gl/gl_context.hpp"
 #include "video/gl/gl_video_system.hpp"
 #include "video/glutil.hpp"
@@ -39,6 +41,29 @@ GLScreenRenderer::start_draw()
   context.bind();
 
   context.blend_func(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+#ifdef HAVE_OPENXR
+  if (m_video_system.stereo())
+  {
+    m_video_system.bind_eye();
+
+    // A narrow wooden surround gives the stage a visible edge in dark levels.
+    const auto size = get_logical_size();
+    const float w = static_cast<float>(size.width);
+    const float h = static_cast<float>(size.height);
+    m_painter.set_clip_rect(Rect(-24, -24, size.width + 24, size.height + 24));
+    m_painter.set_layer(LAYER_HUD);
+    FillRectRequest rail;
+    rail.color = Color(0.32f, 0.14f, 0.09f);
+    for (const auto& rect : {Rectf(-12, -12, w + 12, 0), Rectf(-12, 0, 0, h),
+                             Rectf(w, 0, w + 12, h), Rectf(-20, h, w + 20, h + 18)})
+    {
+      rail.rect = rect;
+      m_painter.draw_filled_rect(rail);
+    }
+    return;
+  }
+#endif
 
   Viewport const& viewport = m_video_system.get_viewport();
   Rect const& rect = viewport.get_rect();

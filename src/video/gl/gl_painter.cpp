@@ -17,6 +17,11 @@
 #include "video/gl/gl_painter.hpp"
 
 
+#ifdef HAVE_OPENXR
+#include "video/gl/gl33core_context.hpp"
+#include "video/gl/gl_program.hpp"
+#endif
+#include "video/gl/xr/stage.hpp"
 #include "math/util.hpp"
 #include "video/drawing_request.hpp"
 #include "video/gl/gl_context.hpp"
@@ -59,6 +64,18 @@ GLPainter::GLPainter(GLVideoSystem& video_system, GLRenderer& renderer) :
 {
 }
 
+#ifdef HAVE_OPENXR
+void
+GLPainter::set_layer(int layer)
+{
+  if (!m_video_system.stereo())
+    return;
+
+  const auto& program = static_cast<GL33CoreContext&>(m_video_system.get_context()).get_program();
+  glUniform1f(program.get_uniform_location("stage_distance"), stage::distance(layer));
+}
+#endif
+
 void
 GLPainter::draw_texture(TextureRequest const& request)
 {
@@ -72,8 +89,15 @@ GLPainter::draw_texture(TextureRequest const& request)
   m_vertices.clear();
   m_uvs.clear();
 
-  m_vertices.reserve(request.srcrects.size() * 12);
-  m_uvs.reserve(request.srcrects.size() * 12);
+#ifdef HAVE_OPENXR
+  const bool cubes = m_video_system.stereo() && request.tiles;
+#else
+  constexpr bool cubes = false;
+#endif
+  const int components = cubes ? 3 : 2;
+  const size_t count = request.srcrects.size() * (cubes ? stage::vertices_per_tile : 6);
+  m_vertices.reserve(count * components);
+  m_uvs.reserve(count * 2);
 
   for (size_t i = 0; i < request.srcrects.size(); ++i)
   {
@@ -93,7 +117,13 @@ GLPainter::draw_texture(TextureRequest const& request)
     if (request.flip & VERTICAL_FLIP)
       std::swap(uv_top, uv_bottom);
 
-    if (request.angles[i] == 0.0f)
+    if (cubes)
+    {
+      stage::append_tile(m_vertices, m_uvs, request.dstrects[i],
+                         uv_left, uv_top, uv_right, uv_bottom,
+                         texture.get_texture_width(), texture.get_texture_height());
+    }
+    else if (request.angles[i] == 0.0f)
     {
       auto vertices_lst = {
         left, top,
@@ -161,13 +191,13 @@ GLPainter::draw_texture(TextureRequest const& request)
   context.blend_func(sfactor(request.blend), dfactor(request.blend));
   context.bind_texture(texture, request.displacement_texture);
   context.set_texcoords(m_uvs.data(), sizeof(float) * m_uvs.size());
-  context.set_positions(m_vertices.data(), sizeof(float) * m_vertices.size());
+  context.set_positions(m_vertices.data(), sizeof(float) * m_vertices.size(), components);
   context.set_color(Color(request.color.red,
                           request.color.green,
                           request.color.blue,
                           request.color.alpha * request.alpha));
 
-  context.draw_arrays(GL_TRIANGLES, 0, static_cast<GLsizei>(request.srcrects.size() * 2 * 3));
+  context.draw_arrays(GL_TRIANGLES, 0, static_cast<GLsizei>(count));
 
   assert_gl();
 }
@@ -469,6 +499,17 @@ GLPainter::set_clip_rect(Rect const& clip_rect)
 {
   assert_gl();
 
+#ifdef HAVE_OPENXR
+  if (m_video_system.stereo())
+  {
+    // Window scissoring cannot follow the tilted stage. Clip in game coordinates.
+    const auto& program = static_cast<GL33CoreContext&>(m_video_system.get_context()).get_program();
+    glUniform4f(program.get_uniform_location("stage_clip"),
+                static_cast<float>(clip_rect.left), static_cast<float>(clip_rect.top),
+                static_cast<float>(clip_rect.right), static_cast<float>(clip_rect.bottom));
+    return;
+  }
+#endif
   Rect const& rect = m_renderer.get_rect();
   Size const& logical_size = m_renderer.get_logical_size();
 

@@ -1927,3 +1927,45 @@ Game data needs no extra step: Android, wasm and R36S package all of
 The replay dumps (`tools/golden.py`) of a Release build match the
 baselines recorded with a Debug build exactly, so baselines can be
 recorded with either build type.
+
+## Experimental OpenXR diorama on desktop Linux
+
+The native Linux flake enables `-DENABLE_OPENXR=ON`. The headset stays
+inactive until requested on the command line. Start the OpenXR runtime,
+sit facing the intended stage position and run
+
+```sh
+nix run .#supertux-origins -- --vr
+```
+
+For a side-by-side preview without a runtime or headset, use
+
+```sh
+nix run .#supertux-origins -- --vr-simulate data/levels/world1/journey_begins.stlv
+```
+
+Press Return at the level introduction. Both modes use the existing
+keyboard and gamepad bindings. The preview uses a fixed 64 mm eye spacing.
+The real session centres on the first valid head pose, keeping the stage
+upright. The window mirrors both eyes. No VR setting is saved.
+
+The SDL2 and GLAD adaptation of Stunt Island's OpenXR code lives in
+`src/video/gl/xr/`. It uses the current desktop GL context via GLX or
+`XR_MNDX_egl_enable`. Try `SDL_VIDEODRIVER=x11` if the runtime rejects EGL.
+On NixOS the executable needs libuuid, GLVND and the Vulkan loader on its
+RUNPATH. Preloading them before context creation lets SteamVR find those
+libraries by soname. GLES2 and cross builds do not need OpenXR.
+
+The compositor renders shared light and displacement maps once, then
+replays the colour requests with each eye's predicted pose and asymmetric
+frustum. OpenXR can pace extra draws between simulation steps. The stage
+is 1.8 m wide at 1.5 m for landscape views. Each plane scales with its
+distance so the original composition lines up from the centre seat.
+`stage.hpp` maps authored layer ranges to metres, keeping World 1's
+solid layers at -1 and 0 together. Tiles extend backwards by one tile
+width. Transparent texels leave depth untouched. Clip rectangles use
+logical coordinates and the front opening clips scenery as the head moves.
+
+The depth bands are heuristic. Light and displacement remain flat effects,
+and the mirror has no stereo mouse picking. Use a gamepad or keyboard for
+menus. The desktop path without either flag keeps its orthographic camera.

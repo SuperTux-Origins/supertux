@@ -30,6 +30,9 @@ class GLPainter final : public Painter
 public:
   GLPainter(GLVideoSystem& video_system, GLRenderer& renderer);
 
+#ifdef HAVE_OPENXR
+  void set_layer(int layer) override;
+#endif
   void draw_texture(TextureRequest const& request) override;
   void draw_gradient(GradientRequest const& request) override;
   void draw_filled_rect(FillRectRequest const& request) override;

@@ -4,6 +4,12 @@ Tip continues from 09bc574; next bundle after Android include / R36S link / WASM
 PORTING.md / AGENTS.md. Packaging surface (mk/, nix/, flake outputs)
 adapted from Pingus and Windstille.
 
+## Experimental VR
+
+- [x] Linux OpenXR and simulated stereo preview, depth bands and tile extrusion.
+- [ ] Check scale, comfort, frame pacing and layer placement on a physical headset.
+- [ ] Evaluate stereo-aware lighting and picking in the desktop mirror.
+
 ## Immediate / hygiene
 
 - [x] Library dependency matrix written (PORTING.md / AGENTS.md).

@@ -564,7 +564,9 @@ void ScreenManager::loop_iter()
     elapsed_ticks = ms_per_step;
   }
 
-  if (elapsed_ticks < ms_per_step && !g_debug.draw_redundant_frames) {
+  // OpenXR can request fresh head poses between fixed simulation steps.
+  const bool redraw = g_debug.draw_redundant_frames || m_video_system.is_frame_paced();
+  if (elapsed_ticks < ms_per_step && !redraw) {
     // Not enough time for another logical step — wait.
     // Under Emscripten the browser paces via requestAnimationFrame; SDL_Delay
     // here only burns the remaining frame budget or fights the main loop.
@@ -614,8 +616,7 @@ void ScreenManager::loop_iter()
     elapsed_ticks -= ms_per_step;
   }
 
-  if ((steps > 0 && !m_screen_stack.empty())
-      || g_debug.draw_redundant_frames) {
+  if (!m_screen_stack.empty() && (steps > 0 || redraw)) {
     // Draw a frame
     Compositor compositor(m_video_system);
     draw(compositor, *m_fps_statistics);
