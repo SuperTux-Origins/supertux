@@ -13,6 +13,41 @@ added). Open tasks are in [TODO.md](TODO.md). Recipes are adapted from
 See also [AGENTS.md](AGENTS.md) for project standards and the library
 overlap summary.
 
+## Current SDL3 builds
+
+Use [PORTS.md](PORTS.md) for the current package map. Earlier SDL2 notes
+below record the original ports and have been superseded.
+
+- SDL 3.4 supplies PNG output. Screenshots use SDL_SavePNG_IO through
+  PhysFS. The bundled stb_image decoder loads PNG and JPEG assets into
+  RGBA32 surfaces, including on WebAssembly and Android.
+- SDL3_ttf reads fonts from memory to avoid repeated seeks through nested
+  archives. Text input is explicitly enabled on desktop. Android avoids
+  opening the soft keyboard on startup.
+- Added and removed devices both use SDL instance IDs. Manual bindings
+  are shared across joysticks, as in the saved config. The legacy keyboard
+  marker remains readable so users keep their key bindings.
+- SDL3 removed window gamma ramps. The screen shader applies the script
+  gamma value to RGB before blending. Offscreen passes use neutral gamma.
+- The [R36S recipe](mk/r36s/CROSSCOMPILE.md) follows Kurvenrausch. Its
+  unwrapped cross linker resolves absolute libc linker-script paths inside
+  the sysroot. SuperTux needs modern C++20 headers for std::format and
+  std::span, so the game retains the ABI shim and links Eoan's shared
+  libstdc++ and unwinder. SDL itself uses the Eoan development headers.
+  Disable outlined atomics because Eoan's libgcc lacks those helpers.
+  GCC 16 also exports formatting templates that Eoan lacks. The shim
+  explicitly instantiates their header definitions. Eoan OpenAL links
+  sndio, which needs libbsd, so both ship in the PortMaster archive.
+  GCC 16 delegates standard stream initialization to libstdc++. Eoan's
+  GCC 9 runtime expects the executable to construct std::ios_base::Init.
+  Without that object even --version crashes on the first write to cout.
+- MinGW SDL3 splits its import library and DLL into separate outputs.
+  Install SDL3.dll from the out output alongside the game executable.
+- Android collects sources recursively. Exclude video/gl/xr because the
+  desktop OpenXR backend requires GLAD and desktop OpenGL.
+- Headless replays use SDL dummy drivers and the OpenAL Soft null backend.
+  SDL audio settings alone cannot stop OpenAL from contacting PulseAudio.
+
 ---
 
 ## Library breakdown and overlap
@@ -1950,9 +1985,9 @@ view direction. Both eye tracking and submission use that space directly.
 Looking sideways during startup leaves the stage in place. Use the runtime’s
 recenter control to change the origin. The window mirrors both eyes. No VR setting is saved.
 
-The SDL2 and GLAD adaptation of Stunt Island's OpenXR code lives in
+The SDL3 and GLAD adaptation of Stunt Island's OpenXR code lives in
 `src/video/gl/xr/`. It uses the current desktop GL context via GLX or
-`XR_MNDX_egl_enable`. Try `SDL_VIDEODRIVER=x11` if the runtime rejects EGL.
+`XR_MNDX_egl_enable`. Try `SDL_VIDEO_DRIVER=x11` if the runtime rejects EGL.
 On NixOS the executable needs libuuid, GLVND and the Vulkan loader on its
 RUNPATH. Preloading them before context creation lets SteamVR find those
 libraries by soname. GLES2 and cross builds do not need OpenXR.

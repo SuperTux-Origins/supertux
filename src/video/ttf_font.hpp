@@ -18,7 +18,7 @@
 #ifndef HEADER_SUPERTUX_VIDEO_TTF_FONT_HPP
 #define HEADER_SUPERTUX_VIDEO_TTF_FONT_HPP
 
-#include <SDL_ttf.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 #include <string>
 #include <cstdint>
@@ -59,7 +59,7 @@ public:
   TTF_Font* get_ttf_font() const { return m_font; }
 
 private:
-  /** Whole font file kept alive for FreeType seeks (TTF_OpenFontRW). */
+  /** Whole font file kept alive for FreeType seeks (TTF_OpenFontIO). */
   std::vector<uint8_t> m_font_blob;
   TTF_Font* m_font;
   std::string m_filename;

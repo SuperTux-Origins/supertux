@@ -1,8 +1,12 @@
 # TODO — SuperTux multi-platform port
 
-Tip continues from 09bc574; next bundle after Android include / R36S link / WASM offline SDL2 fixes. Library breakdown lives in
-PORTING.md / AGENTS.md. Packaging surface (mk/, nix/, flake outputs)
-adapted from Pingus and Windstille.
+See PORTING.md for the platform dependency matrix.
+
+## SDL3
+
+- [x] Port runtime, tests, and all platform recipes to SDL3 and SDL3_ttf.
+- [x] Build SDL3 for ArkOS against an Ubuntu Eoan arm64 package sysroot.
+- [ ] Verify KMS/DRM video, audio, gamepad hotplug and exit on a physical R36S.
 
 ## Experimental VR
 
@@ -24,7 +28,7 @@ adapted from Pingus and Windstille.
 - [ ] Audit flake.nix against current Pingus / Windstille patterns
       (stb_image, GLES packages, linuxPorts hygiene, full outputs).
 - [ ] Inventory remaining gaps in mk/ and nix/ vs Pingus/Windstille
-      (wasm.nix still shorter; SDL static builds incomplete).
+      (check offline builds after toolchain upgrades).
 - [x] Unit tests in `tests/` were never built (`build_dependencies()`
       force-caches `BUILD_TESTS=OFF`); now `SUPERTUX_BUILD_TESTS`, run by
       `nix build` on native builds.
@@ -67,7 +71,7 @@ adapted from Pingus and Windstille.
 - [x] Drop glm/ext.hpp (packing.inl → endian.h) for MinGW; use glm.hpp + gtx/io.
 - [x] Clean WASM/Android log_warn debug residue; keep AL_NONE + relative SFX.
 - [x] colorspace_oklab.cpp: #include <cfloat> for FLT_MAX (MinGW).
-- [x] R36S: wire freetypeSrc + ProvideSDL2_ttf FreeType resolution (ft2build.h).
+- [x] R36S: wire freetypeSrc + ProvideSDL3 FreeType resolution (ft2build.h).
 - [x] FreeType -U HARFBUZZ/PNG/BROTLI; MinGW postFixup copies real DLLs.
 - [x] nix run Wine apps: supertux-win32 / mingw64 (Pingus mkWineApp).
 - [x] R36S FreeType: custom ftmodule_min.h + ftgzip (link errors).
@@ -85,8 +89,7 @@ adapted from Pingus and Windstille.
 
 - [x] Skeleton `nix/wasm.nix` under emscriptenStdenv; skip checkPhase.
 - [x] libmodplug-wasm + cmake flags so in-tree wstsound configures under EMSCRIPTEN.
-- [ ] Expand wasm deps further: SDL2 / SDL2_image / zlib static builds
-      (see Pingus `mk/wasm/scripts/build-*.sh`).
+- [x] Build static SDL3 for WebAssembly without Emscripten port downloads.
 - [ ] CMake / link flags: `-fexceptions`, `-sDISABLE_EXCEPTION_CATCHING=0`,
       `-sGROWABLE_ARRAYBUFFERS=0`, `-sFULL_ES2=1`, `-sFORCE_FILESYSTEM=1`,
       OpenAL, preload data.
@@ -105,7 +108,6 @@ adapted from Pingus and Windstille.
 - [x] Adapt `mk/android/` and `nix/android.nix` from Pingus (SDLActivity,
       jni, keystore, NDK scaffold).
 - [x] flake packages.supertux-android + android-sdl-libs.
-- [x] Conditional SDL2_mixer prebuilt Android.mk (null mixer for SuperTux).
 - [x] uses-sdk minSdkVersion=22; SUPERTUX_VERSION env in build-apk.sh.
 - [ ] GLES2 only; GameController / touch via controller scm or Android maps.
 - [ ] Macro hygiene for do/while error helpers (NDK clang).
@@ -118,18 +120,16 @@ adapted from Pingus and Windstille.
 
 - [x] Hybrid toolchain skeleton in `nix/r36s.nix` and `mk/r36s/`.
 - [x] flake packages.supertux-r36s + portMaster + arkos-sysroot.
-- [ ] `-nostdlib++` + ArkOS libstdc++, static libgcc; exceptions on device.
+- [ ] Test exceptions on the device with the Eoan libstdc++ and libgcc.
 - [ ] Drop custom SDL_GL_* attributes that break EGL surface creation.
 - [ ] Force 640×480 / non-resizable handheld profile; controller profile
-      using SDL_GameControllerButton layout (DPAD 11–14).
+      using SDL_GamepadButton layout (DPAD 11–14).
 - [ ] stb_image; skip set_icon paths that throw into broken unwind.
 - [ ] Launcher script with valid SuperTux flags only.
-- [ ] Optional sysrootSrc override documented and tested.
 
 ## Windows (MinGW)
 
-- [x] grumnix / win32 inputs present in flake (SDL2, image, ttf, freetype,
-      physfs, curl, glew).
+- [x] Use MinGW SDL3 and build SDL3_ttf with FreeType from source.
 - [x] Flat `exe` + DLL layout and zip packaging (supertux-origins-win32*).
 - [ ] Full external graph under `pkgsCross.mingwW64` still WIP.
 - [ ] `meta.platforms = [ "x86_64-windows" ]` for cross packages.
@@ -218,7 +218,7 @@ consuming project's CMake / flake; only library-generic changes go upstream.
 | wstsound     | all                 | grumbel/wstsound                    | OpenAL, codecs        |
 | miniswig     | SuperTux, Windstille| grumbel/miniswig                    | none                  |
 | squirrel     | SuperTux            | upstream squirrel + local flake     | none                  |
-| glad / obstack / SDL_SavePNG | SuperTux only | various                             | n/a                   |
+| glad / obstack | SuperTux only | various                             | n/a                   |
 
 Order for upstreaming: **tinycmmc → logmich / geomcpp / argpp / sexpcpp / xdgcpp → strutcpp / priocpp → wstsound / tinygettext / miniswig**.
 

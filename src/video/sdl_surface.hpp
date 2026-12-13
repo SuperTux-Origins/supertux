@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_VIDEO_SDL_SURFACE_HPP
 #define HEADER_SUPERTUX_VIDEO_SDL_SURFACE_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <string>
 
 #include "video/sdl_surface_ptr.hpp"
@@ -28,7 +28,7 @@ public:
   static SDLSurfacePtr create_rgba(int width, int height);
   static SDLSurfacePtr create_rgb(int width, int height);
   static SDLSurfacePtr from_file(std::string const& filename);
-  static int save_png(SDL_Surface const& surface, std::string const& filename);
+  static bool save_png(SDL_Surface const& surface, std::string const& filename);
 };
 
 #endif

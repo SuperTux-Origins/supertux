@@ -1,7 +1,7 @@
 /*
  * Minimal FreeType module list for SuperTux (SDL_ttf / TrueType + CFF/OTF).
  * Used when compiling FreeType from FREETYPE_SOURCE_DIR without full drivers.
- * Wire with -DFT_CONFIG_MODULES_H=<path> (see ProvideSDL2_ttf.cmake).
+ * Wire with -DFT_CONFIG_MODULES_H=<path> (see ProvideSDL3.cmake).
  */
 FT_USE_MODULE( FT_Module_Class, autofit_module_class )
 FT_USE_MODULE( FT_Driver_ClassRec, tt_driver_class )

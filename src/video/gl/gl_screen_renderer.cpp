@@ -38,7 +38,7 @@ GLScreenRenderer::start_draw()
   assert_gl();
 
   GLContext& context = m_video_system.get_context();
-  context.bind();
+  context.bind(m_video_system.get_gamma());
 
   context.blend_func(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 

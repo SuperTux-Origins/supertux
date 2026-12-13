@@ -14,10 +14,10 @@
 , squirrel
 , physfs-src ? null
 , squirrel-src ? null
-, sdlSrc ? null
-, sdlVersion ? "2.30.3"
+, sdlSrc
+, sdlVersion
 , freetypeSrc ? null
-, sdl2TtfSrc ? null
+, sdl3TtfSrc ? null
 , version ? null
 }:
 
@@ -176,12 +176,8 @@ EOFPC
     "-DWSTSOUND_WITH_EFX=OFF"
   ];
 
-  # Offline static SDL2 for wasm (Pingus pattern). Avoids -sUSE_SDL=2 which
-  # downloads the emscripten port at compile/link time (nix sandbox has no net).
-  sdl2WasmLibs =
-    if sdlSrc == null then null
-    else pkgs.stdenv.mkDerivation {
-      pname = "sdl2-wasm";
+  sdl3WasmLibs = pkgs.stdenv.mkDerivation {
+      pname = "sdl3-wasm";
       version = sdlVersion;
       dontUnpack = true;
       dontConfigure = true;
@@ -192,31 +188,12 @@ EOFPC
       };
       buildPhase = ''
         runHook preBuild
-        bash ${../mk/wasm/scripts/build-sdl2.sh}
+        bash ${../mk/wasm/scripts/build-sdl3.sh}
         runHook postBuild
       '';
       installPhase = ''
         runHook preInstall
-        mkdir -p $out
-        if [ -d prefix ]; then
-          cp -a prefix/. $out/
-        else
-          mkdir -p $out/lib $out/include
-          find . -name 'libSDL2.a' -exec cp {} $out/lib/ \; || true
-          if [ -d SDL2-src/include ]; then cp -a SDL2-src/include/. $out/include/; fi
-        fi
-        mkdir -p $out/lib/pkgconfig
-        cat > $out/lib/pkgconfig/sdl2.pc <<EOF
-prefix=$out
-exec_prefix=\''${prefix}
-libdir=\''${prefix}/lib
-includedir=\''${prefix}/include
-Name: sdl2
-Description: SDL2 (wasm static)
-Version: ${sdlVersion}
-Libs: -L\''${libdir} -lSDL2
-Cflags: -I\''${includedir} -I\''${includedir}/SDL2
-EOF
+        cp -r prefix "$out"
         runHook postInstall
       '';
     };
@@ -396,14 +373,13 @@ in
       modplugWasm
       oggWasm
       vorbisWasm
-    ] ++ lib.optional (sdl2WasmLibs != null) sdl2WasmLibs;
+      sdl3WasmLibs
+    ];
 
-    # Offline SDL2: do NOT put -sUSE_SDL=2 on CMAKE_C/CXX_FLAGS (triggers
-    # emscripten port download per TU). Headers come from sdl2WasmLibs.
     cmakeFlags = [
       "-DENABLE_OPENGL=ON"
       "-DENABLE_OPENGLES2=ON"
-      "-DUSE_SYSTEM_SDL2_TTF=OFF"
+      "-DSDL3_ROOT=${sdl3WasmLibs}"
       "-DUSE_SYSTEM_PHYSFS=OFF"
       "-DBUILD_TESTS=OFF"
       "-DINSTALL_SUBDIR_BIN=bin"
@@ -411,7 +387,7 @@ in
       "-Dglm_DIR=${glmPrefix}/lib/cmake/glm"
       "-DPRIO_USE_JSONCPP=OFF"
       # Point CMake at static modplug so external/wstsound configures.
-      "-DCMAKE_PREFIX_PATH=${modplugWasm};${vorbisWasm}${lib.optionalString (sdl2WasmLibs != null) ";${sdl2WasmLibs}"}"
+      "-DCMAKE_PREFIX_PATH=${modplugWasm};${vorbisWasm}"
       "-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH"
       "-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH"
       "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH"
@@ -431,8 +407,8 @@ in
       "-DUSE_SYSTEM_SQUIRREL=OFF"
       "-DPROJECT_VERSION_FULL=${version}"
       "-DSUPERTUX_WASM_SHELL=${wasmShell}"
-    ] ++ lib.optionals (sdl2TtfSrc != null) [
-      "-DSDL2_TTF_SOURCE_DIR=${sdl2TtfSrc}"
+    ] ++ lib.optionals (sdl3TtfSrc != null) [
+      "-DSDL3_TTF_SOURCE_DIR=${sdl3TtfSrc}"
     ] ++ lib.optionals (freetypeSrc != null) [
       "-DFREETYPE_SOURCE_DIR=${freetypeSrc}"
     ] ++ lib.optionals (freetypeWasm != null) [
@@ -452,12 +428,6 @@ in
       export LIBRARY_PATH="${vorbisWasm}/lib:${oggWasm}/lib:${modplugWasm}/lib''${LIBRARY_PATH:+:$LIBRARY_PATH}"
       export LDFLAGS="-L${vorbisWasm}/lib -L${oggWasm}/lib -L${modplugWasm}/lib ''${LDFLAGS:-}"
       export CMAKE_PREFIX_PATH="${modplugWasm}''${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
-${lib.optionalString (sdl2WasmLibs != null) ''
-      # Offline static SDL2 (no emscripten port download).
-      export PKG_CONFIG_PATH="${sdl2WasmLibs}/lib/pkgconfig:$PKG_CONFIG_PATH"
-      export CMAKE_PREFIX_PATH="${sdl2WasmLibs}:$CMAKE_PREFIX_PATH"
-      export SDL2_DIR="${sdl2WasmLibs}"
-''}
       emcmake cmake -S . -B build \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=$out \

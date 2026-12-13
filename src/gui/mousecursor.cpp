@@ -81,7 +81,7 @@ MouseCursor::draw(DrawingContext& context)
   if (!g_config->custom_mouse_cursor) return;
   if (m_state != MouseCursorState::HIDE)
   {
-    int x, y;
+    float x, y;
     Uint32 ispressed = SDL_GetMouseState(&x, &y);
 
     if (m_mobile_mode)
@@ -90,7 +90,7 @@ MouseCursor::draw(DrawingContext& context)
       y = m_y;
     }
 
-    if (ispressed & SDL_BUTTON(1) || ispressed & SDL_BUTTON(2))
+    if (ispressed & SDL_BUTTON_MASK(1) || ispressed & SDL_BUTTON_MASK(2))
     {
       apply_state(MouseCursorState::CLICK);
     }

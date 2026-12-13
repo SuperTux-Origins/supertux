@@ -20,7 +20,7 @@
 #include <format>
 #include <iosfwd>
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <algorithm>
 #include <tuple>
 

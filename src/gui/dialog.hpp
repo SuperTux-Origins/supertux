@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_GUI_DIALOG_HPP
 #define HEADER_SUPERTUX_GUI_DIALOG_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <functional>
 #include <string>
 #include <vector>

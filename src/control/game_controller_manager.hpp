@@ -17,6 +17,7 @@
 #ifndef HEADER_SUPERTUX_CONTROL_GAME_CONTROLLER_MANAGER_HPP
 #define HEADER_SUPERTUX_CONTROL_GAME_CONTROLLER_MANAGER_HPP
 
+#include <SDL3/SDL.h>
 #include <array>
 #include <unordered_map>
 #include <vector>
@@ -24,10 +25,6 @@
 #include "control/controller.hpp"
 
 class InputManager;
-struct SDL_ControllerAxisEvent;
-struct SDL_ControllerButtonEvent;
-struct _SDL_GameController;
-typedef struct _SDL_GameController SDL_GameController;
 
 /**
  * Manages GameControllers.
@@ -40,26 +37,26 @@ public:
   GameControllerManager(InputManager* parent);
   ~GameControllerManager();
 
-  void process_button_event(SDL_ControllerButtonEvent const& ev);
-  void process_axis_event(SDL_ControllerAxisEvent const& ev);
+  void process_button_event(SDL_GamepadButtonEvent const& ev);
+  void process_axis_event(SDL_GamepadAxisEvent const& ev);
 
-  void on_controller_added(int joystick_index);
-  void on_controller_removed(int instance_id);
+  void on_controller_added(SDL_JoystickID instance_id);
+  void on_controller_removed(SDL_JoystickID instance_id);
 
   void on_player_removed(int player_id);
   bool has_corresponding_game_controller(int player_id) const;
 
   /** @returns 0 if success, 1 if controller doesn't support rumbling, 2 if game doesn't support rumbling */
-  int rumble(SDL_GameController* controller) const;
+  int rumble(SDL_Gamepad* controller) const;
 
-  void bind_controller(SDL_GameController* controller, int player_id);
+  void bind_controller(SDL_Gamepad* controller, int player_id);
 
-  std::unordered_map<SDL_GameController*, int>& get_controller_mapping() { return m_game_controllers; }
+  std::unordered_map<SDL_Gamepad*, int>& get_controller_mapping() { return m_game_controllers; }
 
 private:
   InputManager* m_parent;
   int m_deadzone;
-  std::unordered_map<SDL_GameController*, int> m_game_controllers;
+  std::unordered_map<SDL_Gamepad*, int> m_game_controllers;
   std::array<bool, static_cast<int>(Control::CONTROLCOUNT)> m_stick_state;
   std::array<bool, static_cast<int>(Control::CONTROLCOUNT)> m_button_state;
 

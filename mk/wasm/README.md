@@ -12,15 +12,13 @@ SDL builds and a simple static file server.
 ## Primary path
 
 ```bash
-nix build .#supertux-wasm
+nix build .#supertux-origins-wasm
 ```
 
-Uses `emscriptenStdenv` + CMake EMSCRIPTEN path. Currently marked broken
-until static wasm builds of physfs / squirrel / wstsound / tinycmmc land
-(or CMake soft-disables them under EMSCRIPTEN).
+The flake builds static SDL3 offline and links SDL3_ttf with FreeType.
 
 ## Scripts
 
 - `scripts/build-app.sh` — emcmake orchestration (defaults: `supertux-origins`)
-- `scripts/build-sdl2*.sh` / `build-zlib.sh` — offline static ports
+- `scripts/build-sdl3.sh` / `build-zlib.sh` — offline static ports
 - `scripts/serve.sh` — local HTTP server for the HTML/JS/WASM output

@@ -22,7 +22,7 @@
 #include <string>
 #include <vector>
 
-#include <SDL_image.h>
+#include <SDL3/SDL.h>
 
 class Color final
 {

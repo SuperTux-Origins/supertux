@@ -3,7 +3,7 @@
 
 #include "vr.h"
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 #include <glad/gl.h>
 
@@ -245,7 +245,7 @@ static int open_runtime(Vr *vr, const char *app_name)
     if (ok && use_egl) {
         if (!has_extension(exts, n, XR_MNDX_EGL_ENABLE_EXTENSION_NAME)) {
             fprintf(stderr, "SuperTux: VR: the window uses EGL, which this OpenXR runtime "
-                            "does not support (XR_MNDX_egl_enable). Try SDL_VIDEODRIVER=x11.\n");
+                            "does not support (XR_MNDX_egl_enable). Try SDL_VIDEO_DRIVER=x11.\n");
             ok = 0;
         }
         enable[enable_n++] = XR_MNDX_EGL_ENABLE_EXTENSION_NAME;

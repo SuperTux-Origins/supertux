@@ -10,7 +10,7 @@ Recipes adapted from [Pingus](https://github.com/Pingus/pingus) and
 
 | Platform       | API            | Notes                          |
 |----------------|----------------|--------------------------------|
-| Desktop Linux  | OpenGL 3.3     | GLEW via `ProvideOpenGL.cmake` |
+| Desktop Linux  | OpenGL 3.3     | GLAD via `ProvideOpenGL.cmake` |
 | Windows MinGW  | OpenGL         | grumnix prebuilts              |
 | WebAssembly    | WebGL (ES2)    | `ENABLE_OPENGLES2=ON`          |
 | Android        | GLES2          | NDK, SDLActivity               |
@@ -22,10 +22,10 @@ Recipes adapted from [Pingus](https://github.com/Pingus/pingus) and
 |--------|--------|------|
 | `supertux-origins` | Working (desktop) | `supertux-origins.nix` |
 | `supertux-origins-win32` / `-zip` | Working (packaging) | `flake.nix` |
-| `supertux-wasm` | Scaffold (`broken`) | `nix/wasm.nix` |
-| `supertux-android` / APK | Scaffold | `nix/android.nix` + `mk/android/` |
-| `arkos-sysroot` | Scaffold (placeholder URL) | `nix/r36s.nix` |
-| `supertux-r36s` / PortMaster | Scaffold | `nix/r36s.nix` + `mk/r36s/` |
+| `supertux-origins-wasm` | Static SDL3 | `nix/wasm.nix` |
+| `supertux-origins-android` / APK | Bundled SDL3 | `nix/android.nix` + `mk/android/` |
+| `supertux-origins-arkos-sysroot` | Eoan arm64 packages | `nix/r36s.nix` |
+| `supertux-origins-r36s` / PortMaster | Bundled SDL3 | `nix/r36s.nix` + `mk/r36s/` |
 
 ## Directory map
 
@@ -34,31 +34,30 @@ mk/
   cmake/SuperTux/     # Provide* modules, version, install
   emscripten/         # template.html.in, icons, patches
   wasm/               # build-app.sh, offline SDL scripts, serve.sh
-  android/            # ndk-build scripts (app/ tree still TODO)
+  android/            # ndk-build scripts
   r36s/               # toolchain cmake, sysroot helpers, cxxabi shim
 nix/
   wasm.nix            # emscriptenStdenv package
-  wasm-pingus-reference.nix
   android.nix         # reusable mkApk / SDL lib builders
   r36s.nix            # hybrid aarch64 + ArkOS sysroot
 ```
 
-## Dependency strategy by platform
+## SDL dependencies
 
-- **Desktop / Windows**: system or grumnix packages (SDL2, image, ttf, physfs,
-  curl, glew, squirrel, tinycmmc family, wstsound).
-- **WASM**: Emscripten `-sUSE_SDL=2` / image / freetype ports for the core;
-  static wasm builds still required for physfs, squirrel, wstsound, tinycmmc
-  (or CMake soft-disable). See PORTING.md.
-- **Android**: NDK-built SDL2 (+ image), GLES2, stb_image if needed; NDK r27+.
-- **R36S**: ArkOS sysroot libs (SDL2, GLES, …) + static libgcc; header-only
-  glm from nixpkgs; no desktop Mesa/GLEW.
+All targets use SDL 3.4 or newer, SDL3_ttf, and the bundled stb_image decoder.
+Linux uses the nixpkgs SDL3 and SDL3_ttf packages. MinGW, Android, WebAssembly
+and R36S compile SDL3_ttf from the same pinned source with FreeType.
 
-## Build examples (once green)
+WebAssembly links static SDL3. Android packages libSDL3.so and SDLActivity.
+Windows ships SDL3.dll. The R36S port ships libSDL3.so.0 built against
+the Eoan sysroot. See [R36S packaging](mk/r36s/CROSSCOMPILE.md).
+
+## Build examples
 
 ```bash
 nix build .#supertux-origins
 nix build .#supertux-origins-win32-zip
-nix build .#supertux-wasm          # currently broken meta
-nix build .#supertux-r36s          # needs published sysroot tarball
+nix build .#supertux-origins-wasm
+nix build .#supertux-origins-android
+nix build .#supertux-origins-r36s-portmaster-zip
 ```

@@ -99,7 +99,7 @@ GLTexture::GLTexture(SDL_Surface const& image, Sampler const& sampler) :
   // 'image' to minimize OpenGL blending artifacts at the borders
   if (m_image_width != m_texture_width || m_image_height != m_texture_height)
   {
-    if (SDL_MUSTLOCK(convert)) {
+    if (SDL_MUSTLOCK(convert.get())) {
       SDL_LockSurface(convert.get());
     }
 
@@ -121,16 +121,16 @@ GLTexture::GLTexture(SDL_Surface const& image, Sampler const& sampler) :
 
     if (m_image_width != m_texture_width && m_image_height != m_texture_height)
     {
-      const int bpp = convert->format->BytesPerPixel;
+      const int bpp = SDL_BYTESPERPIXEL(convert->format);
       const int x = m_image_width - 1;
       const int y = m_image_height - 1;
       Uint32 color = 0;
       memcpy(&color, static_cast<uint8_t*>(convert->pixels) + y * convert->pitch + x * bpp, bpp);
       SDL_Rect dstrect{m_image_width, m_image_height, m_texture_width, m_texture_height};
-      SDL_FillRect(convert.get(), &dstrect, color);
+      SDL_FillSurfaceRect(convert.get(), &dstrect, color);
     }
 
-    if (SDL_MUSTLOCK(convert)) {
+    if (SDL_MUSTLOCK(convert.get())) {
       SDL_UnlockSurface(convert.get());
     }
   }
@@ -141,9 +141,9 @@ GLTexture::GLTexture(SDL_Surface const& image, Sampler const& sampler) :
 
   try {
     GLenum sdl_format;
-    if (convert->format->BytesPerPixel == 3) {
+    if (SDL_BYTESPERPIXEL(convert->format) == 3) {
       sdl_format = GL_RGB;
-    } else if (convert->format->BytesPerPixel == 4) {
+    } else if (SDL_BYTESPERPIXEL(convert->format) == 4) {
       sdl_format = GL_RGBA;
     } else {
       sdl_format = GL_RGBA; // NOLINT
@@ -153,14 +153,14 @@ GLTexture::GLTexture(SDL_Surface const& image, Sampler const& sampler) :
     glBindTexture(GL_TEXTURE_2D, m_handle);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 #if defined(GL_UNPACK_ROW_LENGTH) || defined(USE_GLBINDING)
-    glPixelStorei(GL_UNPACK_ROW_LENGTH, convert->pitch/convert->format->BytesPerPixel);
+    glPixelStorei(GL_UNPACK_ROW_LENGTH, convert->pitch/SDL_BYTESPERPIXEL(convert->format));
 #else
     /* OpenGL ES doesn't support UNPACK_ROW_LENGTH, let's hope SDL didn't add
      * padding bytes, otherwise we need some extra code here... */
-    assert(convert->pitch == static_cast<int>(m_texture_width * convert->format->BytesPerPixel));
+    assert(convert->pitch == static_cast<int>(m_texture_width * SDL_BYTESPERPIXEL(convert->format)));
 #endif
 
-    if (SDL_MUSTLOCK(convert)) {
+    if (SDL_MUSTLOCK(convert.get())) {
       SDL_LockSurface(convert.get());
     }
 

@@ -171,7 +171,7 @@ MobileController::update()
   m_up = m_down = m_left = m_right = m_jump = m_action = m_cheats = m_debug = m_escape = false;
 
   // Allow using on-screen controls with the mouse
-  int x, y;
+  float x, y;
   auto buttons = SDL_GetMouseState(&x, &y);
   if ((buttons & SDL_BUTTON_LMASK) != 0)
   {
@@ -219,7 +219,7 @@ bool
 MobileController::process_finger_down_event(SDL_TouchFingerEvent const& event)
 {
   Vector pos(event.x * float(m_screen_width), event.y * float(m_screen_height));
-  m_fingers[event.fingerId] = pos;
+  m_fingers[event.fingerID] = pos;
   return m_rect_jump.contains(pos) ||
     m_rect_action.contains(pos) ||
     m_rect_escape.contains(pos) ||
@@ -232,7 +232,7 @@ bool
 MobileController::process_finger_up_event(SDL_TouchFingerEvent const& event)
 {
   Vector pos(event.x * float(m_screen_width), event.y * float(m_screen_height));
-  m_fingers.erase(event.fingerId);
+  m_fingers.erase(event.fingerID);
   return m_rect_jump.contains(pos) ||
     m_rect_action.contains(pos) ||
     m_rect_escape.contains(pos) ||
@@ -245,7 +245,7 @@ bool
 MobileController::process_finger_motion_event(SDL_TouchFingerEvent const& event)
 {
   Vector pos(event.x * float(m_screen_width), event.y * float(m_screen_height));
-  m_fingers[event.fingerId] = pos;
+  m_fingers[event.fingerID] = pos;
   return m_rect_jump.contains(pos) ||
     m_rect_action.contains(pos) ||
     m_rect_escape.contains(pos) ||

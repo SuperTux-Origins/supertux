@@ -36,7 +36,6 @@
 #include "video/compositor.hpp"
 #include <cstdio>
 
-
 #ifdef __EMSCRIPTEN__
 #  include <emscripten.h>
 #endif
@@ -327,64 +326,49 @@ ScreenManager::process_events()
   {
     switch (event.type)
     {
-      case SDL_FINGERDOWN:
+      case SDL_EVENT_FINGER_DOWN:
+      case SDL_EVENT_FINGER_UP:
+      case SDL_EVENT_FINGER_CANCELED:
+      case SDL_EVENT_FINGER_MOTION:
       {
-        SDL_Event old_event = event;
+        const auto finger = event.tfinger;
+        const bool down = finger.type == SDL_EVENT_FINGER_DOWN;
+        const bool motion = finger.type == SDL_EVENT_FINGER_MOTION;
+        const bool handled = down ? m_mobile_controller.process_finger_down_event(finger) :
+                             motion ? m_mobile_controller.process_finger_motion_event(finger) :
+                                      m_mobile_controller.process_finger_up_event(finger);
 
-        SDL_Event event2;
+        const auto size = m_video_system.get_window_size();
+        const float x = finger.x * static_cast<float>(size.width);
+        const float y = finger.y * static_cast<float>(size.height);
+        // Always release a click, even when the finger moved onto the virtual pad.
+        if (!motion && (!down || !handled))
+        {
+          SDL_Event click{};
+          click.button.type = down ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
+          click.button.windowID = finger.windowID;
+          click.button.which = SDL_TOUCH_MOUSEID;
+          click.button.button = SDL_BUTTON_LEFT;
+          click.button.down = down;
+          click.button.clicks = 1;
+          click.button.x = x;
+          click.button.y = y;
+          SDL_PushEvent(&click);
+        }
+        if (handled || finger.type == SDL_EVENT_FINGER_CANCELED)
+          break;
 
-        if (m_mobile_controller.process_finger_down_event(event.tfinger))
-          break; // Event was processed by touch controls, do not generate mouse event
-
-        event2.type = SDL_MOUSEBUTTONDOWN;
-        event2.button.button = SDL_BUTTON_LEFT;
-        event2.button.x = Sint32(old_event.tfinger.x * float(m_video_system.get_window_size().width));
-        event2.button.y = Sint32(old_event.tfinger.y * float(m_video_system.get_window_size().height));
-        SDL_PushEvent(&event2);
-
-        event.type = SDL_MOUSEMOTION;
-        event.motion.x = event2.button.x;
-        event.motion.y = event2.button.y;
-        MouseCursor::current()->set_pos(event.button.x, event.button.y);
+        event = {};
+        event.motion.type = SDL_EVENT_MOUSE_MOTION;
+        event.motion.windowID = finger.windowID;
+        event.motion.which = SDL_TOUCH_MOUSEID;
+        event.motion.x = x;
+        event.motion.y = y;
+        event.motion.xrel = finger.dx * static_cast<float>(size.width);
+        event.motion.yrel = finger.dy * static_cast<float>(size.height);
+        MouseCursor::current()->set_pos(static_cast<int>(x), static_cast<int>(y));
         break;
       }
-
-      case SDL_FINGERUP:
-      {
-        SDL_Event old_event = event;
-
-        // Always generate mouse up event, because the finger can generate mouse click
-        // and then move to the screen button, and the mouse button will stay pressed
-        SDL_Event event2;
-        event2.type = SDL_MOUSEBUTTONUP;
-        event2.button.button = SDL_BUTTON_LEFT;
-        event2.button.x = Sint32(old_event.tfinger.x * float(m_video_system.get_window_size().width));
-        event2.button.y = Sint32(old_event.tfinger.y * float(m_video_system.get_window_size().height));
-        SDL_PushEvent(&event2);
-
-        if (m_mobile_controller.process_finger_up_event(event.tfinger))
-          break; // Event was processed by touch controls, do not generate mouse event
-
-        event.type = SDL_MOUSEMOTION;
-        event.motion.x = event2.button.x;
-        event.motion.y = event2.button.y;
-        MouseCursor::current()->set_pos(event.button.x, event.button.y);
-        break;
-      }
-
-      case SDL_FINGERMOTION:
-        SDL_Event old_event = event;
-
-        if (m_mobile_controller.process_finger_motion_event(event.tfinger))
-          break; // Event was processed by touch controls, do not generate mouse event
-
-        event.type = SDL_MOUSEMOTION;
-        event.motion.x = Sint32(old_event.tfinger.x * float(m_video_system.get_window_size().width));
-        event.motion.y = Sint32(old_event.tfinger.y * float(m_video_system.get_window_size().height));
-        event.motion.xrel = Sint32(old_event.tfinger.dx * float(m_video_system.get_window_size().width));
-        event.motion.yrel = Sint32(old_event.tfinger.dy * float(m_video_system.get_window_size().height));
-        MouseCursor::current()->set_pos(event.motion.x, event.motion.y);
-        break;
     }
     m_input_manager.process_event(event);
 
@@ -392,40 +376,35 @@ ScreenManager::process_events()
 
     switch (event.type)
     {
-      case SDL_QUIT:
+      case SDL_EVENT_QUIT:
         quit();
         break;
 
-      case SDL_WINDOWEVENT:
-        switch (event.window.event)
-        {
-          case SDL_WINDOWEVENT_RESIZED:
-            m_video_system.on_resize(event.window.data1, event.window.data2);
-            m_menu_manager->on_window_resize();
-            break;
+      case SDL_EVENT_WINDOW_RESIZED:
+        m_video_system.on_resize(event.window.data1, event.window.data2);
+        m_menu_manager->on_window_resize();
+        break;
 
-          case SDL_WINDOWEVENT_HIDDEN:
-          case SDL_WINDOWEVENT_FOCUS_LOST:
-            if (g_config->pause_on_focusloss)
-            {
-              if (session != nullptr && session->is_active() && !Level::current()->m_suppress_pause_menu)
-              {
-                session->toggle_pause();
-              }
-            }
-            break;
+      case SDL_EVENT_WINDOW_HIDDEN:
+      case SDL_EVENT_WINDOW_FOCUS_LOST:
+        if (g_config->pause_on_focusloss)
+        {
+          if (session != nullptr && session->is_active() && !Level::current()->m_suppress_pause_menu)
+          {
+            session->toggle_pause();
+          }
         }
         break;
 
-      case SDL_KEYDOWN:
-        if (event.key.keysym.sym == SDLK_F10)
+      case SDL_EVENT_KEY_DOWN:
+        if (event.key.key == SDLK_F10)
         {
           g_config->show_fps = !g_config->show_fps;
         }
 #ifndef __EMSCRIPTEN__ // Emscripten builds manage this through JS code
-        else if (event.key.keysym.sym == SDLK_F11 ||
-                 ((event.key.keysym.mod & KMOD_LALT || event.key.keysym.mod & KMOD_RALT) &&
-                 (event.key.keysym.sym == SDLK_KP_ENTER || event.key.keysym.sym == SDLK_RETURN)))
+        else if (event.key.key == SDLK_F11 ||
+                 ((event.key.mod & SDL_KMOD_LALT || event.key.mod & SDL_KMOD_RALT) &&
+                 (event.key.key == SDLK_KP_ENTER || event.key.key == SDLK_RETURN)))
         {
           g_config->use_fullscreen = !g_config->use_fullscreen;
           m_video_system.apply_config();
@@ -434,8 +413,8 @@ ScreenManager::process_events()
 #endif
 #ifdef STEAM_BUILD
         // Shift+Tab opens the overlay; pause the game
-        else if (event.key.keysym.sym == SDLK_TAB &&
-                 (event.key.keysym.mod & KMOD_LSHIFT || event.key.keysym.mod & KMOD_RSHIFT))
+        else if (event.key.key == SDLK_TAB &&
+                 (event.key.mod & SDL_KMOD_LSHIFT || event.key.mod & SDL_KMOD_RSHIFT))
         {
           if (session != nullptr && session->is_active() && !Level::current()->m_suppress_pause_menu)
           {
@@ -443,13 +422,13 @@ ScreenManager::process_events()
           }
         }
 #endif
-        else if (event.key.keysym.sym == SDLK_PRINTSCREEN ||
-                 event.key.keysym.sym == SDLK_F12)
+        else if (event.key.key == SDLK_PRINTSCREEN ||
+                 event.key.key == SDLK_F12)
         {
           m_video_system.do_take_screenshot();
         }
-        else if (event.key.keysym.sym == SDLK_F2 &&
-                 event.key.keysym.mod & KMOD_CTRL)
+        else if (event.key.key == SDLK_F2 &&
+                 event.key.mod & SDL_KMOD_CTRL)
         {
           g_config->developer_mode = !g_config->developer_mode;
           log_info("developer mode: {}", g_config->developer_mode);
@@ -458,8 +437,8 @@ ScreenManager::process_events()
 
       // NOTE: Steam recommends leaving this behavior in. If it turns out to be
       // impractical for users, please add `#ifdef STEAM_BUILD` code around it.
-      case SDL_JOYDEVICEREMOVED:
-      case SDL_CONTROLLERDEVICEREMOVED:
+      case SDL_EVENT_JOYSTICK_REMOVED:
+      case SDL_EVENT_GAMEPAD_REMOVED:
         if (session != nullptr && session->is_active() && !Level::current()->m_suppress_pause_menu)
         {
           session->toggle_pause();

@@ -1,5 +1,5 @@
 # SuperTux Origins — jni module Android.mk
-# SDL2 prebuilts live in sibling jni/SDL/ (see nix/android.nix sdlPrebuiltAndroidMk).
+# SDL3 prebuilts live in sibling jni/SDL/ (see nix/android.nix sdlPrebuiltAndroidMk).
 
 LOCAL_PATH := $(call my-dir)
 
@@ -51,7 +51,6 @@ endif
 # ---------------------------------------------------------------------------
 # FreeType + SDL_ttf
 # ndk-build loads this file as jni/src/Android.mk → LOCAL_PATH = jni/src.
-# Stage FreeType at jni/src/freetype/ and SDL_ttf.c next to this Makefile.
 # ---------------------------------------------------------------------------
 ifneq ($(wildcard $(LOCAL_PATH)/freetype/include/ft2build.h),)
   FREETYPE_SAVE_PATH := $(LOCAL_PATH)
@@ -61,15 +60,6 @@ ifneq ($(wildcard $(LOCAL_PATH)/freetype/include/ft2build.h),)
   SUPERTUX_HAVE_FREETYPE := 1
 endif
 
-ifneq ($(wildcard $(LOCAL_PATH)/SDL_ttf.c),)
-  SUPERTUX_SDL_TTF_SRC := SDL_ttf.c
-endif
-
-ifdef SUPERTUX_SDL_TTF_SRC
-  ifdef SUPERTUX_HAVE_FREETYPE
-    SUPERTUX_HAVE_SDL_TTF := 1
-  endif
-endif
 
 # ---------------------------------------------------------------------------
 # libmain — full game + staged deps (build-apk.sh copies src/ + external into here)
@@ -83,10 +73,8 @@ RWILDCARD = $(foreach d,$(wildcard $1*),$(call RWILDCARD,$d/,$2) $(filter $(subs
 LOCAL_SRC_FILES := $(patsubst $(LOCAL_PATH)/%,%,$(call RWILDCARD,$(LOCAL_PATH)/,%.cpp))
 LOCAL_SRC_FILES += $(patsubst $(LOCAL_PATH)/%,%,$(call RWILDCARD,$(LOCAL_PATH)/,%.c))
 
-# Never ship the Android scaffold placeholder once real sources are present.
-LOCAL_SRC_FILES := $(filter-out placeholder.cpp,$(LOCAL_SRC_FILES))
 # Platform / optional backends not built on Android.
-LOCAL_SRC_FILES := $(filter-out %/win32/% win32/%,$(LOCAL_SRC_FILES))
+LOCAL_SRC_FILES := $(filter-out video/gl/xr/% win32/%,$(LOCAL_SRC_FILES))
 LOCAL_SRC_FILES := $(filter-out %/json_reader_impl.cpp %/json_writer_impl.cpp %/jsonpretty_writer_impl.cpp,$(LOCAL_SRC_FILES))
 # squirrel ships an interpreter tool we do not need.
 LOCAL_SRC_FILES := $(filter-out %/sq/sq.c %/sq/sq.cpp deps/squirrel/sq/%,$(LOCAL_SRC_FILES))
@@ -102,25 +90,10 @@ ifndef SUPERTUX_HAVE_VORBIS
 LOCAL_SRC_FILES := $(filter-out %/ogg_sound_file.cpp,$(LOCAL_SRC_FILES))
 endif
 LOCAL_SRC_FILES := $(filter-out freetype/% %/freetype/%,$(LOCAL_SRC_FILES))
-# Real SDL_ttf is a static module; drop the stub when present.
-# Always provide TTF symbols: real SDL_ttf.c or explicit stub path.
-ifdef SUPERTUX_HAVE_SDL_TTF
-# RWILDCARD already picked up SDL_ttf.c — drop it before the explicit add
-# so the object is not linked twice (duplicate TTF_* symbols).
-LOCAL_SRC_FILES := $(filter-out %/sdl_ttf_stub.c sdl_ttf_stub.c \
-	%/SDL_ttf.c SDL_ttf.c,$(LOCAL_SRC_FILES))
-LOCAL_SRC_FILES += $(SUPERTUX_SDL_TTF_SRC)
-LOCAL_CFLAGS += -DTTF_USE_HARFBUZZ=0
-LOCAL_CPPFLAGS += -DTTF_USE_HARFBUZZ=0
-else
-# Permanent fallback next to Android.mk (also may exist under src/ from build-apk).
-LOCAL_SRC_FILES := $(filter-out %/sdl_ttf_stub.c sdl_ttf_stub.c,$(LOCAL_SRC_FILES))
-LOCAL_SRC_FILES += sdl_ttf_stub.c
-endif
 
 LOCAL_C_INCLUDES := \
 	$(LOCAL_PATH)/../SDL/include \
-	$(LOCAL_PATH)/../SDL/include/SDL2 \
+	$(LOCAL_PATH)/ttf/include \
 	$(LOCAL_PATH) \
 	$(LOCAL_PATH)/../external_includes \
 	$(LOCAL_PATH)/../external_includes/argpp \
@@ -139,7 +112,6 @@ LOCAL_C_INCLUDES := \
 	$(LOCAL_PATH)/deps/sexpcpp \
 	$(LOCAL_PATH)/deps/squirrel/include \
 	$(LOCAL_PATH)/deps/physfs/src \
-	$(LOCAL_PATH)/deps/SDL_SavePNG \
 	$(LOCAL_PATH)/deps/obstack
 
 ifeq ($(ENABLE_ANDROID_SOUND),1)
@@ -147,7 +119,7 @@ LOCAL_C_INCLUDES += $(LOCAL_PATH)/../audio/include
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/../audio/include/AL
 endif
 
-LOCAL_SHARED_LIBRARIES := SDL2
+LOCAL_SHARED_LIBRARIES := SDL3
 
 LOCAL_LDLIBS := -llog -landroid -lz -lGLESv2 -lEGL
 
@@ -160,13 +132,11 @@ LOCAL_STATIC_LIBRARIES += vorbisfile vorbis ogg
 endif
 endif
 
-ifdef SUPERTUX_HAVE_SDL_TTF
 LOCAL_WHOLE_STATIC_LIBRARIES += freetype
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/freetype/include
-endif
 
 LOCAL_CPPFLAGS := -std=c++20 -frtti -fexceptions -fexperimental-library \
-	-DANDROID -DUSE_OPENGLES2 -DUSE_SDL2 -DENABLE_TOUCHSCREEN_SUPPORT \
+	-DANDROID -DUSE_OPENGLES2 -DENABLE_TOUCHSCREEN_SUPPORT \
 	-DGLM_ENABLE_EXPERIMENTAL \
 	-DWSTSOUND_WITH_MODPLUG=1 \
 	-DWSTSOUND_WITH_MPG123=0 \
@@ -183,7 +153,7 @@ LOCAL_CPPFLAGS += -DWSTSOUND_WITH_VORBIS=0
 LOCAL_CFLAGS += -DWSTSOUND_WITH_VORBIS=0
 endif
 
-LOCAL_CFLAGS := -DANDROID -DUSE_OPENGLES2 -DUSE_SDL2 -DENABLE_TOUCHSCREEN_SUPPORT \
+LOCAL_CFLAGS := -DANDROID -DUSE_OPENGLES2 -DENABLE_TOUCHSCREEN_SUPPORT \
 	-DGLM_ENABLE_EXPERIMENTAL \
 	-DWSTSOUND_WITH_MODPLUG=1 \
 	-DWSTSOUND_WITH_MPG123=0 \

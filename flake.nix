@@ -35,16 +35,6 @@
     physfs-win32.inputs.nixpkgs.follows = "nixpkgs";
     physfs-win32.inputs.tinycmmc.follows = "tinycmmc";
 
-    SDL2-win32.url = "github:grumnix/SDL2-win32";
-    SDL2-win32.inputs.nixpkgs.follows = "nixpkgs";
-
-    SDL2_image-win32.url = "github:grumnix/SDL2_image-win32";
-    SDL2_image-win32.inputs.nixpkgs.follows = "nixpkgs";
-
-    SDL2_ttf-win32.url = "github:grumnix/SDL2_ttf-win32";
-    SDL2_ttf-win32.inputs.nixpkgs.follows = "nixpkgs";
-    SDL2_ttf-win32.inputs.tinycmmc.follows = "tinycmmc";
-
     # Prebuilt/cross MinGW OpenAL Soft + libmodplug (Pingus pattern; avoid
     # pkgsCross.openal → ffmpeg on Windows).
     openal-soft-win32.url = "git+https://github.com/grumnix/openal-soft-win32.git";
@@ -80,38 +70,19 @@
       flake = false;
     };
 
-    # SDL2_ttf sources for R36S / Android when system SDL2_ttf is absent.
-    sdl2-ttf-src = {
-      url = "https://github.com/libsdl-org/SDL_ttf/archive/refs/tags/release-2.22.0.tar.gz";
-      flake = false;
-    };
-
-    # FreeType for Android SDL2_ttf (and offline targets without system FT).
+    # FreeType for Android SDL3_ttf (and offline targets without system FT).
     freetype-src = {
       url = "https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.13.2.tar.xz";
       flake = false;
     };
 
-    # Android: SDL2 sources for ndk-build prebuilts
-    sdl2-src = {
-      url = "https://github.com/libsdl-org/SDL/releases/download/release-2.30.3/SDL2-2.30.3.tar.gz";
-      flake = false;
-    };
-    sdl2-image-src = {
-      url = "https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.2/SDL2_image-2.8.2.tar.gz";
-      flake = false;
-    };
-
-    arkosSysrootSrc.url = "github:grumnix/arkos-sysroot";
-    arkosSysrootSrc.flake = false;
   };
 
   outputs = { self, nixpkgs, flake-utils,
               tinycmmc,
-              SDL2-win32, SDL2_image-win32, physfs-win32, SDL2_ttf-win32,
+              physfs-win32,
               openal-soft-win32, libmodplug-win32,
-              miniswig, xdgcpp, squirrel, physfs-src, squirrel-src, sdl2-ttf-src, freetype-src, sdl2-src, sdl2-image-src,
-              arkosSysrootSrc
+              miniswig, xdgcpp, squirrel, physfs-src, squirrel-src, freetype-src
             }:
 
     # Linux only — no Darwin (nixpkgs 26.11 dropped x86_64-darwin; we do not
@@ -154,8 +125,8 @@
               export WINEPREFIX=$(mktemp -d)
               export WINEARCH=win64
               export WINEDLLOVERRIDES="mscoree,mshtml="
-              # Prefer bundled SDL2 DLLs next to the exe over Wine's.
-              export WINEDLLOVERRIDES="SDL2,SDL2_image,SDL2_ttf=n,$WINEDLLOVERRIDES"
+              # Prefer bundled SDL3 DLLs next to the exe over Wine's.
+              export WINEDLLOVERRIDES="SDL3=n,$WINEDLLOVERRIDES"
               trap 'rm -rf "$WINEPREFIX"' EXIT
               ${pkgs.wineWow64Packages.stable}/bin/wineboot --init >/dev/null 2>&1 || true
               # Flat package: exe + dlls at root. Store mingw package: bin/*.exe.
@@ -184,7 +155,6 @@
         # Helper for MinGW prebuilt flakes (not a package output).
 
         # Windows (MinGW-w64) — patterned after Pingus mkPingus:
-        #   SDL2* from grumnix *-win32 flakes as packages.${system}.SDL2-win64
         #   C++ deps ideally built with pkgsCross.mingwW64 (not host Linux libs)
         #
         # Nix gotcha: `a or b or throw "x"` is parsed as `(a or b or throw) "x"`
@@ -220,7 +190,6 @@
           in
             if found != [] then builtins.head found
             else throw ("pickWinFlakePkg: none of ${builtins.toString names} under packages.${sys} (have: ${builtins.toString systems})");
-
 
       in
       rec {
@@ -262,9 +231,6 @@
           supertux-origins = pkgs.callPackage ./supertux-origins.nix {
             inherit self;
             versionFull = version;
-            SDL2 = pkgs.SDL2;
-            SDL2_image = pkgs.SDL2_image;
-            SDL2_ttf = pkgs.SDL2_ttf;
             sexpcpp = sexpcpp-pkg;
             squirrel = squirrel.packages.${system}.default;
             tinycmmc = tinycmmc.packages.${system}.default;
@@ -285,9 +251,6 @@
           supertux-origins-gles2 = pkgs.callPackage ./supertux-origins.nix {
             inherit self;
             versionFull = version;
-            SDL2 = pkgs.SDL2;
-            SDL2_image = pkgs.SDL2_image;
-            SDL2_ttf = pkgs.SDL2_ttf;
             sexpcpp = sexpcpp-pkg;
             squirrel = squirrel.packages.${system}.default;
             tinycmmc = tinycmmc.packages.${system}.default;
@@ -311,10 +274,6 @@
               let
                 pkgsW = pkgs.pkgsCross.mingwW64;
                 winSuffix = "win64";
-                # Pingus: SDL2-* from grumnix on *builder* system, not target.
-                sdl2w = pickWinFlakePkg SDL2-win32 [ "SDL2-win64" "default" ] "win64";
-                sdl2imgw = pickWinFlakePkg SDL2_image-win32 [ "SDL2_image-win64" "default" ] "win64";
-                sdl2ttfw = pickWinFlakePkg SDL2_ttf-win32 [ "SDL2_ttf" "default" ] "win64";
                 physfsw = pickWinFlakePkg physfs-win32 [ "default" "physfs" ] "win64";
                 openalw = pickWinFlakePkg openal-soft-win32 [ "openal-soft-win64" "default" ] "win64";
                 modplugw = pickWinFlakePkg libmodplug-win32 [ "libmodplug-win64" "default" ] "win64";
@@ -369,9 +328,6 @@
                 # bash for hostPlatform=x86_64-windows.
                 cmake = pkgs.buildPackages.cmake;
                 pkg-config = pkgs.buildPackages.pkg-config;
-                SDL2 = sdl2w;
-                SDL2_image = sdl2imgw;
-                SDL2_ttf = sdl2ttfw;
                 physfs = physfsw;
                 sexpcpp = sexpcppW;
                 # Host squirrel lacks IMPORTED_IMPLIB for MinGW; in-tree like R36S.
@@ -391,6 +347,9 @@
               }).overrideAttrs (o: {
                 strictDeps = true;
                 cmakeFlags = (o.cmakeFlags or []) ++ [
+                  "-DSDL3_DIR=${pkgsW.sdl3.dev}/lib/cmake/SDL3"
+                  "-DSDL3_TTF_SOURCE_DIR=${pkgs.sdl3-ttf.src}"
+                  "-DFREETYPE_SOURCE_DIR=${freetype-src}"
                   "-DUSE_SYSTEM_SQUIRREL=OFF"
                   "-DSQUIRREL_SOURCE_DIR=${squirrel-src}"
                   # Prebuilt physfs-win32 (3.0.2) has PHYSFS_getPrefDir; force system
@@ -433,7 +392,6 @@
                 pkgsW.opusfile
                 pkgsW.mpg123
                 pkgsW.zlib
-                pkgsW.libpng
               ];
             in
             pkgs.runCommand "supertux-origins-win32" {
@@ -508,10 +466,10 @@
           # See nix/wasm.nix and PORTING.md.
           supertux-origins-wasm = (import ./nix/wasm.nix {
             inherit pkgs self tinycmmc miniswig squirrel physfs-src squirrel-src;
-            sdlSrc = sdl2-src;
-            sdlVersion = "2.30.3";
+            sdlSrc = pkgs.sdl3.src;
+            sdlVersion = pkgs.sdl3.version;
             freetypeSrc = freetype-src;
-            sdl2TtfSrc = sdl2-ttf-src;
+            sdl3TtfSrc = pkgs.sdl3-ttf.src;
             inherit version;
           }).supertux-wasm;
 
@@ -545,18 +503,11 @@
             }).androidsdk;
             android = import ./nix/android.nix {
               pkgs = androidPkgs;
-              sdlSrc = sdl2-src;
-              sdlVersion = "2.30.3";
-              sdlMixerSrc = null;
-              sdlMixerVersion = "2.8.0";
-              libxmpSrc = null;
+              sdlSrc = pkgs.sdl3.src;
+              sdlVersion = pkgs.sdl3.version;
               inherit androidSdk buildToolsVersion packagePlatform compilePlatform targetAbis;
             };
             androidApkName = "supertux-origins-${version}.apk";
-            stbImageH = androidPkgs.fetchurl {
-              url = "https://raw.githubusercontent.com/nothings/stb/refs/heads/master/stb_image.h";
-              sha256 = "sha256-WUwv411JSItDgtv67I+YNm3vyoGdkWrJW+zz519CALM=";
-            };
             mkAndroidApk = abis: android.mkApk {
               appName = "supertux-origins";
               appDir = ./mk/android/app;
@@ -566,11 +517,10 @@
               gameExternalDir = ./external;
               glmIncludeDir = "${androidPkgs.glm}/include";
               gameDataDir = ./data;
-              inherit stbImageH;
               gameVersion = version;
               squirrelSrc = squirrel-src;
               physfsSrc = physfs-src;
-              sdl2TtfSrc = sdl2-ttf-src;
+              sdl3TtfSrc = pkgs.sdl3-ttf.src;
               freetypeSrc = freetype-src;
               inherit abis;
             };
@@ -593,18 +543,9 @@
               (metaAndroid "SuperTux Origins Android APK (x86_64 only)");
           }
         ) // (
-          # R36S / ArkOS hybrid cross (modern GCC + ArkOS glibc/SDL2/GLES sysroot).
-          # Sysroot tarball URL is still a placeholder — pass a local path:
-          #   nix build .#supertux-origins-r36s \
-          #     edit nix/r36s.nix: sysrootSrc = /path/to/arkos-sysroot4.tar.gz;
-          # or replace the URL in nix/r36s.nix after `nix store prefetch-file`.
-          # Local sysroot: mk/r36s/scripts/make-sysroot-debootstrap.sh
+          # ArkOS sysroot assembled from Ubuntu Eoan arm64 packages.
           let
-            r36s = import ./nix/r36s.nix {
-              inherit (pkgs) lib stdenv stdenvNoCC fetchurl cmake pkg-config writeShellScript zip glm;
-              inherit arkosSysrootSrc;
-              pkgsCross = pkgs.pkgsCross;
-            };
+            r36s = import ./nix/r36s.nix { inherit pkgs; };
             gitDate = self.lastModifiedDate or "19700101";
             gitRev = self.shortRev or self.dirtyShortRev or "dirty";
             r36sVersion = version;
@@ -614,7 +555,7 @@
               enableSound = true;
               physfsSrc = physfs-src;
               squirrelSrc = squirrel-src;
-              sdl2TtfSrc = sdl2-ttf-src;
+              sdl3TtfSrc = pkgs.sdl3-ttf.src;
               freetypeSrc = freetype-src;
             };
             portMaster = r36s.mkSuperTuxR36sPortMaster {
@@ -631,7 +572,6 @@
             };
           }
         );
-
 
         apps = {
           #   nix run .#supertux-origins-wasm

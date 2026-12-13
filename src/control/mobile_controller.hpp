@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_CONTROL_MOBILE_CONTROLLER_HPP
 #define HEADER_SUPERTUX_CONTROL_MOBILE_CONTROLLER_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <map>
 
 #include "config.h"

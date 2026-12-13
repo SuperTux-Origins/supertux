@@ -83,7 +83,8 @@ def run_one(binary, level, pattern, frames, spawn, dump_path, workdir):
         write_demo(pattern, frames, demo)
     userdir = Path(workdir) / (Path(dump_path).name + ".user")
     userdir.mkdir()
-    env = dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+    env = dict(os.environ, SDL_VIDEO_DRIVER="dummy", SDL_AUDIO_DRIVER="dummy",
+               ALSOFT_DRIVERS="null")
     cmd = [str(binary),
            "--userdir", str(userdir),
            "--datadir", str(ROOT / "data"),

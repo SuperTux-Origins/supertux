@@ -18,7 +18,7 @@
 #ifndef HEADER_SUPERTUX_VIDEO_GL_GL_SCREEN_RENDERER_HPP
 #define HEADER_SUPERTUX_VIDEO_GL_GL_SCREEN_RENDERER_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 #include "math/vector.hpp"
 #include "video/gl/gl_renderer.hpp"

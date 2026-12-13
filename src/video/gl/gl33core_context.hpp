@@ -34,7 +34,7 @@ public:
 
   std::string get_name() const override { return "opengl33"; }
 
-  void bind() override;
+  void bind(float gamma) override;
 
   void ortho(float width, float height, bool vflip) override;
 

@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_UTIL_TIMELOG_HPP
 #define HEADER_SUPERTUX_UTIL_TIMELOG_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 class Timelog
 {

@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_VIDEO_GL_GL_VIDEO_SYSTEM_HPP
 #define HEADER_SUPERTUX_VIDEO_GL_GL_VIDEO_SYSTEM_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <memory>
 
 #include "math/size.hpp"
@@ -44,6 +44,9 @@ class GLVideoSystem final : public SDLBaseVideoSystem
 public:
   GLVideoSystem();
   ~GLVideoSystem() override;
+
+  void set_gamma(float gamma) override { m_gamma = gamma > 0.0f ? gamma : 1.0f; }
+  float get_gamma() const { return m_gamma; }
 
   std::string get_name() const override;
 
@@ -88,6 +91,7 @@ private:
   int m_eye = 0;
 #endif
   SDL_GLContext m_glcontext;
+  float m_gamma = 1.0f;
   Viewport m_viewport;
 
 private:

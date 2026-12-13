@@ -16,7 +16,6 @@
 
 #include "control/joystick_manager.hpp"
 
-
 #include "control/input_manager.hpp"
 #include "gui/menu_manager.hpp"
 #include "object/player.hpp"
@@ -43,34 +42,34 @@ JoystickManager::~JoystickManager()
 {
   for (auto& joy : joysticks)
   {
-    SDL_JoystickClose(joy.first);
+    SDL_CloseJoystick(joy.first);
   }
 }
 
 void
-JoystickManager::on_joystick_added(int joystick_index)
+JoystickManager::on_joystick_added(SDL_JoystickID instance_id)
 {
-  log_debug("on_joystick_added(): {}", joystick_index);
-  SDL_Joystick* joystick = SDL_JoystickOpen(joystick_index);
+  log_debug("on_joystick_added(): {}", instance_id);
+  SDL_Joystick* joystick = SDL_OpenJoystick(instance_id);
   if (!joystick)
   {
-    log_warning("failed to open joystick: {}: {}", joystick_index, SDL_GetError());
+    log_warning("failed to open joystick: {}: {}", instance_id, SDL_GetError());
   }
   else
   {
     joysticks[joystick] = -1;
 
-    if (min_joybuttons < 0 || SDL_JoystickNumButtons(joystick) < min_joybuttons)
-      min_joybuttons = SDL_JoystickNumButtons(joystick);
+    if (min_joybuttons < 0 || SDL_GetNumJoystickButtons(joystick) < min_joybuttons)
+      min_joybuttons = SDL_GetNumJoystickButtons(joystick);
 
-    if (SDL_JoystickNumButtons(joystick) > max_joybuttons)
-      max_joybuttons = SDL_JoystickNumButtons(joystick);
+    if (SDL_GetNumJoystickButtons(joystick) > max_joybuttons)
+      max_joybuttons = SDL_GetNumJoystickButtons(joystick);
 
-    if (SDL_JoystickNumAxes(joystick) > max_joyaxis)
-      max_joyaxis = SDL_JoystickNumAxes(joystick);
+    if (SDL_GetNumJoystickAxes(joystick) > max_joyaxis)
+      max_joyaxis = SDL_GetNumJoystickAxes(joystick);
 
-    if (SDL_JoystickNumHats(joystick) > max_joyhats)
-      max_joyhats = SDL_JoystickNumHats(joystick);
+    if (SDL_GetNumJoystickHats(joystick) > max_joyhats)
+      max_joyhats = SDL_GetNumJoystickHats(joystick);
 
     if (!parent->m_use_game_controller && g_config->multiplayer_auto_manage_players)
     {
@@ -107,26 +106,24 @@ JoystickManager::on_joystick_added(int joystick_index)
 }
 
 void
-JoystickManager::on_joystick_removed(int instance_id)
+JoystickManager::on_joystick_removed(SDL_JoystickID instance_id)
 {
   log_debug("on_joystick_removed: {}", static_cast<int>(instance_id));
 
-  std::vector<SDL_Joystick*> erase_us;
-
   auto it = std::find_if(joysticks.begin(), joysticks.end(), [instance_id] (decltype(joysticks)::const_reference pair) {
-    return SDL_JoystickInstanceID(pair.first) == instance_id;
+    return SDL_GetJoystickID(pair.first) == instance_id;
   });
 
   if (it != joysticks.end())
   {
-    SDL_JoystickClose(it->first);
+    SDL_CloseJoystick(it->first);
 
     auto deleted_player_id = it->second;
 
     joysticks.erase(it);
 
     if (!parent->m_use_game_controller && g_config->multiplayer_auto_manage_players
-        && deleted_player_id != 0 && !parent->m_uses_keyboard[deleted_player_id])
+        && deleted_player_id > 0 && !parent->m_uses_keyboard[deleted_player_id])
     {
       // Sectors in worldmaps have no Player's of that class
       if (Sector::current() && Sector::current()->get_object_count<Player>() > 0)
@@ -146,7 +143,7 @@ JoystickManager::on_joystick_removed(int instance_id)
   }
   else
   {
-    log_debug("Joystick was unplugged but was not initially detected: {}", SDL_JoystickName(SDL_JoystickFromInstanceID(instance_id)));
+    log_debug("Joystick was unplugged but was not initially detected: {}", instance_id);
   }
 }
 
@@ -158,16 +155,16 @@ JoystickManager::process_hat_event(SDL_JoyHatEvent const& jhat)
   if (wait_for_joystick >= 0)
   {
     if (changed & SDL_HAT_UP && jhat.value & SDL_HAT_UP)
-      m_joystick_config.bind_joyhat(jhat.which, SDL_HAT_UP, Control(wait_for_joystick));
+      m_joystick_config.bind_joyhat(SDL_HAT_UP, Control(wait_for_joystick));
 
     if (changed & SDL_HAT_DOWN && jhat.value & SDL_HAT_DOWN)
-      m_joystick_config.bind_joyhat(jhat.which, SDL_HAT_DOWN, Control(wait_for_joystick));
+      m_joystick_config.bind_joyhat(SDL_HAT_DOWN, Control(wait_for_joystick));
 
     if (changed & SDL_HAT_LEFT && jhat.value & SDL_HAT_LEFT)
-      m_joystick_config.bind_joyhat(jhat.which, SDL_HAT_LEFT, Control(wait_for_joystick));
+      m_joystick_config.bind_joyhat(SDL_HAT_LEFT, Control(wait_for_joystick));
 
     if (changed & SDL_HAT_RIGHT && jhat.value & SDL_HAT_RIGHT)
-      m_joystick_config.bind_joyhat(jhat.which, SDL_HAT_RIGHT, Control(wait_for_joystick));
+      m_joystick_config.bind_joyhat(SDL_HAT_RIGHT, Control(wait_for_joystick));
 
     MenuManager::instance().refresh();
     wait_for_joystick = -1;
@@ -176,28 +173,28 @@ JoystickManager::process_hat_event(SDL_JoyHatEvent const& jhat)
   {
     if (changed & SDL_HAT_UP)
     {
-      auto it = m_joystick_config.m_joy_hat_map.find(std::make_pair(jhat.which, SDL_HAT_UP));
+      auto it = m_joystick_config.m_joy_hat_map.find(SDL_HAT_UP);
       if (it != m_joystick_config.m_joy_hat_map.end())
         set_joy_controls(jhat.which, it->second, (jhat.value & SDL_HAT_UP) != 0);
     }
 
     if (changed & SDL_HAT_DOWN)
     {
-      auto it = m_joystick_config.m_joy_hat_map.find(std::make_pair(jhat.which, SDL_HAT_DOWN));
+      auto it = m_joystick_config.m_joy_hat_map.find(SDL_HAT_DOWN);
       if (it != m_joystick_config.m_joy_hat_map.end())
         set_joy_controls(jhat.which, it->second, (jhat.value & SDL_HAT_DOWN) != 0);
     }
 
     if (changed & SDL_HAT_LEFT)
     {
-      auto it = m_joystick_config.m_joy_hat_map.find(std::make_pair(jhat.which, SDL_HAT_LEFT));
+      auto it = m_joystick_config.m_joy_hat_map.find(SDL_HAT_LEFT);
       if (it != m_joystick_config.m_joy_hat_map.end())
         set_joy_controls(jhat.which, it->second, (jhat.value & SDL_HAT_LEFT) != 0);
     }
 
     if (changed & SDL_HAT_RIGHT)
     {
-      auto it = m_joystick_config.m_joy_hat_map.find(std::make_pair(jhat.which, SDL_HAT_RIGHT));
+      auto it = m_joystick_config.m_joy_hat_map.find(SDL_HAT_RIGHT);
       if (it != m_joystick_config.m_joy_hat_map.end())
         set_joy_controls(jhat.which, it->second, (jhat.value & SDL_HAT_RIGHT) != 0);
     }
@@ -213,9 +210,9 @@ JoystickManager::process_axis_event(SDL_JoyAxisEvent const& jaxis)
   {
     if (abs(jaxis.value) > m_joystick_config.m_dead_zone) {
       if (jaxis.value < 0)
-        m_joystick_config.bind_joyaxis(jaxis.which, -(jaxis.axis + 1), Control(wait_for_joystick));
+        m_joystick_config.bind_joyaxis(-(jaxis.axis + 1), Control(wait_for_joystick));
       else
-        m_joystick_config.bind_joyaxis(jaxis.which, jaxis.axis + 1, Control(wait_for_joystick));
+        m_joystick_config.bind_joyaxis(jaxis.axis + 1, Control(wait_for_joystick));
 
       MenuManager::instance().refresh();
       wait_for_joystick = -1;
@@ -227,8 +224,8 @@ JoystickManager::process_axis_event(SDL_JoyAxisEvent const& jaxis)
     // mapped separately (needed for jump/down vs up/down)
     int axis = jaxis.axis + 1;
 
-    auto left = m_joystick_config.m_joy_axis_map.find(std::make_pair(jaxis.which, -axis));
-    auto right = m_joystick_config.m_joy_axis_map.find(std::make_pair(jaxis.which, axis));
+    auto left = m_joystick_config.m_joy_axis_map.find(-axis);
+    auto right = m_joystick_config.m_joy_axis_map.find(axis);
 
     if (left == m_joystick_config.m_joy_axis_map.end()) {
       // std::cout << "Unmapped joyaxis " << (int)jaxis.axis << " moved" << std::endl;
@@ -255,9 +252,9 @@ JoystickManager::process_button_event(SDL_JoyButtonEvent const& jbutton)
 {
   if (wait_for_joystick >= 0)
   {
-    if (jbutton.state == SDL_PRESSED)
+    if (jbutton.down)
     {
-      m_joystick_config.bind_joybutton(jbutton.which, jbutton.button, static_cast<Control>(wait_for_joystick));
+      m_joystick_config.bind_joybutton(jbutton.button, static_cast<Control>(wait_for_joystick));
       MenuManager::instance().refresh();
       parent->reset();
       wait_for_joystick = -1;
@@ -265,11 +262,11 @@ JoystickManager::process_button_event(SDL_JoyButtonEvent const& jbutton)
   }
   else
   {
-    auto i = m_joystick_config.m_joy_button_map.find(std::make_pair(jbutton.which, jbutton.button));
+    auto i = m_joystick_config.m_joy_button_map.find(jbutton.button);
     if (i == m_joystick_config.m_joy_button_map.end()) {
       log_debug("Unmapped joybutton {} pressed", static_cast<int>(jbutton.button));
     } else {
-      set_joy_controls(jbutton.which, i->second, (jbutton.state == SDL_PRESSED));
+      set_joy_controls(jbutton.which, i->second, jbutton.down);
     }
   }
 }
@@ -283,7 +280,7 @@ JoystickManager::bind_next_event_to(Control id)
 void
 JoystickManager::set_joy_controls(SDL_JoystickID joystick, Control id, bool value)
 {
-  auto it = joysticks.find(SDL_JoystickFromInstanceID(joystick));
+  auto it = joysticks.find(SDL_GetJoystickFromID(joystick));
   if (it == joysticks.end() || it->second < 0)
     return;
 
@@ -322,28 +319,12 @@ JoystickManager::has_corresponding_joystick(int player_id) const
 int
 JoystickManager::rumble(SDL_Joystick* controller) const
 {
-#if SDL_VERSION_ATLEAST(2, 0, 9)
   if (g_config->multiplayer_buzz_controllers)
   {
-#if SDL_VERSION_ATLEAST(2, 0, 18)
-    if (SDL_JoystickHasRumble(controller))
-    {
-#endif
-      // TODO: Rumble intensity setting (like volume)
-      SDL_JoystickRumble(controller, 0xFFFF, 0xFFFF, 300);
-#if SDL_VERSION_ATLEAST(2, 0, 18)
-    }
-    else
-    {
+    if (!SDL_RumbleJoystick(controller, 0xFFFF, 0xFFFF, 300))
       return 1;
-    }
-#endif
   }
-
   return 0;
-#else
-  return 2;
-#endif
 }
 
 void
@@ -356,6 +337,5 @@ JoystickManager::bind_joystick(SDL_Joystick* controller, int player_id)
       if (pair2.second == player_id && pair2.first != controller)
         pair2.second = -1;
 }
-
 
 /* EOF */

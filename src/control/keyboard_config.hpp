@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_CONTROL_KEYBOARD_CONFIG_HPP
 #define HEADER_SUPERTUX_CONTROL_KEYBOARD_CONFIG_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <map>
 #include <set>
 

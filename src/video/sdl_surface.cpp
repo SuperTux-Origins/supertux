@@ -18,8 +18,14 @@
 
 #include <sstream>
 
-#include <SDL_image.h>
-#include <savepng.h>
+#include <climits>
+#include <memory>
+
+#define STB_IMAGE_IMPLEMENTATION
+#define STBI_NO_HDR
+#define STBI_NO_LINEAR
+#define STBI_NO_STDIO
+#include "video/stb_image.h"
 
 #include "physfs/physfs_sdl.hpp"
 #include "util/log.hpp"
@@ -27,18 +33,7 @@
 SDLSurfacePtr
 SDLSurface::create_rgba(int width, int height)
 {
-#if SDL_BYTEORDER == SDL_BIG_ENDIAN
-  Uint32 rmask = 0xff000000;
-  Uint32 gmask = 0x00ff0000;
-  Uint32 bmask = 0x0000ff00;
-  Uint32 amask = 0x000000ff;
-#else
-  Uint32 rmask = 0x000000ff;
-  Uint32 gmask = 0x0000ff00;
-  Uint32 bmask = 0x00ff0000;
-  Uint32 amask = 0xff000000;
-#endif
-  SDLSurfacePtr surface(SDL_CreateRGBSurface(0, width, height, 32, rmask, gmask, bmask, amask));
+  SDLSurfacePtr surface(SDL_CreateSurface(width, height, SDL_PIXELFORMAT_RGBA32));
   if (!surface) {
     std::ostringstream out;
     out << "failed to create SDL_Surface: " << SDL_GetError();
@@ -51,20 +46,9 @@ SDLSurface::create_rgba(int width, int height)
 SDLSurfacePtr
 SDLSurface::create_rgb(int width, int height)
 {
-#if SDL_BYTEORDER == SDL_BIG_ENDIAN
-  Uint32 rmask = 0xff000000;
-  Uint32 gmask = 0x00ff0000;
-  Uint32 bmask = 0x0000ff00;
-  Uint32 amask = 0x00000000;
-#else
-  Uint32 rmask = 0x000000ff;
-  Uint32 gmask = 0x0000ff00;
-  Uint32 bmask = 0x00ff0000;
-  Uint32 amask = 0x00000000;
-#endif
-  SDLSurfacePtr surface(SDL_CreateRGBSurface(0, width, height, 24, rmask, gmask, bmask, amask));
+  SDLSurfacePtr surface(SDL_CreateSurface(width, height, SDL_PIXELFORMAT_RGB24));
   if (!surface) {
-   std::ostringstream out;
+    std::ostringstream out;
     out << "failed to create SDL_Surface: " << SDL_GetError();
     throw std::runtime_error(out.str());
   }
@@ -76,46 +60,42 @@ SDLSurfacePtr
 SDLSurface::from_file(std::string const& filename)
 {
   log_debug("loading image: {}", filename);
-  SDLSurfacePtr surface(IMG_Load_RW(get_physfs_SDLRWops(filename), 1));
-  if (!surface)
-  {
-    std::ostringstream msg;
-    const char* img_err = IMG_GetError();
-    const char* sdl_err = SDL_GetError();
-    msg << "Couldn't load image '" << filename << "': "
-        << (img_err && img_err[0] ? img_err : (sdl_err && sdl_err[0] ? sdl_err : "unknown"));
-    throw std::runtime_error(msg.str());
-  }
-  else
-  {
-    return surface;
-  }
+  size_t size = 0;
+  std::unique_ptr<void, decltype(&SDL_free)> bytes(
+    SDL_LoadFile_IO(get_physfs_stream(filename), &size, true), SDL_free);
+  if (!bytes || size > INT_MAX)
+    throw std::runtime_error("Cannot read image: " + filename);
+
+  int width, height;
+  std::unique_ptr<stbi_uc, decltype(&stbi_image_free)> pixels(
+    stbi_load_from_memory(static_cast<stbi_uc*>(bytes.get()), static_cast<int>(size),
+                          &width, &height, nullptr, STBI_rgb_alpha), stbi_image_free);
+  if (!pixels)
+    throw std::runtime_error("Cannot decode image: " + filename);
+
+  auto surface = create_rgba(width, height);
+  for (int y = 0; y < height; ++y)
+    SDL_memcpy(static_cast<Uint8*>(surface->pixels) + y * surface->pitch,
+               pixels.get() + y * width * 4, width * 4);
+  return surface;
 }
 
-
-int
+bool
 SDLSurface::save_png(SDL_Surface const& surface, std::string const& filename)
 {
-  // This does not lead to a double free when 'tmp == screen', as
-  // SDL_PNGFormatAlpha() will increase the refcount of surface.
-  SDLSurfacePtr tmp(SDL_PNGFormatAlpha(const_cast<SDL_Surface*>(&surface)));
-  SDL_RWops* ops;
+  SDL_IOStream* ops;
   try {
-    ops = get_writable_physfs_SDLRWops(filename);
+    ops = get_writable_physfs_stream(filename);
   } catch (std::exception& e) {
-    log_warning("Could not get SDLRWops for {}: {}", filename, e.what());
+    log_warning("Could not get stream for {}: {}", filename, e.what());
     return false;
   }
-  int ret = SDL_SavePNG_RW(tmp.get(), ops, 1);
-  if (ret < 0)
+  if (!SDL_SavePNG_IO(const_cast<SDL_Surface*>(&surface), ops, true))
   {
     log_warning("Saving {} failed: {}", filename, SDL_GetError());
     return false;
   }
-  else
-  {
-    return true;
-  }
+  return true;
 }
 
 /* EOF */

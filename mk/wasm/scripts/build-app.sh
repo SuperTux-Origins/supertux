@@ -5,8 +5,7 @@
 # Expects (set by nix/wasm.nix or the environment):
 #   APP_NAME         - binary/html basename (default: supertux-origins)
 #   SRC_DIR          - repo root (contains CMakeLists.txt + src/)
-#   SDL_WASM_LIBS    - optional prebuilt SDL2 (+ image) prefix (include/ + lib/)
-#                      When unset, CMake relies on Emscripten -sUSE_SDL=2 ports.
+#   SDL_WASM_LIBS    - optional prebuilt SDL3 prefix (include/ + lib/)
 #   ZLIB_WASM_LIBS   - optional prebuilt static zlib prefix (libz.a + zlib.h)
 #   DATA_DIR         - optional path to data/ for --preload-file (may be absent)
 #   ENABLE_SOUND     - 0|1 (default 1; ON → OpenAL / wstsound)
@@ -109,7 +108,7 @@ cmake_args=(
   -DPRIO_USE_JSONCPP=OFF
   # Sound is OpenAL/wstsound (always linked when available); no PINGUS_ENABLE_SOUND.
   # DATA_PREFIX is unused by SuperTux (PhysFS mounts /data from preload).
-  -DSDL2_ROOT="$SDL_WASM_LIBS"
+  -DSDL3_ROOT="$SDL_WASM_LIBS"
   # Note: SuperTux CMakeLists sets CMAKE_EXE_LINKER_FLAGS for EMSCRIPTEN itself
   # (FULL_ES2, openal, vorbis, --preload-file data@/data). Do not pass a dead
   # -DEMSCRIPTEN_LINK_FLAGS; extra SHELL flags belong on target_link_options.

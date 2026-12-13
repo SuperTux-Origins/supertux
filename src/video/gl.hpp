@@ -20,7 +20,7 @@
 #include <config.h>
 
 #if defined(USE_OPENGLES2)
-#  include <SDL_opengles2.h>
+#  include <SDL3/SDL_opengles2.h>
 #else
 #  include <glad/gl.h>
 #  define GL_NONE_BIT 0

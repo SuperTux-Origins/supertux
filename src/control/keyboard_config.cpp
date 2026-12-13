@@ -39,7 +39,7 @@ KeyboardConfig::KeyboardConfig() :
   m_keymap[SDLK_SPACE]     = {0, Control::JUMP};
   m_keymap[SDLK_LCTRL]     = {0, Control::ACTION};
   m_keymap[SDLK_ESCAPE]    = {0, Control::ESCAPE};
-  m_keymap[SDLK_p]         = {0, Control::START};
+  m_keymap[SDLK_P]         = {0, Control::START};
   m_keymap[SDLK_PAUSE]     = {0, Control::START};
   m_keymap[SDLK_RETURN]    = {0, Control::MENU_SELECT};
   m_keymap[SDLK_KP_ENTER]  = {0, Control::MENU_SELECT};
@@ -52,19 +52,19 @@ KeyboardConfig::KeyboardConfig() :
   m_keymap[SDLK_F2]        = {0, Control::DEBUG_MENU};
   m_keymap[SDLK_BACKSPACE] = {0, Control::REMOVE};
 
-  m_keymap[SDLK_a]         = {1, Control::LEFT};
-  m_keymap[SDLK_d]         = {1, Control::RIGHT};
-  m_keymap[SDLK_w]         = {1, Control::UP};
-  m_keymap[SDLK_s]         = {1, Control::DOWN};
-  m_keymap[SDLK_e]         = {1, Control::JUMP};
-  m_keymap[SDLK_q]         = {1, Control::ACTION};
+  m_keymap[SDLK_A]         = {1, Control::LEFT};
+  m_keymap[SDLK_D]         = {1, Control::RIGHT};
+  m_keymap[SDLK_W]         = {1, Control::UP};
+  m_keymap[SDLK_S]         = {1, Control::DOWN};
+  m_keymap[SDLK_E]         = {1, Control::JUMP};
+  m_keymap[SDLK_Q]         = {1, Control::ACTION};
 
-  m_keymap[SDLK_j]         = {2, Control::LEFT};
-  m_keymap[SDLK_l]         = {2, Control::RIGHT};
-  m_keymap[SDLK_i]         = {2, Control::UP};
-  m_keymap[SDLK_k]         = {2, Control::DOWN};
-  m_keymap[SDLK_o]         = {2, Control::JUMP};
-  m_keymap[SDLK_u]         = {2, Control::ACTION};
+  m_keymap[SDLK_J]         = {2, Control::LEFT};
+  m_keymap[SDLK_L]         = {2, Control::RIGHT};
+  m_keymap[SDLK_I]         = {2, Control::UP};
+  m_keymap[SDLK_K]         = {2, Control::DOWN};
+  m_keymap[SDLK_O]         = {2, Control::JUMP};
+  m_keymap[SDLK_U]         = {2, Control::ACTION};
 
   m_configurable_controls = {
     Control::UP,
@@ -86,13 +86,10 @@ KeyboardConfig::KeyboardConfig() :
 void
 KeyboardConfig::read(ReaderMapping const& keymap_mapping)
 {
-  // backwards compatibility:
-  // keycode values changed between SDL1 and SDL2, so we skip old SDL1
-  // based values and use the defaults instead on the first read of
-  // the config file
-  bool config_is_sdl2 = false;
-  keymap_mapping.read("sdl2", config_is_sdl2);
-  if (!config_is_sdl2)
+  // Both SDL3 and its predecessor use the same stored keycodes.
+  bool modern_keycodes = false;
+  keymap_mapping.read("sdl2", modern_keycodes);
+  if (!modern_keycodes)
     return;
 
   keymap_mapping.read("jump-with-up", m_jump_with_up_kbd);
@@ -182,9 +179,7 @@ KeyboardConfig::reversemap_key(int player, Control c) const
 void
 KeyboardConfig::write(Writer& writer)
 {
-  // this flag handles the transition from SDL1 to SDL2, as keycodes
-  // are incompatible between the two, if it's not set an old SDL1
-  // config file is assumed and controls are reset to default
+  // Keep the existing on-disk marker for compatibility with older builds.
   writer.write("sdl2", true);
 
   writer.write("jump-with-up", m_jump_with_up_kbd);

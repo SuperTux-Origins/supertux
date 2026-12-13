@@ -16,8 +16,7 @@
 
 #include "supertux/main.hpp"
 
-
-#include <SDL_ttf.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 #ifdef __EMSCRIPTEN__
 #  include <emscripten.h>
@@ -28,7 +27,7 @@
 #ifdef __ANDROID__
 #  include <unistd.h>
 #  include <jni.h>
-#  include <SDL_system.h>
+#  include <SDL3/SDL_system.h>
 #endif
 
 #if !defined(WIN32) && !defined(__EMSCRIPTEN__) && !defined(ANDROID) && !defined(__ANDROID__) && !defined(SUPERTUX_R36S)
@@ -117,12 +116,12 @@ PhysfsSubsystem::PhysfsSubsystem(char const* argv0,
   // __PHYSFS_platformCalcBaseDir when it casts the pointer and calls JNI.
 #if defined(__ANDROID__)
   PHYSFS_AndroidInit ainit;
-  ainit.jnienv = static_cast<void*>(SDL_AndroidGetJNIEnv());
-  ainit.context = static_cast<void*>(SDL_AndroidGetActivity());
+  ainit.jnienv = static_cast<void*>(SDL_GetAndroidJNIEnv());
+  ainit.context = static_cast<void*>(SDL_GetAndroidActivity());
   if (ainit.jnienv == nullptr || ainit.context == nullptr)
   {
     throw std::runtime_error(
-      "Couldn't initialize physfs: SDL_AndroidGetJNIEnv/Activity returned null");
+      "Couldn't initialize physfs: SDL_GetAndroidJNIEnv/Activity returned null");
   }
   char const* physfs_argv0 = reinterpret_cast<char const*>(&ainit);
 #else
@@ -252,9 +251,8 @@ void PhysfsSubsystem::find_datadir() const
   else
   {
     // check if we run from source dir
-    char* basepath_c = SDL_GetBasePath();
+    const char* basepath_c = SDL_GetBasePath();
     std::string basepath = basepath_c ? basepath_c : "./";
-    SDL_free(basepath_c);
 
     if (FileSystem::exists(FileSystem::join(BUILD_DATA_DIR, "credits.stxt")))
     {
@@ -402,27 +400,24 @@ PhysfsSubsystem::~PhysfsSubsystem()
 
 SDLSubsystem::SDLSubsystem()
 {
-  Uint32 flags = SDL_INIT_TIMER | SDL_INIT_VIDEO;
+  Uint32 flags = SDL_INIT_VIDEO;
 #ifndef UBUNTU_TOUCH
-  flags |= SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER;
+  flags |= SDL_INIT_JOYSTICK | SDL_INIT_GAMEPAD;
 #endif
-  if (SDL_Init(flags) < 0)
+  if (!SDL_Init(flags))
   {
     std::stringstream msg;
     msg << "Couldn't initialize SDL: " << SDL_GetError();
     throw std::runtime_error(msg.str());
   }
 
-  if (TTF_Init() < 0)
+  if (!TTF_Init())
   {
     std::stringstream msg;
     msg << "Couldn't initialize SDL TTF: " << SDL_GetError();
+    SDL_Quit();
     throw std::runtime_error(msg.str());
   }
-
-  // just to be sure
-  atexit(TTF_Quit);
-  atexit(SDL_Quit);
 }
 
 SDLSubsystem::~SDLSubsystem()
@@ -449,7 +444,7 @@ Main::init_video()
   }
 #endif
 
-  SDL_ShowCursor(g_config->custom_mouse_cursor ? 0 : 1);
+  g_config->custom_mouse_cursor ? SDL_HideCursor() : SDL_ShowCursor();
 
   log_info("{} Window: {}x{} Fullscreen: {}x{}@{} Area: {}x{}", (g_config->use_fullscreen?"fullscreen ":"window "), g_config->window_size.width, g_config->window_size.height, g_config->fullscreen_size.width, g_config->fullscreen_size.height, g_config->fullscreen_refresh_rate, g_config->aspect_size.width, g_config->aspect_size.height);
 }
@@ -601,7 +596,8 @@ Main::run(int argc, char** argv)
 #ifdef WIN32
 	//SDL is used instead of PHYSFS because both create the same path in app data
 	//However, PHYSFS is not yet initizlized, and this should be run before anything is initialized
-	std::string prefpath = SDL_GetPrefPath("SuperTux", "supertux-origins");
+  std::unique_ptr<char, decltype(&SDL_free)> path(SDL_GetPrefPath("SuperTux", "supertux-origins"), SDL_free);
+  std::string prefpath = path ? path.get() : ".";
 
 	std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
 
@@ -675,7 +671,7 @@ Main::run(int argc, char** argv)
   }
 
 #ifdef __ANDROID__
-  // SDL2 keeps shared libraries loaded after the app is closed,
+  // Android keeps shared libraries loaded after the app is closed,
   // when we launch the app again the static initializers will run twice and crash the app.
   // So we just need to terminate the app process 'gracefully', without running destructors or atexit() functions.
   _exit(result);

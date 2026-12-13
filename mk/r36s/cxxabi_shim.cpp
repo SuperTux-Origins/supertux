@@ -6,13 +6,31 @@
 // Minimal shims so the R36S binary links and runs without shipping a modern
 // libstdc++ (which would also demand a newer glibc).
 
+#include <bits/c++config.h>
+
+// GCC 16 moved two C++20 format instantiations into libstdc++.so.
+// Instantiate the header implementations here for the Eoan runtime.
+#if _GLIBCXX_RELEASE == 16
+#  undef _GLIBCXX_EXTERN_TEMPLATE
+#  define _GLIBCXX_EXTERN_TEMPLATE 0
+#  include <format>
+template std::basic_format_arg<std::format_context>::handle
+std::basic_format_arg<std::format_context>::_M_handle_unrecognized() const;
+template std::__format::_Sink_iter<char>
+std::__format::__do_vformat_to<char, 1>(std::__format::_Sink_iter<char>,
+                                       std::string_view, std::format_context&);
+#endif
+
 #include <charconv>
 #include <cstdio>
 #include <exception>
+#include <ios>
 #include <new>
 #include <system_error>
 
-#include <SDL.h>
+// Current GCC headers expect libstdc++ to initialize the standard streams.
+// Eoan still requires the executable to construct an ios_base::Init.
+static std::ios_base::Init streams __attribute__((init_priority(101)));
 
 // ---------------------------------------------------------------------------
 // libgcc_eh (static) from GCC 15 references glibc 2.35's _dl_find_object.
@@ -38,13 +56,6 @@ extern "C" int _dl_find_object(void* /*address*/, struct dl_find_object* /*resul
 extern "C" void __cxa_call_terminate(void*) noexcept
 {
   std::terminate();
-}
-
-// Some SDL2_image builds expose IMG_GetError only as a macro → SDL_GetError.
-// Older headers declare a real function; the .so then has no such symbol.
-extern "C" const char* IMG_GetError(void)
-{
-  return SDL_GetError();
 }
 
 namespace std {

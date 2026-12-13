@@ -34,7 +34,7 @@ public:
 
   virtual std::string get_name() const = 0;
 
-  virtual void bind() = 0;
+  virtual void bind(float gamma = 1.0f) = 0;
 
   virtual void ortho(float width, float height, bool vflip) = 0;
 

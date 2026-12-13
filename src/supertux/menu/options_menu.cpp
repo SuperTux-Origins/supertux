@@ -198,28 +198,22 @@ OptionsMenu::OptionsMenu(bool complete) :
   }
 
   resolutions.clear();
-  int display_mode_count = SDL_GetNumDisplayModes(0);
+  int count = 0;
+  SDL_DisplayMode** modes = SDL_GetFullscreenDisplayModes(SDL_GetPrimaryDisplay(), &count);
   std::string last_display_mode;
-  for (int i = 0; i < display_mode_count; ++i)
+  for (int i = 0; modes && i < count; ++i)
   {
-    SDL_DisplayMode mode;
-    int ret = SDL_GetDisplayMode(0, i, &mode);
-    if (ret != 0)
-    {
-      log_warning("failed to get display mode: {}", SDL_GetError());
-    }
-    else
-    {
-      std::ostringstream out;
-      out << mode.w << "x" << mode.h;
-      if (mode.refresh_rate)
-        out << "@" << mode.refresh_rate;
-      if (last_display_mode == out.str())
-        continue;
-      last_display_mode = out.str();
-      resolutions.insert(resolutions.begin(), out.str());
-    }
+    const auto& mode = *modes[i];
+    std::ostringstream out;
+    out << mode.w << "x" << mode.h;
+    if (mode.refresh_rate)
+      out << "@" << static_cast<int>(mode.refresh_rate + 0.5f);
+    if (last_display_mode == out.str())
+      continue;
+    last_display_mode = out.str();
+    resolutions.insert(resolutions.begin(), out.str());
   }
+  SDL_free(modes);
   resolutions.push_back("Desktop");
 
   std::string fullscreen_size_str = _("Desktop");
@@ -628,7 +622,7 @@ OptionsMenu::menu_action(MenuItem& item)
       break;
 
     case MNID_CUSTOM_CURSOR:
-      SDL_ShowCursor(g_config->custom_mouse_cursor ? 0 : 1);
+      g_config->custom_mouse_cursor ? SDL_HideCursor() : SDL_ShowCursor();
       break;
 
     case MNID_MOBILE_CONTROLS_SCALE:

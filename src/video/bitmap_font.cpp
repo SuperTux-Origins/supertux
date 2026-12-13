@@ -37,7 +37,7 @@ bool vline_empty(SDLSurfacePtr const& surface, int x, int start_y, int end_y, Ui
 
   for (int y = start_y; y < end_y; ++y)
   {
-    Uint8 const& p = pixels[surface->pitch*y + x*surface->format->BytesPerPixel + 3];
+    Uint8 const& p = pixels[surface->pitch*y + x*SDL_BYTESPERPIXEL(surface->format) + 3];
     if (p > threshold)
     {
       return false;

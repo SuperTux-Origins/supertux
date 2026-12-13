@@ -23,11 +23,6 @@ else()
     set(TINYGETTEXT_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
   endif()
 
-  # CMake lists are just strings with ';' separators, thus passing lists
-  # of lists is impossible. ExternalProject_Add provides LIST_SEPARATOR
-  # to work around this limitations by using a different separator.
-  string(REPLACE ";" "|" TINYGETTEXT_SDL2_INCLUDE_DIRS "${SDL2_INCLUDE_DIRS}")
-
   set(TINYGETTEXT_PREFIX ${CMAKE_BINARY_DIR}/tinygettext)
   ExternalProject_Add(tinygettext_project
     SOURCE_DIR "${CMAKE_SOURCE_DIR}/external/tinygettext/"
@@ -40,12 +35,9 @@ else()
     -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
     -DCMAKE_CXX_FLAGS=${TINYGETTEXT_CXX_FLAGS}
     -DBUILD_SHARED_LIBS=OFF
-    -DHAVE_SDL=ON
     -DVCPKG_BUILD=${VCPKG_BUILD}
     -DCMAKE_INSTALL_PREFIX=${TINYGETTEXT_PREFIX}
     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-    -DSDL2_LIBRARIES=${SDL2_LIBRARIES}
-    -DSDL2_INCLUDE_DIRS=${TINYGETTEXT_SDL2_INCLUDE_DIRS}
     -DLIB_SUFFIX=${LIB_SUFFIX})
 
   # Pre-create directory so that cmake doesn't complain about its non-existance

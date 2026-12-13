@@ -26,24 +26,24 @@
 
 namespace {
 
-Sint64 funcSize(struct SDL_RWops* context)
+Sint64 SDLCALL funcSize(void* context)
 {
-  PHYSFS_file* file = static_cast<PHYSFS_file*>(context->hidden.unknown.data1);
+  PHYSFS_file* file = static_cast<PHYSFS_file*>(context);
   return PHYSFS_fileLength(file);
 }
 
-Sint64 funcSeek(struct SDL_RWops* context, Sint64 offset, int whence)
+Sint64 SDLCALL funcSeek(void* context, Sint64 offset, SDL_IOWhence whence)
 {
-  PHYSFS_file* file = static_cast<PHYSFS_file*>(context->hidden.unknown.data1);
+  PHYSFS_file* file = static_cast<PHYSFS_file*>(context);
   int res;
   switch (whence) {
-    case SEEK_SET:
+    case SDL_IO_SEEK_SET:
       res = PHYSFS_seek(file, offset);
       break;
-    case SEEK_CUR:
+    case SDL_IO_SEEK_CUR:
       res = PHYSFS_seek(file, PHYSFS_tell(file) + offset);
       break;
-    case SEEK_END:
+    case SDL_IO_SEEK_END:
       res = PHYSFS_seek(file, PHYSFS_fileLength(file) + offset);
       break;
     default:
@@ -55,55 +55,53 @@ Sint64 funcSeek(struct SDL_RWops* context, Sint64 offset, int whence)
     log_warning("Error seeking in file: {}", PHYSFS_getErrorByCode(PHYSFS_getLastErrorCode()));
     return -1;
   }
-  int i = static_cast<int>(PHYSFS_tell(file));
-
-
-  return i;
+  return PHYSFS_tell(file);
 }
 
-size_t funcRead(struct SDL_RWops* context, void* ptr, size_t size, size_t maxnum)
+size_t SDLCALL funcRead(void* context, void* ptr, size_t size, SDL_IOStatus* status)
 {
-  PHYSFS_file* file = static_cast<PHYSFS_file*>(context->hidden.unknown.data1);
+  const auto n = PHYSFS_readBytes(static_cast<PHYSFS_File*>(context), ptr, size);
+  if (n <= 0)
+    *status = n < 0 ? SDL_IO_STATUS_ERROR : SDL_IO_STATUS_EOF;
+  return n < 0 ? 0 : static_cast<size_t>(n);
+}
 
-  PHYSFS_sint64 res = PHYSFS_readBytes(file, ptr, size * maxnum);
-  if (res < 0)
-  {
-    return 0;
-  }
+size_t SDLCALL funcWrite(void* context, const void* ptr, size_t size, SDL_IOStatus* status)
+{
+  const auto n = PHYSFS_writeBytes(static_cast<PHYSFS_File*>(context), ptr, size);
+  if (n < 0 || static_cast<size_t>(n) != size)
+    *status = SDL_IO_STATUS_ERROR;
+  return n < 0 ? 0 : static_cast<size_t>(n);
+}
+
+bool SDLCALL funcClose(void* context)
+{
+  return PHYSFS_close(static_cast<PHYSFS_File*>(context)) != 0;
+}
+
+SDL_IOStream* make_stream(PHYSFS_File* file, bool writable)
+{
+  SDL_IOStreamInterface io;
+  SDL_INIT_INTERFACE(&io);
+  io.size = funcSize;
+  io.seek = funcSeek;
+  if (writable)
+    io.write = funcWrite;
   else
+    io.read = funcRead;
+  io.close = funcClose;
+  SDL_IOStream* stream = SDL_OpenIO(&io, file);
+  if (!stream)
   {
-    return static_cast<size_t>(res / size);
+    PHYSFS_close(file);
+    throw std::runtime_error(SDL_GetError());
   }
-}
-
-size_t funcWrite(struct SDL_RWops* context, void const* ptr, size_t size, size_t num)
-{
-  PHYSFS_file* file = static_cast<PHYSFS_file*>(context->hidden.unknown.data1);
-
-  PHYSFS_sint64 res = PHYSFS_writeBytes(file, ptr, size * num);
-  if (res < 0)
-  {
-    return 0;
-  }
-  else
-  {
-    return static_cast<size_t>(res / size);
-  }
-}
-
-int funcClose(struct SDL_RWops* context)
-{
-  PHYSFS_file* file = static_cast<PHYSFS_file*>(context->hidden.unknown.data1);
-
-  PHYSFS_close(file);
-  delete context;
-
-  return 0;
+  return stream;
 }
 
 } // namespace
 
-SDL_RWops* get_physfs_SDLRWops(std::string const& filename)
+SDL_IOStream* get_physfs_stream(std::string const& filename)
 {
   // check this as PHYSFS seems to be buggy and still returns a
   // valid pointer in this case
@@ -124,19 +122,10 @@ SDL_RWops* get_physfs_SDLRWops(std::string const& filename)
     throw std::runtime_error(msg.str());
   }
 
-  SDL_RWops* ops = new SDL_RWops;
-  ops->size = funcSize;
-  ops->seek = funcSeek;
-  ops->read = funcRead;
-  ops->write = funcWrite;
-  ops->close = funcClose;
-  ops->type = SDL_RWOPS_UNKNOWN;
-  ops->hidden.unknown.data1 = file;
-
-  return ops;
+  return make_stream(file, false);
 }
 
-SDL_RWops* get_writable_physfs_SDLRWops(std::string const& filename)
+SDL_IOStream* get_writable_physfs_stream(std::string const& filename)
 {
   // check this as PHYSFS seems to be buggy and still returns a
   // valid pointer in this case
@@ -152,16 +141,7 @@ SDL_RWops* get_writable_physfs_SDLRWops(std::string const& filename)
     throw std::runtime_error(msg.str());
   }
 
-  SDL_RWops* ops = new SDL_RWops;
-  ops->size = funcSize;
-  ops->seek = funcSeek;
-  ops->read = funcRead;
-  ops->write = funcWrite;
-  ops->close = funcClose;
-  ops->type = SDL_RWOPS_UNKNOWN;
-  ops->hidden.unknown.data1 = file;
-
-  return ops;
+  return make_stream(file, true);
 }
 
 /* EOF */

@@ -17,7 +17,7 @@
 #ifndef HEADER_SUPERTUX_VIDEO_SDL_SURFACE_PTR_HPP
 #define HEADER_SUPERTUX_VIDEO_SDL_SURFACE_PTR_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 /** Simple Wrapper class around SDL_Surface that provides execption
     safety */
@@ -45,7 +45,7 @@ public:
   {
     if (this != &other)
     {
-      m_surface = other.m_surface;
+      reset(other.m_surface);
       other.m_surface = nullptr;
     }
     return *this;
@@ -53,7 +53,7 @@ public:
 
   ~SDLSurfacePtr()
   {
-    SDL_FreeSurface(m_surface);
+    SDL_DestroySurface(m_surface);
   }
 
   SDL_Surface& operator*()
@@ -78,7 +78,7 @@ public:
 
   void reset(SDL_Surface* surface)
   {
-    SDL_FreeSurface(m_surface);
+    SDL_DestroySurface(m_surface);
     m_surface = surface;
   }
 

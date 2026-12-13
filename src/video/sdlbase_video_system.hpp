@@ -17,20 +17,18 @@
 #ifndef HEADER_SUPERTUX_VIDEO_SDLBASE_VIDEO_SYSTEM_HPP
 #define HEADER_SUPERTUX_VIDEO_SDLBASE_VIDEO_SYSTEM_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 #include "video/video_system.hpp"
 
 class SDLBaseVideoSystem : public VideoSystem
 {
-private:
 public:
   SDLBaseVideoSystem();
   ~SDLBaseVideoSystem() override;
 
   void set_title(std::string const& title) override;
   void set_icon(SDL_Surface const& icon) override;
-  void set_gamma(float gamma) override;
 
   Size get_window_size() const override;
   void on_resize(int w, int h) override;

@@ -50,7 +50,7 @@ GL33CoreContext::~GL33CoreContext()
 }
 
 void
-GL33CoreContext::bind()
+GL33CoreContext::bind(float gamma)
 {
   assert_gl();
 
@@ -59,6 +59,7 @@ GL33CoreContext::bind()
   glEnable(GL_BLEND);
 
   m_program->bind();
+  glUniform1f(m_program->get_uniform_location("inverse_gamma"), 1.0f / gamma);
   m_vertex_arrays->bind();
 
   GLTextureRenderer* back_renderer = static_cast<GLTextureRenderer*>(m_video_system.get_back_renderer());

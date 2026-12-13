@@ -23,7 +23,7 @@
 #include <string>
 
 #ifdef TINYGETTEXT_WITH_SDL
-#  include "SDL.h"
+#  include <SDL3/SDL.h>
 #elif !defined(TINYGETTEXT_UTF8_ONLY)
 #  include <iconv.h>
 #endif

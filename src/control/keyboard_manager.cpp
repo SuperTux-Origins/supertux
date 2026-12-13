@@ -34,13 +34,13 @@ KeyboardManager::KeyboardManager(InputManager* parent,
 void
 KeyboardManager::process_key_event(SDL_KeyboardEvent const& event)
 {
-  auto key_mapping = m_keyboard_config.m_keymap.find(event.keysym.sym);
+  auto key_mapping = m_keyboard_config.m_keymap.find(event.key);
 
   // if console key was pressed: toggle console
   if (key_mapping != m_keyboard_config.m_keymap.end() &&
       key_mapping->second.control == Control::CONSOLE)
   {
-    if (event.type == SDL_KEYDOWN)
+    if (event.type == SDL_EVENT_KEY_DOWN)
     {
       // text input gets locked between the console-key being pressed
       // and released to avoid the console-key getting interpreted as
@@ -49,7 +49,7 @@ KeyboardManager::process_key_event(SDL_KeyboardEvent const& event)
 
       Console::current()->toggle();
     }
-    else if (event.type == SDL_KEYUP)
+    else if (event.type == SDL_EVENT_KEY_UP)
     {
       m_lock_text_input = false;
     }
@@ -67,12 +67,12 @@ KeyboardManager::process_key_event(SDL_KeyboardEvent const& event)
   else if (key_mapping == m_keyboard_config.m_keymap.end())
   {
     // default action: update controls
-    //log_debug("Key {} is unbound", event.key.SDL_Keycode.sym);
+    //log_debug("Key {} is unbound", event.key);
   }
   else
   {
     auto control = key_mapping->second;
-    bool value = (event.type == SDL_KEYDOWN);
+    bool value = (event.type == SDL_EVENT_KEY_DOWN);
 
     if (control.player >= m_parent->get_num_users())
       return;
@@ -99,10 +99,10 @@ KeyboardManager::process_text_input_event(SDL_TextInputEvent const& event)
 void
 KeyboardManager::process_console_key_event(SDL_KeyboardEvent const& event)
 {
-  if (event.type != SDL_KEYDOWN) return;
+  if (event.type != SDL_EVENT_KEY_DOWN) return;
   auto console = Console::current();
 
-  switch (event.keysym.sym) {
+  switch (event.key) {
     case SDLK_RETURN:
       console->enter();
       break;
@@ -127,13 +127,13 @@ KeyboardManager::process_console_key_event(SDL_KeyboardEvent const& event)
     case SDLK_END:
       console->move_cursor(+65535);
       break;
-    case SDLK_a:
-      if (event.keysym.mod & KMOD_CTRL) {
+    case SDLK_A:
+      if (event.mod & SDL_KMOD_CTRL) {
         console->move_cursor(-65535);
       }
       break;
-    case SDLK_e:
-      if (event.keysym.mod & KMOD_CTRL) {
+    case SDLK_E:
+      if (event.mod & SDL_KMOD_CTRL) {
         console->move_cursor(+65535);
       }
       break;
@@ -160,13 +160,13 @@ KeyboardManager::process_menu_key_event(SDL_KeyboardEvent const& event)
   // wait for key mode?
   if (m_wait_for_key)
   {
-    if (event.type == SDL_KEYUP)
+    if (event.type == SDL_EVENT_KEY_UP)
       return;
 
-    if (event.keysym.sym != SDLK_ESCAPE &&
-        event.keysym.sym != SDLK_PAUSE)
+    if (event.key != SDLK_ESCAPE &&
+        event.key != SDLK_PAUSE)
     {
-      m_keyboard_config.bind_key(event.keysym.sym, m_wait_for_key->player, m_wait_for_key->control);
+      m_keyboard_config.bind_key(event.key, m_wait_for_key->player, m_wait_for_key->control);
     }
     m_parent->reset();
     MenuManager::instance().refresh();
@@ -176,7 +176,7 @@ KeyboardManager::process_menu_key_event(SDL_KeyboardEvent const& event)
 
   if (m_parent->joystick_manager->wait_for_joystick >= 0)
   {
-    if (event.keysym.sym == SDLK_ESCAPE)
+    if (event.key == SDLK_ESCAPE)
     {
       m_parent->reset();
       MenuManager::instance().refresh();
@@ -189,7 +189,7 @@ KeyboardManager::process_menu_key_event(SDL_KeyboardEvent const& event)
   /* we use default keys when the menu is open (to avoid problems when
    * redefining keys to invalid settings
    */
-  switch (event.keysym.sym) {
+  switch (event.key) {
     case SDLK_UP:
       control = Control::UP;
       break;
@@ -219,19 +219,19 @@ KeyboardManager::process_menu_key_event(SDL_KeyboardEvent const& event)
       control = Control::REMOVE;
       break;
     default:
-      if (m_keyboard_config.m_keymap.count(event.keysym.sym) == 0)
+      if (m_keyboard_config.m_keymap.count(event.key) == 0)
         return;
 
       // Forbid events from players other than the first in menus
-      if (m_keyboard_config.m_keymap[event.keysym.sym].player != 0)
+      if (m_keyboard_config.m_keymap[event.key].player != 0)
         return;
 
-      control = m_keyboard_config.m_keymap[event.keysym.sym].control;
+      control = m_keyboard_config.m_keymap[event.key].control;
       break;
   }
 
   // Keep empty because this is in the menu; only the first player may navigate
-  m_parent->get_controller().set_control(control, (event.type == SDL_KEYDOWN));
+  m_parent->get_controller().set_control(control, (event.type == SDL_EVENT_KEY_DOWN));
 }
 
 void

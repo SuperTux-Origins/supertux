@@ -83,7 +83,7 @@ GLVideoSystem::~GLVideoSystem()
 #ifdef HAVE_OPENXR
   m_vr.reset();
 #endif
-  SDL_GL_DeleteContext(m_glcontext);
+  SDL_GL_DestroyContext(m_glcontext);
 }
 
 std::string
@@ -114,8 +114,6 @@ GLVideoSystem::create_gl_window()
   // depth/stencil. Hand-tuned sizes have caused "Could not create EGL window
   // surface" on ArkOS (see PORTING.md). Only request ES 2.0 profile.
   log_info("Requesting OpenGLES2 context (default pixel format)");
-  // Help SDL pick the EGL/GLES path on Mali (ArkOS / R36S).
-  SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, "1");
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
@@ -167,13 +165,13 @@ GLVideoSystem::create_gl_context()
 #ifdef __EMSCRIPTEN__
     // Adaptive (-1) is unsupported in WebGL and leaves a sticky SDL error;
     // requestAnimationFrame already provides pacing — interval 1 is enough.
-    if (SDL_GL_SetSwapInterval(1) != 0)
+    if (!SDL_GL_SetSwapInterval(1))
       log_info("no support for vsync: {}", SDL_GetError());
 #else
-    if (SDL_GL_SetSwapInterval(-1) != 0)
+    if (!SDL_GL_SetSwapInterval(-1))
     {
       log_info("no support for late swap tearing vsync: {}", SDL_GetError());
-      if (SDL_GL_SetSwapInterval(1))
+      if (!SDL_GL_SetSwapInterval(1))
       {
         log_info("no support for vsync: {}", SDL_GetError());
       }
@@ -196,7 +194,7 @@ GLVideoSystem::apply_config()
   m_viewport = Viewport::from_size(target_size, m_desktop_size);
 
 #ifdef __ANDROID__
-  // SDL2 on Android reports display resolution size including the camera cutout,
+  // SDL on Android reports display resolution size including the camera cutout,
   // however it will not draw inside the cutout, so we must use the window size here
   // instead of the display resolution, or the video will be rendered partly outside of the screen.
   m_viewport = Viewport::from_size(g_config->window_size, g_config->window_size);
@@ -242,7 +240,7 @@ GLVideoSystem::begin_views()
   if (vr_exit_requested(m_vr.get()))
   {
     SDL_Event event{};
-    event.type = SDL_QUIT;
+    event.type = SDL_EVENT_QUIT;
     SDL_PushEvent(&event);
   }
   return m_stereo ? 2 : 1;
@@ -286,7 +284,7 @@ GLVideoSystem::flip()
     glDisable(GL_DEPTH_TEST);
     vr_end_frame(m_vr.get());
     int w, h;
-    SDL_GL_GetDrawableSize(m_sdl_window.get(), &w, &h);
+    SDL_GetWindowSizeInPixels(m_sdl_window.get(), &w, &h);
     vr_mirror(m_vr.get(), w, h);
     m_stereo = false;
   }
@@ -297,7 +295,7 @@ GLVideoSystem::flip()
 void
 GLVideoSystem::set_vsync(int mode)
 {
-  if (SDL_GL_SetSwapInterval(mode) < 0)
+  if (!SDL_GL_SetSwapInterval(mode))
   {
     log_warning("Setting vsync mode failed: {}", SDL_GetError());
   }
@@ -310,7 +308,9 @@ GLVideoSystem::set_vsync(int mode)
 int
 GLVideoSystem::get_vsync() const
 {
-  return SDL_GL_GetSwapInterval();
+  int interval = 0;
+  SDL_GL_GetSwapInterval(&interval);
+  return interval;
 }
 
 SDLSurfacePtr

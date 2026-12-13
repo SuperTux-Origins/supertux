@@ -65,16 +65,16 @@ TTFFont::TTFFont(std::string const& filename, int font_size, float line_spacing,
     throw std::runtime_error("TTFFont '" + m_filename + "': short read");
   }
 
-  SDL_RWops* rw = SDL_RWFromConstMem(m_font_blob.data(), static_cast<int>(m_font_blob.size()));
+  SDL_IOStream* rw = SDL_IOFromConstMem(m_font_blob.data(), m_font_blob.size());
   if (!rw) {
-    throw std::runtime_error(std::string("TTFFont SDL_RWFromConstMem: ") + SDL_GetError());
+    throw std::runtime_error(std::string("TTFFont SDL_IOFromConstMem: ") + SDL_GetError());
   }
 
-  m_font = TTF_OpenFontRW(rw, 1, font_size); // frees rw
+  m_font = TTF_OpenFontIO(rw, true, static_cast<float>(font_size)); // frees rw
   if (!m_font)
   {
     std::ostringstream msg;
-    msg << "Couldn't load TTFFont: " << m_filename << ": " << TTF_GetError();
+    msg << "Couldn't load TTFFont: " << m_filename << ": " << SDL_GetError();
     throw std::runtime_error(msg.str());
   }
   log_info("TTFFont: loaded '{}' ({} bytes) into memory", m_filename, m_font_blob.size());
@@ -106,9 +106,8 @@ TTFFont::get_text_width(std::string const& text) const
       // Not in cache
       int w = 0;
       int h = 0;
-      int ret = TTF_SizeUTF8(m_font, line.c_str(), &w, &h);
-      if (ret < 0) {
-        log_error("TTFFont::get_text_width(): {}", TTF_GetError());
+      if (!TTF_GetStringSize(m_font, line.c_str(), line.size(), &w, &h)) {
+        log_error("TTFFont::get_text_width(): {}", SDL_GetError());
       }
       int const grow = std::max(get_border() * 2, get_shadow_size() * 2);
       line_width = w + grow;
@@ -138,7 +137,7 @@ TTFFont::draw_text(Canvas& canvas, std::string const& text,
                    Vector const& pos, FontAlignment alignment, int layer, Color const& color)
 
 {
-  float last_y = pos.y - (static_cast<float>(TTF_FontHeight(m_font)) - get_height()) / 2.0f;
+  float last_y = pos.y - (static_cast<float>(TTF_GetFontHeight(m_font)) - get_height()) / 2.0f;
 
   LineIterator iter(text);
   while (iter.next())

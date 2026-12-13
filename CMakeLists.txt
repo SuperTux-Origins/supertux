@@ -17,7 +17,6 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 
-
 #
 # INSTRUCTIONS:
 # -------------
@@ -268,14 +267,12 @@ build_dependencies()
 
 ## Add lots of dependencies to compiler switches
 include(SuperTux/ProvideGlm)
-include(SuperTux/ProvideSDL2)
+include(SuperTux/ProvideSDL3)
 # include(SuperTux/ProvideOpenAL)
 include(SuperTux/ProvidePhysfs)
 include(SuperTux/ProvideCurl)
 include(SuperTux/ProvideSquirrel)
-include(SuperTux/ProvideSDL2_ttf)
 include(SuperTux/ProvideSexpcpp)
-include(SuperTux/ProvideSavePNG)
 include(SuperTux/ProvideOpenGL)
 include(SuperTux/ProvideEnTT)
 
@@ -333,24 +330,9 @@ set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR})
 add_library(supertux-origins_c OBJECT ${SUPERTUX_SOURCES_C})
 add_library(supertux-origins_lib STATIC ${CMAKE_BINARY_DIR}/version.h ${SUPERTUX_SOURCES_CXX} ${SUPERTUX_RESOURCES} $<TARGET_OBJECTS:supertux-origins_c>)
 target_include_directories(supertux-origins_lib PUBLIC ${CMAKE_BINARY_DIR} src/)
-if(EMSCRIPTEN)
-  # Prefer offline image stub over emscripten fakesdl (-sUSE_SDL_IMAGE).
-  # Do not put mk/emscripten ahead of real SDL_ttf headers: SDL_ttf.h there is
-  # only for the offline stub library. Real LibSDL2_ttf PUBLIC includes win.
-  target_include_directories(supertux-origins_lib PUBLIC ${CMAKE_SOURCE_DIR}/mk/emscripten)
-  if(NOT TARGET LibSDL2_image_stub)
-    add_library(LibSDL2_image_stub STATIC ${CMAKE_SOURCE_DIR}/mk/emscripten/sdl_image_stub.c)
-    target_include_directories(LibSDL2_image_stub PUBLIC ${CMAKE_SOURCE_DIR}/mk/emscripten)
-    if(TARGET LibSDL2)
-      target_link_libraries(LibSDL2_image_stub PUBLIC LibSDL2)
-    endif()
-  endif()
-endif()
-
 
 if(WIN32)
   add_executable(supertux-origins WIN32 src/main.cpp ${CMAKE_CURRENT_SOURCE_DIR}/data/images/engine/icons/supertux.rc)
-  target_link_libraries(supertux-origins LibSDL2main)
 else()
   add_executable(supertux-origins src/main.cpp)
 endif()
@@ -360,7 +342,7 @@ target_link_libraries(supertux-origins supertux-origins_lib)
 # executable so PHYSFS_* / TTF_* resolve (see PORTING.md).
 # Plain signature only — matches earlier target_link_libraries(supertux-origins …).
 if(WIN32 AND MINGW)
-  target_link_libraries(supertux-origins LibPhysfs LibSDL2_ttf)
+  target_link_libraries(supertux-origins LibPhysfs SDL3_ttf::SDL3_ttf)
 endif()
 
 set_target_properties(supertux-origins_lib PROPERTIES OUTPUT_NAME supertux-origins_lib)
@@ -391,17 +373,10 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^ppc.*")
 endif()
 
 ## Link supertux binary with squirrel and other libraries
-if(EMSCRIPTEN)
-  target_link_libraries(supertux-origins_lib PUBLIC LibSDL2 LibSDL2_image_stub)
-else()
-  target_link_libraries(supertux-origins_lib PUBLIC LibSDL2 LibSDL2_image)
-endif()
-
-target_link_libraries(supertux-origins_lib PUBLIC LibSDL2_ttf)
+target_link_libraries(supertux-origins_lib PUBLIC SDL3::SDL3 SDL3_ttf::SDL3_ttf)
 target_link_libraries(supertux-origins_lib PUBLIC LibSquirrel)
 target_link_libraries(supertux-origins_lib PUBLIC LibSqstdlib)
 target_link_libraries(supertux-origins_lib PUBLIC LibSexp)
-target_link_libraries(supertux-origins_lib PUBLIC LibSavePNG)
 target_link_libraries(supertux-origins_lib PUBLIC LibGlm)
 if(ENABLE_OPENXR)
   target_sources(supertux-origins_lib PRIVATE src/video/gl/xr/vr.c)

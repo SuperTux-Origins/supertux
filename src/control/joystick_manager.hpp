@@ -18,7 +18,7 @@
 #ifndef HEADER_SUPERTUX_CONTROL_JOYSTICK_MANAGER_HPP
 #define HEADER_SUPERTUX_CONTROL_JOYSTICK_MANAGER_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <unordered_map>
 #include <vector>
 
@@ -49,8 +49,8 @@ public:
 
   void set_joy_controls(SDL_JoystickID joystick, Control id, bool value);
 
-  void on_joystick_added(int joystick_index);
-  void on_joystick_removed(int instance_id);
+  void on_joystick_added(SDL_JoystickID instance_id);
+  void on_joystick_removed(SDL_JoystickID instance_id);
 
   int get_num_joysticks() const { return static_cast<int>(joysticks.size()); }
 

@@ -29,6 +29,13 @@
 #  include <emscripten.h>
 #endif
 
+static bool has_touch_devices()
+{
+  int count = 0;
+  SDL_free(SDL_GetTouchDevices(&count));
+  return count > 0;
+}
+
 Config::Config() :
   profile(1),
   profiles(),
@@ -75,11 +82,11 @@ Config::Config() :
   keyboard_config(),
   joystick_config(),
   // Android (and other phones): always show the virtual pad by default.
-  // SDL_GetNumTouchDevices() is often 0 this early (before video/window).
+  // The touch device count is often 0 this early (before video/window).
 #if defined(__ANDROID__)
   mobile_controls(true),
 #else
-  mobile_controls(SDL_GetNumTouchDevices() > 0),
+  mobile_controls(has_touch_devices()),
 #endif
   m_mobile_controls_scale(1),
   addons(),
@@ -112,14 +119,7 @@ Config::Config() :
   editor_autosave_frequency(5),
   multiplayer_auto_manage_players(true),
   multiplayer_multibind(false),
-#if SDL_VERSION_ATLEAST(2, 0, 9)
   multiplayer_buzz_controllers(true),
-#else
-  // Will be loaded and saved anyways, to retain the setting. This is helpful
-  // for users who frequently switch between versions compiled with a newer SDL
-  // and those with an older SDL; they won't have to check the setting each time
-  multiplayer_buzz_controllers(false),
-#endif
   repository_url()
 {
 }
@@ -292,7 +292,7 @@ Config::load()
 #if defined(__ANDROID__)
     mobile_controls = config_control_mapping.get("mobile_controls", true);
 #else
-    mobile_controls = config_control_mapping.get("mobile_controls", SDL_GetNumTouchDevices() > 0);
+    mobile_controls = config_control_mapping.get("mobile_controls", has_touch_devices());
 #endif
     m_mobile_controls_scale = config_control_mapping.get("mobile_controls_scale", 1);
   }

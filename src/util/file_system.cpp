@@ -31,7 +31,7 @@
 #  include <emscripten/html5.h>
 #endif
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 #include "util/log.hpp"
 #include <sstream>
@@ -229,13 +229,7 @@ void open_path(std::string const& path)
 
 void open_url(std::string const& url)
 {
-#if SDL_VERSION_ATLEAST(2,0,14)
   SDL_OpenURL(url.c_str());
-#elif defined(__EMSCRIPTEN__)
-  emscripten_run_script(("window.open('" + url + "');").c_str());
-#else
-  open_path(url);
-#endif
 }
 
 } // namespace FileSystem

@@ -8,6 +8,7 @@ uniform sampler2D framebuffer_texture;
 uniform mat3 fragcoord2uv;
 uniform float backbuffer;
 uniform float game_time;
+uniform float inverse_gamma;
 uniform vec2 animate;
 uniform vec2 displacement_animate;
 
@@ -34,6 +35,8 @@ void main(void)
     vec4 color =  diffuse_var * texture2D(diffuse_texture, texcoord_var.st + (animate * game_time));
     gl_FragColor = vec4(mix(color.rgb, back_color.rgb, alpha), color.a);
   }
+  if (inverse_gamma != 1.0)
+    gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(inverse_gamma));
 }
 
 /* EOF */

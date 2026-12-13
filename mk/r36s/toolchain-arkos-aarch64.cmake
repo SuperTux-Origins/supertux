@@ -16,7 +16,7 @@ if(NOT ARKOS_SYSROOT AND DEFINED ENV{ARKOS_SYSROOT})
 endif()
 if(NOT ARKOS_SYSROOT)
   message(FATAL_ERROR
-    "ARKOS_SYSROOT is not set. Point it at an aarch64 rootfs with SDL2/GLES dev files.\n"
+    "ARKOS_SYSROOT is not set. Point it at an aarch64 rootfs with SDL3/GLES dev files.\n"
     "See mk/r36s/CROSSCOMPILE.md")
 endif()
 

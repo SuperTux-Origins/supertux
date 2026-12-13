@@ -17,16 +17,16 @@
 #ifndef HEADER_SUPERTUX_PHYSFS_PHYSFS_SDL_HPP
 #define HEADER_SUPERTUX_PHYSFS_PHYSFS_SDL_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <string>
 
-/** The returned SDL_RWops object must be freed with SDL_RWclose(),
+/** The returned SDL_IOStream object must be freed with SDL_CloseIO(),
     SDL library functions have a flag to perform that call
     automatically. Do not use 'delete' or 'free()' on it.
 
-    See: https://wiki.libsdl.org/SDL_RWclose */
-SDL_RWops* get_physfs_SDLRWops(std::string const& filename);
-SDL_RWops* get_writable_physfs_SDLRWops(std::string const& filename);
+    See: https://wiki.libsdl.org/SDL_CloseIO */
+SDL_IOStream* get_physfs_stream(std::string const& filename);
+SDL_IOStream* get_writable_physfs_stream(std::string const& filename);
 
 #endif
 

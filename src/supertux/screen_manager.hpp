@@ -18,7 +18,7 @@
 #ifndef HEADER_SUPERTUX_SUPERTUX_SCREEN_MANAGER_HPP
 #define HEADER_SUPERTUX_SUPERTUX_SCREEN_MANAGER_HPP
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #include <memory>
 
 #include "config.h"

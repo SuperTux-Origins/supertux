@@ -7,12 +7,10 @@
 , makeWrapper ? null
 , libGL ? null
 
-, SDL2
-, SDL2_image
-, SDL2_ttf
+, sdl3
+, sdl3-ttf
 
 , glm
-, libpng
 , mcfgthreads ? null
 , physfs
 , logmich
@@ -57,7 +55,6 @@ stdenv.mkDerivation rec {
 
   cmakeFlags = [
     "-DINSTALL_SUBDIR_BIN=bin"
-    "-DUSE_SYSTEM_SDL2_TTF=ON"
     "-DSUPERTUX_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
     "-DPROJECT_VERSION_FULL=${version}"
   ] ++
@@ -83,6 +80,8 @@ stdenv.mkDerivation rec {
       patchelf --add-rpath ${lib.makeLibraryPath [ libuuid libglvnd vulkan-loader ]} "$out/bin/supertux-origins"
     '' +
     (lib.optionalString stdenv.hostPlatform.isWindows ''
+       # nixpkgs splits SDL3.dll (out) from the import library (lib).
+       install -Dm755 ${sdl3.out}/bin/SDL3.dll "$out/bin/SDL3.dll"
        # Materialize runtime DLLs into $out/bin for Wine / redistribution.
        # Transitive audio deps (libogg → ogg.dll) live under dependency store
        # paths; scan the buildInputs closure and add MinGW import-name aliases.
@@ -143,11 +142,8 @@ stdenv.mkDerivation rec {
   ++ (lib.optional stdenv.hostPlatform.isLinux makeWrapper);
 
   buildInputs = [
-    SDL2
-    SDL2_image
-    SDL2_ttf
+    sdl3
     glm
-    libpng
     physfs
     logmich
     sexpcpp
@@ -157,6 +153,7 @@ stdenv.mkDerivation rec {
     # checkInputs
     gtest
   ]
+  ++ lib.optional (!stdenv.hostPlatform.isWindows) sdl3-ttf
   ++ lib.optional vr openxr-loader
   ++ lib.optional (libGL != null) libGL
   ++ lib.optional (squirrel != null) squirrel

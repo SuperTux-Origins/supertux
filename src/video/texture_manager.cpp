@@ -286,33 +286,13 @@ TextureManager::create_image_texture_raw(std::string const& filename, Rect const
 {
   assert(rect.valid());
 
-  SDL_Surface const& src_surface = get_surface(filename);
-
-  SDLSurfacePtr convert;
-  if (src_surface.format->Rmask == 0 &&
-      src_surface.format->Gmask == 0 &&
-      src_surface.format->Bmask == 0 &&
-      src_surface.format->Amask == 0)
-  {
-    log_debug("Wrong surface format for image {}. Compensating.", filename);
-    convert.reset(SDL_ConvertSurfaceFormat(const_cast<SDL_Surface*>(&src_surface), SDL_PIXELFORMAT_RGBA8888, 0));
-  }
-
-  SDL_Surface const& surface = convert ? *convert : src_surface;
-
+  SDL_Surface const& surface = get_surface(filename);
   SDLSurfacePtr subimage;
   if (!Rect(0, 0, surface.w, surface.h).contains(rect))
   {
     log_warning("{}: invalid subregion requested: image={}x{}, rect=({},{},{},{})", filename, surface.w, surface.h, rect.left, rect.top, rect.right, rect.bottom);
 
-    subimage = SDLSurfacePtr(SDL_CreateRGBSurface(0,
-                                                  rect.get_width(),
-                                                  rect.get_height(),
-                                                  surface.format->BitsPerPixel,
-                                                  surface.format->Rmask,
-                                                  surface.format->Gmask,
-                                                  surface.format->Bmask,
-                                                  surface.format->Amask));
+    subimage = SDLSurfacePtr(SDL_CreateSurface(rect.get_width(), rect.get_height(), surface.format));
 
     Rect clipped_rect(std::max(0, rect.left),
                       std::max(0, rect.top),
@@ -324,19 +304,13 @@ TextureManager::create_image_texture_raw(std::string const& filename, Rect const
   }
   else
   {
-    subimage = SDLSurfacePtr(SDL_CreateRGBSurfaceFrom(static_cast<uint8_t*>(surface.pixels) +
-                                                      rect.top * surface.pitch +
-                                                      rect.left * surface.format->BytesPerPixel,
-                                                      rect.get_width(), rect.get_height(),
-                                                      surface.format->BitsPerPixel,
-                                                      surface.pitch,
-                                                      surface.format->Rmask,
-                                                      surface.format->Gmask,
-                                                      surface.format->Bmask,
-                                                      surface.format->Amask));
+    subimage = SDLSurfacePtr(SDL_CreateSurfaceFrom(
+      rect.get_width(), rect.get_height(), surface.format,
+      static_cast<uint8_t*>(surface.pixels) + rect.top * surface.pitch +
+      rect.left * SDL_BYTESPERPIXEL(surface.format), surface.pitch));
     if (!subimage)
     {
-      throw std::runtime_error("SDL_CreateRGBSurfaceFrom() call failed");
+      throw std::runtime_error("SDL_CreateSurfaceFrom() call failed");
     }
   }
 
@@ -390,7 +364,7 @@ TextureManager::create_dummy_texture()
   {
     // on error (when loading placeholder), try using empty surface,
     // when that fails to, just give up
-    SDLSurfacePtr image(SDL_CreateRGBSurface(0, 1024, 1024, 8, 0, 0, 0, 0));
+    SDLSurfacePtr image(SDL_CreateSurface(1024, 1024, SDL_PIXELFORMAT_RGBA32));
     if (!image)
     {
       throw;

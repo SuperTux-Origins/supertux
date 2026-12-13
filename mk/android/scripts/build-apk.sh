@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a SuperTux (Origins) APK, linking SDL2 as a prebuilt library.
+# Builds a SuperTux (Origins) APK, linking SDL3 as a prebuilt library.
 # Adapted from Pingus mk/android/scripts/build-apk.sh.
 # Required environment:
 #   ANDROID_HOME, BUILD_TOOLS_VERSION, PACKAGE_PLATFORM, TARGET_ABIS
@@ -70,14 +70,6 @@ cp "$APP_DIR/jni/Android.mk" src/jni/src/Android.mk
 if [ -f "$APP_DIR/jni/freetype_Android.mk" ]; then
   cp "$APP_DIR/jni/freetype_Android.mk" src/jni/src/freetype_Android.mk
 fi
-if [ -f "$APP_DIR/jni/sdl_ttf_stub.c" ]; then
-  cp "$APP_DIR/jni/sdl_ttf_stub.c" src/jni/src/sdl_ttf_stub.c
-fi
-if [ -f "$APP_DIR/jni/SDL_ttf.h" ]; then
-  cp "$APP_DIR/jni/SDL_ttf.h" src/jni/src/SDL_ttf.h
-  cp "$APP_DIR/jni/SDL_ttf.h" src/jni/SDL_ttf.h 2>/dev/null || true
-fi
-# placeholder.cpp intentionally not staged — full game sources are used.
 cp "$APP_DIR/AndroidManifest.xml" src/AndroidManifest.xml
 cp -r "$APP_DIR/res" src/res
 
@@ -85,21 +77,14 @@ cp -r "$APP_DIR/res" src/res
 cp -r "$GAME_SRC_DIR"/. src/jni/src/
 chmod -R u+rwX src/jni/src
 # Re-assert module Android.mk after the source tree copy so a stray file
-# under GAME_SRC_DIR can never replace it (SDL2 prebuilts live in jni/SDL/).
+# under GAME_SRC_DIR can never replace it (SDL3 prebuilts live in jni/SDL/).
 cp "$APP_DIR/jni/Android.mk" src/jni/src/Android.mk
 # Companion files for the module Android.mk (LOCAL_PATH = jni/src).
 if [ -f "$APP_DIR/jni/freetype_Android.mk" ]; then
   cp "$APP_DIR/jni/freetype_Android.mk" src/jni/src/freetype_Android.mk
 fi
-if [ -f "$APP_DIR/jni/sdl_ttf_stub.c" ]; then
-  cp "$APP_DIR/jni/sdl_ttf_stub.c" src/jni/src/sdl_ttf_stub.c
-fi
-if [ -f "$APP_DIR/jni/SDL_ttf.h" ]; then
-  cp "$APP_DIR/jni/SDL_ttf.h" src/jni/src/SDL_ttf.h
-  cp "$APP_DIR/jni/SDL_ttf.h" src/jni/SDL_ttf.h 2>/dev/null || true
-fi
 # Generated/config headers (cmake would write these into the build dir).
-for hdr in config.h version.h SDL_image.h; do
+for hdr in config.h version.h; do
   if [ -f "$APP_DIR/jni/$hdr" ]; then
     cp "$APP_DIR/jni/$hdr" "src/jni/src/$hdr"
     echo "==> staged $hdr into jni/src/"
@@ -114,81 +99,17 @@ if [ -f "$APP_DIR/jni/format_error_stub.cpp" ]; then
 fi
 # NDK also searches LOCAL_PATH parent includes; keep a copy under jni/
 mkdir -p src/jni
-for hdr in config.h version.h SDL_image.h; do
+for hdr in config.h version.h; do
   if [ -f "src/jni/src/$hdr" ]; then
     cp "src/jni/src/$hdr" "src/jni/$hdr"
   fi
 done
 
-# SDL2_ttf + FreeType: real font path (TTF_OpenFontRW via PhysFS).
-TTF_SRC="${SDL2_TTF_SOURCE_DIR:-}"
-FT_SRC="${FREETYPE_SOURCE_DIR:-}"
-HAVE_REAL_TTF=0
-if [ -n "$TTF_SRC" ] && [ -d "$TTF_SRC" ] && [ -n "$FT_SRC" ] && [ -d "$FT_SRC" ]; then
-  if [ -f "$TTF_SRC/SDL_ttf.h" ] && [ -f "$TTF_SRC/SDL_ttf.c" ] \
-     && [ -f "$FT_SRC/include/ft2build.h" ]; then
-    # LOCAL_PATH for module is jni/src — stage FreeType and SDL_ttf there.
-    mkdir -p src/jni/src/freetype
-    cp -a "$FT_SRC/include" src/jni/src/freetype/
-    cp -a "$FT_SRC/src" src/jni/src/freetype/
-    if [ ! -f src/jni/src/freetype/include/ft2build.h ]; then
-      if [ -f src/jni/src/freetype/include/freetype2/ft2build.h ]; then
-        ln -sf freetype2/ft2build.h src/jni/src/freetype/include/ft2build.h
-      fi
-    fi
-    cp -a "$TTF_SRC/SDL_ttf.h" src/jni/src/
-    cp -a "$TTF_SRC/SDL_ttf.h" src/jni/ 2>/dev/null || true
-    cp -a "$TTF_SRC/SDL_ttf.c" src/jni/src/SDL_ttf.c
-    chmod -R u+rwX src/jni/src/freetype src/jni/src/SDL_ttf.c
-    # Drop stub so only real SDL_ttf is compiled when FreeType is present.
-    rm -f src/jni/src/sdl_ttf_stub.c
-    HAVE_REAL_TTF=1
-    echo "==> staged FreeType from $FT_SRC and SDL_ttf.c from $TTF_SRC"
-  fi
-fi
-if [ "$HAVE_REAL_TTF" != 1 ]; then
-  echo "warning: FreeType+SDL_ttf sources incomplete — using stub (fonts will fail)" >&2
-  if [ -n "$TTF_SRC" ] && [ -f "$TTF_SRC/SDL_ttf.h" ]; then
-    cp -a "$TTF_SRC/SDL_ttf.h" src/jni/src/
-    cp -a "$TTF_SRC/SDL_ttf.h" src/jni/ 2>/dev/null || true
-  fi
-  cat > src/jni/src/sdl_ttf_stub.c <<'STUB'
-#include "SDL_ttf.h"
-#include <stdio.h>
-int TTF_Init(void) { return 0; }
-void TTF_Quit(void) {}
-const SDL_version *TTF_Linked_Version(void) {
-  static SDL_version v = {2, 0, 0};
-  return &v;
-}
-TTF_Font *TTF_OpenFont(const char *file, int ptsize) { (void)file; (void)ptsize; return NULL; }
-TTF_Font *TTF_OpenFontIndex(const char *file, int ptsize, long index) {
-  (void)file; (void)ptsize; (void)index; return NULL;
-}
-TTF_Font *TTF_OpenFontRW(SDL_RWops *src, int freesrc, int ptsize) {
-  if (src && freesrc) SDL_RWclose(src);
-  (void)ptsize; return NULL;
-}
-void TTF_CloseFont(TTF_Font *font) { (void)font; }
-int TTF_GetFontStyle(const TTF_Font *font) { (void)font; return 0; }
-void TTF_SetFontStyle(TTF_Font *font, int style) { (void)font; (void)style; }
-int TTF_FontHeight(const TTF_Font *font) { (void)font; return 0; }
-int TTF_FontAscent(const TTF_Font *font) { (void)font; return 0; }
-int TTF_FontDescent(const TTF_Font *font) { (void)font; return 0; }
-int TTF_FontLineSkip(const TTF_Font *font) { (void)font; return 0; }
-int TTF_SizeUTF8(TTF_Font *font, const char *text, int *w, int *h) {
-  (void)font; (void)text; if (w) *w = 0; if (h) *h = 0; return 0;
-}
-SDL_Surface *TTF_RenderUTF8_Blended(TTF_Font *font, const char *text, SDL_Color fg) {
-  (void)font; (void)text; (void)fg; return NULL;
-}
-SDL_Surface *TTF_RenderUTF8_Solid(TTF_Font *font, const char *text, SDL_Color fg) {
-  (void)font; (void)text; (void)fg; return NULL;
-}
-const char *TTF_GetError(void) { return "SDL_ttf stub (FreeType not linked)"; }
-STUB
-  echo "==> wrote sdl_ttf_stub.c"
-fi
+# Compile the SDL3_ttf engines with the app and link the FreeType module.
+mkdir -p src/jni/src/freetype src/jni/src/ttf
+cp -r "$FREETYPE_SOURCE_DIR"/{include,src} src/jni/src/freetype/
+cp -r "$SDL3_TTF_SOURCE_DIR"/{include,src} src/jni/src/ttf/
+chmod -R u+rwX src/jni/src/{freetype,ttf}
 
 # Stage monorepo external/ headers + sources.
 # Under Nix, GAME_SRC_DIR is a filtered ./src store path — parent is NOT the
@@ -327,22 +248,6 @@ if [ -d "$EXTERNAL_DIR/obstack" ]; then
   echo "==> staged obstack"
 fi
 
-# SavePNG stub (no libpng on NDK path for now)
-mkdir -p src/jni/src/deps/SDL_SavePNG
-cat > src/jni/src/deps/SDL_SavePNG/savepng_stub.c << 'STUBEOF'
-#include <SDL.h>
-int SDL_SavePNG_RW(SDL_Surface *surface, SDL_RWops *dst, int freedst) {
-  (void)surface;
-  if (dst && freedst) SDL_RWclose(dst);
-  SDL_SetError("SDL_SavePNG stub: libpng not linked on Android");
-  return -1;
-}
-SDL_Surface *SDL_PNGFormatAlpha(SDL_Surface *src) { (void)src; return NULL; }
-STUBEOF
-if [ -f "$EXTERNAL_DIR/SDL_SavePNG/savepng.h" ]; then
-  cp -a "$EXTERNAL_DIR/SDL_SavePNG/savepng.h" src/jni/src/deps/SDL_SavePNG/
-fi
-echo "==> staged SavePNG stub"
 
 # Drop JSON backends (PRIO_USE_JSONCPP is off).
 rm -f src/jni/src/deps/priocpp/json_*.cpp \
@@ -413,31 +318,8 @@ export ENABLE_ANDROID_SOUND
 
 # SuperTux does not use libsigc++ (Pingus polyfill omitted).
 
-# Optional IMG_* / stb shim (Pingus-style). SuperTux links SDL2_image when
-# prebuilt; only stage if the files exist under APP_DIR/jni.
-if [ -f "$APP_DIR/jni/img_stb_min.c" ]; then
-  cp "$APP_DIR/jni/img_stb_min.c" src/jni/src/img_stb_min.c
-  echo "==> staged img_stb_min.c"
-fi
-if [ -f "$APP_DIR/jni/android_SDL_image.h" ]; then
-  cp "$APP_DIR/jni/android_SDL_image.h" src/jni/src/SDL_image.h
-fi
-if [ -n "${STB_IMAGE_H:-}" ] && [ -f "$STB_IMAGE_H" ]; then
-  cp "$STB_IMAGE_H" src/jni/src/stb_image.h
-elif [ -f "$APP_DIR/jni/stb_image.h" ]; then
-  cp "$APP_DIR/jni/stb_image.h" src/jni/src/stb_image.h
-else
-  echo "==> no stb_image.h staged (SDL2_image prebuilt expected)"
-fi
-
 cp "$SDL_PREBUILT_MK" src/jni/SDL/Android.mk
 cp -r "$SDL_ANDROID_LIBS/include" src/jni/SDL/include
-# SDL2_mixer is optional for SuperTux (sound is OpenAL + wstsound/modplug).
-if [ -f src/jni/SDL/include/SDL_mixer.h ] || [ -f src/jni/SDL/include/SDL2/SDL_mixer.h ]; then
-  echo "SDL2_mixer headers present"
-else
-  echo "==> no SDL_mixer.h (expected when sdlMixerSrc is null; OpenAL path used)"
-fi
 
 # Game data → APK assets/ (AssetManager root).
 mkdir -p src/assets
@@ -450,7 +332,7 @@ ASSET_SIZE=$(du -sh src/assets | awk '{print $1}')
 echo "Packaging $ASSET_COUNT asset files ($ASSET_SIZE) from $GAME_DATA_DIR"
 
 # Flat list of asset paths so native code can "opendir" without AAssetManager_list.
-# Paths are relative to AssetManager root (same as SDL_RWFromFile).
+# Paths are relative to AssetManager root (same as SDL_IOFromFile).
 ( cd src/assets && find . -type f ! -name 'android-asset-index.txt' | sed 's|^\./||' | sort > android-asset-index.txt )
 INDEX_COUNT=$(wc -l < src/assets/android-asset-index.txt | tr -d ' ')
 echo "Wrote android-asset-index.txt ($INDEX_COUNT paths)"
@@ -487,15 +369,6 @@ echo "==> SUPERTUX_VERSION=$SUPERTUX_VERSION"
 # Count only — never pipe find into head under set -o pipefail (SIGPIPE aborts).
 echo "==> staged C/C++ sources: $(find src/jni/src \( -name '*.cpp' -o -name '*.c' \) | wc -l)"
 
-# Diagnostics: module LOCAL_PATH is jni/src — TTF/FreeType must live there.
-# Real SDL_ttf.c replaces the stub; only list paths that exist.
-echo "==> TTF/FreeType stage check (jni/src):"
-for f in src/jni/src/SDL_ttf.c src/jni/src/sdl_ttf_stub.c \
-         src/jni/src/freetype/include/ft2build.h src/jni/src/freetype_Android.mk; do
-  if [ -e "$f" ]; then ls -la "$f" | sed 's/^/  /'
-  else echo "  (missing) $f"
-  fi
-done
 
 # Bash array so -j cannot detach from ndk-build if a blank line sneaks in.
 JOBS="${NIX_BUILD_CORES:-${JOBS:-$(nproc)}}"

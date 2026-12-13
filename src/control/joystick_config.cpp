@@ -33,18 +33,18 @@ JoystickConfig::JoystickConfig() :
   m_joy_hat_map()
 {
   // Default joystick button configuration
-  bind_joybutton(0, 0, Control::JUMP);
-  bind_joybutton(0, 0, Control::MENU_SELECT);
-  bind_joybutton(0, 1, Control::ACTION);
-  bind_joybutton(0, 4, Control::PEEK_LEFT);
-  bind_joybutton(0, 5, Control::PEEK_RIGHT);
-  bind_joybutton(0, 6, Control::START);
+  bind_joybutton(0, Control::JUMP);
+  bind_joybutton(0, Control::MENU_SELECT);
+  bind_joybutton(1, Control::ACTION);
+  bind_joybutton(4, Control::PEEK_LEFT);
+  bind_joybutton(5, Control::PEEK_RIGHT);
+  bind_joybutton(6, Control::START);
 
   // Default joystick axis configuration
-  bind_joyaxis(0, -1, Control::LEFT);
-  bind_joyaxis(0, 1, Control::RIGHT);
-  bind_joyaxis(0, -2, Control::UP);
-  bind_joyaxis(0, 2, Control::DOWN);
+  bind_joyaxis(-1, Control::LEFT);
+  bind_joyaxis(1, Control::RIGHT);
+  bind_joyaxis(-2, Control::UP);
+  bind_joyaxis(2, Control::DOWN);
 }
 
 int
@@ -52,7 +52,7 @@ JoystickConfig::reversemap_joyaxis(Control c) const
 {
   for (auto const& i : m_joy_axis_map) {
     if (i.second == c)
-      return i.first.second;
+      return i.first;
   }
 
   return 0;
@@ -63,7 +63,7 @@ JoystickConfig::reversemap_joybutton(Control c) const
 {
   for (auto const& i : m_joy_button_map) {
     if (i.second == c)
-      return i.first.second;
+      return i.first;
   }
 
   return -1;
@@ -74,7 +74,7 @@ JoystickConfig::reversemap_joyhat(Control c) const
 {
   for (auto const& i : m_joy_hat_map) {
     if (i.second == c)
-      return i.first.second;
+      return i.first;
   }
 
   return -1;
@@ -86,15 +86,15 @@ JoystickConfig::print_joystick_mappings() const
   std::cout << _("Joystick Mappings") << std::endl;
   std::cout << "-----------------" << std::endl;
   for (auto const& i : m_joy_axis_map) {
-    std::cout << "Axis: " << i.first.second << " -> " << i.second << std::endl;
+    std::cout << "Axis: " << i.first << " -> " << i.second << std::endl;
   }
 
   for (auto const& i : m_joy_button_map) {
-    std::cout << "Button: " << i.first.second << " -> " << i.second << std::endl;
+    std::cout << "Button: " << i.first << " -> " << i.second << std::endl;
   }
 
   for (auto const& i : m_joy_hat_map) {
-    std::cout << "Hat: " << i.first.second << " -> " << i.second << std::endl;
+    std::cout << "Hat: " << i.first << " -> " << i.second << std::endl;
   }
   std::cout << std::endl;
 }
@@ -126,7 +126,7 @@ JoystickConfig::unbind_joystick_control(Control control)
 }
 
 void
-JoystickConfig::bind_joyaxis(JoystickID joy_id, int axis, Control control)
+JoystickConfig::bind_joyaxis(int axis, Control control)
 {
   // axis isn't the SDL axis number, but axisnumber + 1 with sign
   // changed depending on if the positive or negative end is to be
@@ -136,25 +136,25 @@ JoystickConfig::bind_joyaxis(JoystickID joy_id, int axis, Control control)
   unbind_joystick_control(control);
 
   // add new mapping
-  m_joy_axis_map[std::make_pair(joy_id, axis)] = control;
+  m_joy_axis_map[axis] = control;
 }
 
 void
-JoystickConfig::bind_joyhat(JoystickID joy_id, int dir, Control c)
+JoystickConfig::bind_joyhat(int dir, Control c)
 {
   unbind_joystick_control(c);
 
   // add new mapping
-  m_joy_hat_map[std::make_pair(joy_id, dir)] = c;
+  m_joy_hat_map[dir] = c;
 }
 
 void
-JoystickConfig::bind_joybutton(JoystickID joy_id, int button, Control control)
+JoystickConfig::bind_joybutton(int button, Control control)
 {
   unbind_joystick_control(control);
 
   // add new mapping
-  m_joy_button_map[std::make_pair(joy_id, button)] = control;
+  m_joy_button_map[button] = control;
 }
 
 void
@@ -191,11 +191,11 @@ JoystickConfig::read(ReaderMapping const& joystick_mapping)
 
           if (map.read("button", button))
           {
-            bind_joybutton(0, button, control);
+            bind_joybutton(button, control);
           }
           else if (map.read("axis",   axis))
           {
-            bind_joyaxis(0, axis, control);
+            bind_joyaxis(axis, control);
           }
           else if (map.read("hat",   hat))
           {
@@ -207,7 +207,7 @@ JoystickConfig::read(ReaderMapping const& joystick_mapping)
             }
             else
             {
-              bind_joyhat(0, hat, control);
+              bind_joyhat(hat, control);
             }
           }
         }
@@ -226,21 +226,21 @@ JoystickConfig::write(Writer& writer)
   writer.start_list("bindings");
   for (auto const& i : m_joy_button_map) {
     writer.start_list("bind");
-    writer.write("button", i.first.second);
+    writer.write("button", i.first);
     writer.write("control", Control_to_string(i.second));
     writer.end_list("bind");
   }
 
   for (auto const& i : m_joy_hat_map) {
     writer.start_list("bind");
-    writer.write("hat", i.first.second);
+    writer.write("hat", i.first);
     writer.write("control", Control_to_string(i.second));
     writer.end_list("bind");
   }
 
   for (auto const& i : m_joy_axis_map) {
     writer.start_list("bind");
-    writer.write("axis", i.first.second);
+    writer.write("axis", i.first);
     writer.write("control", Control_to_string(i.second));
     writer.end_list("bind");
   }
