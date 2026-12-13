@@ -8,8 +8,8 @@
  * window shows a mirror. A simulated headset draws the same way with a
  * fixed pose and no runtime, for captures and tests.
  *
- * OpenXR axes: x right, y up, z backward, metres. The seat starts in
- * OpenXR LOCAL. Explicit recentering places it at VIEW with yaw only. */
+ * OpenXR axes: x right, y up, z backward, metres. The stage uses
+ * the runtime’s unmodified OpenXR LOCAL reference space. */
 
 #ifdef __cplusplus
 extern "C" {
@@ -17,9 +17,9 @@ extern "C" {
 typedef struct Vr Vr;
 
 typedef struct {
-    /* Eye to seat, row-major. Column i is eye axis i in the seat. */
+    /* Eye to LOCAL, row-major. Column i is eye axis i in LOCAL. */
     float rot[9];
-    /* The eye in the seat, metres. */
+    /* The eye in LOCAL, metres. */
     float pos[3];
     /* Tangents of the half angles: left and down are negative. */
     float tan_left, tan_right, tan_down, tan_up;
@@ -49,8 +49,6 @@ void vr_bind_eye(Vr *vr, int eye);
 void vr_end_frame(Vr *vr);
 void vr_mirror(Vr *vr, int width, int height);
 
-
-void vr_recenter(Vr *vr);
 /* The runtime asked the program to quit. */
 int vr_exit_requested(const Vr *vr);
 /* True while xrWaitFrame paces the frames. */

@@ -72,7 +72,6 @@ GLVideoSystem::GLVideoSystem() :
     if (!m_vr)
       throw std::runtime_error("OpenXR initialization failed. Try --vr-simulate without a headset.");
     log_info("VR: {}", vr_description(m_vr.get()));
-    vr_recenter(m_vr.get());
     if (!g_config->vr_simulate)
       set_vsync(0);
   }

@@ -49,8 +49,6 @@ struct Vr {
     int sim;
     Eye eye[2];
     char description[640];
-    int recenter_pending;
-    XrSpace local, head;
     XrInstance instance;
     XrSystemId system;
     XrSession session;
@@ -337,14 +335,6 @@ static int open_runtime(Vr *vr, const char *app_name)
         return 0;
     }
 
-    vr->local = vr->space;
-    rsci.referenceSpaceType = XR_REFERENCE_SPACE_TYPE_VIEW;
-    r = xrCreateReferenceSpace(vr->session, &rsci, &vr->head);
-    if (XR_FAILED(r)) {
-        xr_fail(vr, "xrCreateReferenceSpace(VIEW)", r);
-        return 0;
-    }
-
     /* The palette's colors are sRGB values and are written as they
      * are, with GL_FRAMEBUFFER_SRGB off. */
     r = xrEnumerateSwapchainFormats(vr->session, 0, &n, NULL);
@@ -457,10 +447,6 @@ void vr_close(Vr *vr)
         if (e->texture)
             glDeleteTextures(1, &e->texture);
     }
-    if (vr->head)
-        xrDestroySpace(vr->head);
-    if (vr->local && vr->local != vr->space)
-        xrDestroySpace(vr->local);
     if (vr->space != XR_NULL_HANDLE)
         xrDestroySpace(vr->space);
     if (vr->session != XR_NULL_HANDLE)
@@ -517,40 +503,6 @@ static void quat_matrix(const XrQuaternionf *q, float m[9])
     m[6] = 2 * (x * z - y * w);     m[7] = 2 * (y * z + x * w);     m[8] = 1 - 2 * (x * x + y * y);
 }
 
-/* Always measure VIEW against the original LOCAL so repeated
- * resets do not accumulate offsets or depend on the eye geometry. */
-static void recenter(Vr *vr)
-{
-    XrSpaceLocation head = {.type = XR_TYPE_SPACE_LOCATION};
-    XrSpaceLocationFlags valid = XR_SPACE_LOCATION_POSITION_VALID_BIT |
-                                 XR_SPACE_LOCATION_ORIENTATION_VALID_BIT;
-    if (XR_FAILED(xrLocateSpace(vr->head, vr->local, vr->display_time, &head)) ||
-        (head.locationFlags & valid) != valid)
-        return;
-
-    float m[9];
-    quat_matrix(&head.pose.orientation, m);
-    float yaw = atan2f(m[2], m[8]);
-    XrReferenceSpaceCreateInfo info = {
-        .type = XR_TYPE_REFERENCE_SPACE_CREATE_INFO,
-        .referenceSpaceType = XR_REFERENCE_SPACE_TYPE_LOCAL,
-        .poseInReferenceSpace = {
-            .position = head.pose.position,
-            .orientation = {.y = sinf(yaw / 2), .w = cosf(yaw / 2)},
-        },
-    };
-    XrSpace space;
-    XrResult result = xrCreateReferenceSpace(vr->session, &info, &space);
-    vr->recenter_pending = 0;
-    if (XR_FAILED(result)) {
-        xr_fail(vr, "recenter", result);
-        return;
-    }
-    if (vr->space != vr->local)
-        xrDestroySpace(vr->space);
-    vr->space = space;
-}
-
 static void sim_eyes(VrEye eye[2])
 {
     for (int i = 0; i < 2; i++) {
@@ -589,8 +541,6 @@ int vr_begin_frame(Vr *vr, VrEye eye[2])
         return VR_IDLE;
     vr->frame_begun = 1;
     vr->display_time = fs.predictedDisplayTime;
-    if (vr->recenter_pending && fs.shouldRender)
-        recenter(vr);
     XrViewLocateInfo li = {.type = XR_TYPE_VIEW_LOCATE_INFO};
     li.viewConfigurationType = XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;
     li.displayTime = vr->display_time;
@@ -725,11 +675,6 @@ void vr_mirror(Vr *vr, int width, int height)
         glBlitFramebuffer(0, 0, eye->w, eye->h, x, y, x + w, y + h, GL_COLOR_BUFFER_BIT, GL_LINEAR);
     }
     glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
-}
-
-void vr_recenter(Vr *vr)
-{
-    vr->recenter_pending = 1;
 }
 
 int vr_exit_requested(const Vr *vr)

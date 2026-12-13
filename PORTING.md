@@ -1931,8 +1931,7 @@ recorded with either build type.
 ## Experimental OpenXR diorama on desktop Linux
 
 The native Linux flake enables `-DENABLE_OPENXR=ON`. The headset stays
-inactive until requested on the command line. Start the OpenXR runtime,
-sit facing the intended stage position and run
+inactive until requested on the command line. Start the OpenXR runtime and run
 
 ```sh
 nix run .#supertux-origins -- --vr
@@ -1946,8 +1945,10 @@ nix run .#supertux-origins -- --vr-simulate data/levels/world1/journey_begins.st
 
 Press Return at the level introduction. Both modes use the existing
 keyboard and gamepad bindings. The preview uses a fixed 64 mm eye spacing.
-The real session centres on the first valid head pose, keeping the stage
-upright. The window mirrors both eyes. No VR setting is saved.
+The stage faces the runtime’s OpenXR LOCAL origin along the negative Z
+view direction. Both eye tracking and submission use that space directly.
+Looking sideways during startup leaves the stage in place. Use the runtime’s
+recenter control to change the origin. The window mirrors both eyes. No VR setting is saved.
 
 The SDL2 and GLAD adaptation of Stunt Island's OpenXR code lives in
 `src/video/gl/xr/`. It uses the current desktop GL context via GLX or
