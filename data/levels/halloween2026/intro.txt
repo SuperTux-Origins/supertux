@@ -1,0 +1,31 @@
+(supertux-text
+  (background "halloween/intro.jpg")
+  (music "music/antarctic/voc-dark.music")
+  (text "-The Stolen Flame
+ A Halloween tale
+
+	Every Halloween a single flame is carried
+	across Lantern Isle, from pumpkin to
+	pumpkin, until the whole island glows.
+
+	It is an old custom, and a useful one.
+	A pumpkin with a light inside is a
+	decoration. A pumpkin without one goes
+	for a walk.
+
+	This year it was Tux's turn to carry it.
+	He stopped for just one candied herring.
+	When he turned around, the ghouls were
+	already halfway to the belfry, giggling,
+	and the flame was going with them.
+
+	The windows are dark. The torches are
+	out. Something orange is moving in the
+	garden.
+
+	If the flame is not home by the twelfth
+	stroke of midnight, it will stay
+	Halloween forever. That is a lot of
+	pumpkins.
+
+	So up to the belfry it is...") )

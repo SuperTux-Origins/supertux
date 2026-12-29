@@ -1,0 +1,1092 @@
+(supertux-level
+  (version 4)
+  (name "The Witching Hour")
+  (author "SuperTux Team")
+  (license "GPL 2+ / CC-BY-SA 4.0 International")
+  (sectors
+    (sector
+      (name "main")
+      (objects
+        (ambient-light
+          (color 0.5 0.42 0.55)
+        )
+        (camera
+          (name "Camera")
+          (mode "normal")
+        )
+        (music
+          (file "music/forest/greatgigantic.music")
+        )
+        (background
+          (speed 0)
+          (image "images/background/halloween/sky.png")
+        )
+        (background
+          (alignment "bottom")
+          (speed 0.125)
+          (image "images/background/halloween/mountain.png")
+          (z-pos -150)
+        )
+        (background
+          (alignment "bottom")
+          (speed 0.25)
+          (image "images/background/halloween/fog.png")
+          (z-pos -105)
+        )
+        (background
+          (alignment "bottom")
+          (speed 1.5)
+          (image "images/background/halloween/fog.png")
+          (z-pos 100)
+        )
+        (background
+          (speed 0)
+          (fill #t)
+          (image "images/background/halloween/vignette.png")
+          (z-pos 200)
+        )
+        (spawnpoint
+          (name "main")
+          (x 512)
+          (y 800)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 384)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -60)
+          (sprite "images/decal/halloween/tree.png")
+          (x 640)
+          (y 546)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 960)
+          (y 765.9)
+        )
+        (infoblock
+          (message "- The witching hour -
+The flame is yours, and they want it back.
+Be home before the twelfth stroke.
+Hold ACTION to run!")
+          (x 768)
+          (y 736)
+        )
+        (ghoul
+          (flyspeed 120)
+          (track-range 560)
+          (x 32)
+          (y 576)
+        )
+        (ghoul
+          (flyspeed 105)
+          (track-range 640)
+          (x 96)
+          (y 384)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 1350.4)
+          (y 733.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 1504)
+          (y 770)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 1760)
+          (y 770)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 2022.4)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 2176)
+          (y 802)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 2336)
+          (y 802)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 2598.4)
+          (y 701.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 3014.4)
+          (y 765.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 3526.4)
+          (y 733.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 4070.4)
+          (y 669.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 4422.4)
+          (y 605.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 4838.4)
+          (y 701.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 5286.4)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 5440)
+          (y 802)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 5728)
+          (y 802)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 6022.4)
+          (y 733.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 6470.4)
+          (y 701.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 6886.4)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 7040)
+          (y 802)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 7328)
+          (y 802)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 7590.4)
+          (y 701.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 7878.4)
+          (y 637.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 8166.4)
+          (y 573.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 8454.4)
+          (y 669.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 8608)
+          (y 706)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 8864)
+          (y 706)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 9030.4)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone2.png")
+          (x 9184)
+          (y 802)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 9504)
+          (y 802)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 9798.4)
+          (y 733.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 10246.4)
+          (y 669.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 10662.4)
+          (y 733.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 11110.4)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 11264)
+          (y 802)
+        )
+        (decal
+          (z-pos -55)
+          (sprite "images/decal/halloween/gravestone1.png")
+          (x 11552)
+          (y 802)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 11814.4)
+          (y 701.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch2.sprite")
+          (x 12134.4)
+          (y 637.9)
+        )
+        (coin
+          (x 1888)
+          (y 736)
+        )
+        (coin
+          (x 1920)
+          (y 704)
+        )
+        (coin
+          (x 1952)
+          (y 736)
+        )
+        (coin
+          (x 2464)
+          (y 704)
+        )
+        (coin
+          (x 2496)
+          (y 672)
+        )
+        (coin
+          (x 2528)
+          (y 704)
+        )
+        (coin
+          (x 3360)
+          (y 736)
+        )
+        (coin
+          (x 3392)
+          (y 707.6)
+        )
+        (coin
+          (x 3424)
+          (y 707.6)
+        )
+        (coin
+          (x 3456)
+          (y 736)
+        )
+        (coin
+          (x 3936)
+          (y 672)
+        )
+        (coin
+          (x 3968)
+          (y 640)
+        )
+        (coin
+          (x 4000)
+          (y 672)
+        )
+        (coin
+          (x 4288)
+          (y 608)
+        )
+        (coin
+          (x 4320)
+          (y 576)
+        )
+        (coin
+          (x 4352)
+          (y 608)
+        )
+        (coin
+          (x 4704)
+          (y 608)
+        )
+        (coin
+          (x 4736)
+          (y 576)
+        )
+        (coin
+          (x 4768)
+          (y 608)
+        )
+        (coin
+          (x 5856)
+          (y 736)
+        )
+        (coin
+          (x 5888)
+          (y 707.6)
+        )
+        (coin
+          (x 5920)
+          (y 707.6)
+        )
+        (coin
+          (x 5952)
+          (y 736)
+        )
+        (coin
+          (x 6304)
+          (y 704)
+        )
+        (coin
+          (x 6336)
+          (y 675.6)
+        )
+        (coin
+          (x 6368)
+          (y 675.6)
+        )
+        (coin
+          (x 6400)
+          (y 704)
+        )
+        (coin
+          (x 6752)
+          (y 704)
+        )
+        (coin
+          (x 6784)
+          (y 672)
+        )
+        (coin
+          (x 6816)
+          (y 704)
+        )
+        (coin
+          (x 7456)
+          (y 704)
+        )
+        (coin
+          (x 7488)
+          (y 672)
+        )
+        (coin
+          (x 7520)
+          (y 704)
+        )
+        (coin
+          (x 7744)
+          (y 640)
+        )
+        (coin
+          (x 7776)
+          (y 608)
+        )
+        (coin
+          (x 7808)
+          (y 640)
+        )
+        (coin
+          (x 8032)
+          (y 576)
+        )
+        (coin
+          (x 8064)
+          (y 544)
+        )
+        (coin
+          (x 8096)
+          (y 576)
+        )
+        (coin
+          (x 8320)
+          (y 576)
+        )
+        (coin
+          (x 8352)
+          (y 544)
+        )
+        (coin
+          (x 8384)
+          (y 576)
+        )
+        (coin
+          (x 9632)
+          (y 736)
+        )
+        (coin
+          (x 9664)
+          (y 707.6)
+        )
+        (coin
+          (x 9696)
+          (y 707.6)
+        )
+        (coin
+          (x 9728)
+          (y 736)
+        )
+        (coin
+          (x 10112)
+          (y 672)
+        )
+        (coin
+          (x 10144)
+          (y 640)
+        )
+        (coin
+          (x 10176)
+          (y 672)
+        )
+        (coin
+          (x 10528)
+          (y 672)
+        )
+        (coin
+          (x 10560)
+          (y 640)
+        )
+        (coin
+          (x 10592)
+          (y 672)
+        )
+        (coin
+          (x 10944)
+          (y 736)
+        )
+        (coin
+          (x 10976)
+          (y 707.6)
+        )
+        (coin
+          (x 11008)
+          (y 707.6)
+        )
+        (coin
+          (x 11040)
+          (y 736)
+        )
+        (coin
+          (x 11680)
+          (y 704)
+        )
+        (coin
+          (x 11712)
+          (y 672)
+        )
+        (coin
+          (x 11744)
+          (y 704)
+        )
+        (coin
+          (x 12000)
+          (y 640)
+        )
+        (coin
+          (x 12032)
+          (y 608)
+        )
+        (coin
+          (x 12064)
+          (y 640)
+        )
+        (coin
+          (x 12320)
+          (y 640)
+        )
+        (coin
+          (x 12352)
+          (y 608)
+        )
+        (coin
+          (x 12384)
+          (y 640)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 1728)
+          (y 777.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 2304)
+          (y 809.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 3264)
+          (y 809.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 3776)
+          (y 777.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 5696)
+          (y 809.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 7328)
+          (y 809.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 8832)
+          (y 713.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 9472)
+          (y 809.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 10816)
+          (y 777.6)
+        )
+        (snowball
+          (sprite "images/creatures/kirby/kirby.sprite")
+          (direction "left")
+          (x 11520)
+          (y 809.6)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 2816)
+          (y 704)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 5120)
+          (y 704)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 6144)
+          (y 736)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 6656)
+          (y 704)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 8640)
+          (y 672)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 9984)
+          (y 736)
+        )
+        (bouncingsnowball
+          (sprite "images/creatures/fatbat/fatbat.sprite")
+          (x 10432)
+          (y 672)
+        )
+        (skullyhop
+          (x 4512)
+          (y 652.8)
+        )
+        (skullyhop
+          (x 5504)
+          (y 812.8)
+        )
+        (skullyhop
+          (x 7072)
+          (y 812.8)
+        )
+        (skullyhop
+          (x 9280)
+          (y 812.8)
+        )
+        (skullyhop
+          (x 11264)
+          (y 812.8)
+        )
+        (coin
+          (x 4896)
+          (y 627.2)
+        )
+        (coin
+          (x 4928)
+          (y 627.2)
+        )
+        (coin
+          (x 4960)
+          (y 627.2)
+        )
+        (coin
+          (x 4992)
+          (y 627.2)
+        )
+        (coin
+          (x 5024)
+          (y 627.2)
+        )
+        (coin
+          (x 5056)
+          (y 627.2)
+        )
+        (bonusblock
+          (contents "coin")
+          (x 6592)
+          (y 544)
+        )
+        (coin
+          (x 8480)
+          (y 595.2)
+        )
+        (coin
+          (x 8512)
+          (y 595.2)
+        )
+        (coin
+          (x 8544)
+          (y 595.2)
+        )
+        (coin
+          (x 8576)
+          (y 595.2)
+        )
+        (coin
+          (x 8608)
+          (y 595.2)
+        )
+        (coin
+          (x 8640)
+          (y 595.2)
+        )
+        (coin
+          (x 8672)
+          (y 595.2)
+        )
+        (coin
+          (x 8704)
+          (y 595.2)
+        )
+        (bonusblock
+          (contents "star")
+          (x 8608)
+          (y 512)
+        )
+        (bonusblock
+          (contents "firegrow")
+          (x 2688)
+          (y 672)
+        )
+        (bonusblock
+          (contents "firegrow")
+          (x 6080)
+          (y 704)
+        )
+        (bonusblock
+          (contents "firegrow")
+          (x 9888)
+          (y 704)
+        )
+        (firefly
+          (sprite "images/objects/resetpoints/torch.sprite")
+          (x 4160)
+          (y 736)
+        )
+        (firefly
+          (sprite "images/objects/resetpoints/torch.sprite")
+          (x 7680)
+          (y 768)
+        )
+        (firefly
+          (sprite "images/objects/resetpoints/torch.sprite")
+          (x 10720)
+          (y 800)
+        )
+        (ghoul
+          (flyspeed 120)
+          (track-range 480)
+          (x 3136)
+          (y 384)
+        )
+        (ghoul
+          (flyspeed 130)
+          (track-range 480)
+          (x 4736)
+          (y 288)
+        )
+        (ghoul
+          (flyspeed 130)
+          (track-range 480)
+          (x 6400)
+          (y 384)
+        )
+        (ghoul
+          (flyspeed 130)
+          (track-range 480)
+          (x 8192)
+          (y 256)
+        )
+        (ghoul
+          (flyspeed 140)
+          (track-range 480)
+          (x 9696)
+          (y 416)
+        )
+        (ghoul
+          (flyspeed 140)
+          (track-range 480)
+          (x 11008)
+          (y 416)
+        )
+        (ghoul
+          (flyspeed 140)
+          (track-range 480)
+          (x 12032)
+          (y 320)
+        )
+        (decal
+          (z-pos -60)
+          (sprite "images/decal/halloween/tree.png")
+          (x 3008)
+          (y 546)
+        )
+        (decal
+          (z-pos -70)
+          (sprite "images/decal/halloween/spookytree2.png")
+          (x 6784)
+          (y -89.8)
+        )
+        (decal
+          (z-pos -60)
+          (sprite "images/decal/halloween/tree.png")
+          (x 9056)
+          (y 546)
+        )
+        (decal
+          (z-pos -70)
+          (sprite "images/decal/halloween/spookytree1.png")
+          (x 11040)
+          (y -20.8)
+        )
+        (decal
+          (z-pos -70)
+          (sprite "images/decal/halloween/spookytree3.png")
+          (x 3136)
+          (y 71.2)
+        )
+        (scripttrigger
+          (x 1408)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.46, 0.39, 0.52, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 2432)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.43, 0.36, 0.48, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 3456)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.39, 0.33, 0.45, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 4480)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.35, 0.30, 0.41, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 5504)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.32, 0.27, 0.38, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 6528)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.28, 0.25, 0.34, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 7552)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.25, 0.22, 0.31, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 8576)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.21, 0.19, 0.27, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 9600)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.17, 0.16, 0.24, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 10624)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.14, 0.13, 0.20, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 11648)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); settings.fade_to_ambient_light(0.10, 0.10, 0.17, 1.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (scripttrigger
+          (x 12864)
+          (y 0)
+          (width 32)
+          (height 1152)
+          (script "play_sound(\"sounds/savebell_low.wav\"); play_sound(\"sounds/fire.ogg\"); settings.fade_to_ambient_light(0.85, 0.65, 0.45, 2.5);")
+          (button #f)
+          (oneshot #t)
+        )
+        (decal
+          (z-pos -101)
+          (sprite "images/decal/halloween/exit.png")
+          (x 13856)
+          (y 609.6)
+        )
+        (decal
+          (z-pos 99)
+          (sprite "images/decal/halloween/exitfg.png")
+          (x 13856)
+          (y 609.6)
+        )
+        (torch
+          (sprite "images/objects/torch/torch1.sprite")
+          (x 13760)
+          (y 765.9)
+        )
+        (candle
+          (x 13600)
+          (y 832)
+        )
+        (candle
+          (x 13664)
+          (y 832)
+        )
+        (sequencetrigger
+          (sequence "endsequence")
+          (x 13440)
+          (y 0)
+          (width 32)
+          (height 1152)
+        )
+        (sequencetrigger
+          (sequence "stoptux")
+          (x 14176)
+          (y 0)
+          (width 32)
+          (height 1152)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 12928)
+          (y 765.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 13120)
+          (y 765.9)
+        )
+        (torch
+          (sprite "images/objects/torch/torch3.sprite")
+          (x 13312)
+          (y 765.9)
+        )
+        (decal
+          (z-pos -101)
+          (sprite "images/decal/halloween/exit.png")
+          (x 12544)
+          (y 609.6)
+        )
+        (tilemap
+          (solid #f)
+          (z-pos -100)
+          (name "Background")
+          (width 462)
+          (height 36)
+          (tiles
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3116 3129 0 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3116 3115 3116 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3115 3116 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3115 3116 3115 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 3121 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 3121 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 3122 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 3128 3125 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 3121 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 3121 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 3121 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 3122 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 3128 3125 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 3121 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3128 3125 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 3128 3125 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3124 3129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 3122 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3122 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 3122 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3108 3109 3127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 3121 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3121 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 3121 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3106 3107 3123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+          )
+        )
+        (tilemap
+          (solid #t)
+          (z-pos 0)
+          (name "Interactive")
+          (width 462)
+          (height 36)
+          (tiles
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3070 3071 0 0 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 3072 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3074 3075 0 0 0 3084 3086 3085 3086 3085 3086 3085 3086 3085 3087 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 3084 3086 3085 3086 3085 3086 3085 3087 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3084 3085 3086 3085 3086 3085 3087 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3071 0 3080 3081 3082 3081 3082 3081 3082 3083 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3071 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3070 3069 3070 3071 0 3076 3078 3077 3097 3096 3078 3077 3078 3077 3078 3077 3079 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3074 3073 3074 3073 3074 3073 3075 0 3076 3077 3078 3098 3099 3077 3078 3079 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3071 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3074 3073 3075 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3074 3073 3074 3075 0 3080 3082 3081 3082 3081 3082 3081 3101 3101 3082 3081 3083 0 3068 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3071 0 0 0 0 3068 3069 3070 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 3068 3069 3070 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3070 3071 0 3080 3082 3081 3082 3096 3082 3081 3083 0 3080 3081 3082 3095 3100 3081 3082 3083 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 3068 3069 3070 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3069 3070 3069 3070 3069 3070 3069 3071 0 3080 3081 3082 3081 3082 3081 3082 3081 3083 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 0 0 0 3072 3073 3074 3075 0 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3091 3078 3077 3090 3069 3070 3069 3070 3069 3070 3069 3071 0 3076 3077 3078 3077 3078 3077 3078 3094 3078 3079 0 3076 3078 3077 3099 3099 3099 3100 3101 3101 3078 3077 3079 0 3072 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3075 0 0 0 0 3072 3073 3074 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 0 0 0 3072 3073 3074 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3074 3075 0 3076 3078 3077 3078 3101 3078 3077 3079 0 3076 3077 3095 3100 3098 3077 3078 3079 0 3076 3078 3077 3078 3077 3078 3077 3078 3077 3078 3095 3078 3077 3078 3077 3095 3077 3078 3077 3079 0 0 0 3072 3073 3074 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3068 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3071 0 3076 3078 3077 3078 3077 3078 3077 3078 3077 3097 3077 3079 0 3068 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3071 0 0 0 0 0 0 3072 3073 3074 3075 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3072 3073 3074 3073 3074 3073 3074 3073 3075 0 3076 3077 3078 3077 3098 3101 3078 3077 3079 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+            3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3138 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 3068 3069 3070 3069 3091 3081 3082 3090 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 3080 3081 3082 3081 3082 3081 3082 3081 3082 3094 3082 3095 3082 3081 3090 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 3072 3074 3073 3074 3073 3092 3093 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 3080 3081 3082 3101 3101 3098 3100 3081 3082 3083 0 3080 3082 3081 3082 3101 3098 3100 3099 3098 3082 3081 3083 0 3080 3081 3082 3081 3082 3096 3082 3081 3082 3081 3082 3081 3082 3081 3082 3090 3070 3069 3070 3069 3091 3081 3082 3090 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 3080 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3083 0 3068 3069 3070 3069 3091 3081 3082 3090 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 3080 3081 3096 3081 3082 3097 3082 3083 0 3080 3082 3081 3101 3100 3082 3081 3083 0 3080 3081 3082 3081 3101 3081 3082 3083 0 3080 3082 3081 3082 3081 3082 3081 3082 3100 3082 3099 3082 3101 3082 3101 3082 3098 3082 3081 3090 3069 3070 3069 3091 3081 3082 3090 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 0 3072 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3075 0 3080 3082 3081 3100 3081 3082 3081 3098 3081 3082 3081 3083 0 3072 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3075 0 0 3068 3069 3070 3069 3091 3081 3082 3090 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3071 0 3080 3081 3082 3081 3082 3081 3082 3081 3083 0 3080 3081 3082 3095 3101 3100 3082 3081 3083 0 3068 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070 3069 3070
+            3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3092 3077 3078 3077 3078 3077 3078 3077 3078 3077 3078 3077 3078 3077 3096 3077 3078 3077 3079 0 3072 3073 3074 3073 3074 3092 3093 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 3076 3077 3078 3096 3078 3101 3100 3077 3099 3100 3078 3098 3078 3093 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 3076 3078 3077 3078 3077 3078 3077 3078 3096 3078 3077 3078 3077 3078 3077 3079 0 3076 3077 3078 3099 3098 3101 3078 3077 3078 3079 0 3076 3078 3077 3099 3099 3098 3100 3100 3077 3078 3077 3079 0 3076 3077 3078 3098 3078 3098 3098 3077 3099 3095 3098 3101 3078 3077 3093 3073 3074 3073 3074 3073 3074 3092 3093 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 3076 3078 3077 3096 3077 3078 3077 3078 3077 3078 3077 3079 0 0 3076 3078 3097 3078 3098 3078 3100 3078 3101 3078 3077 3079 0 3072 3073 3074 3073 3074 3092 3093 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 3076 3077 3078 3096 3078 3077 3078 3079 0 3076 3078 3077 3078 3100 3078 3077 3079 0 3076 3077 3078 3100 3078 3077 3078 3079 0 3076 3078 3097 3100 3099 3098 3101 3100 3100 3101 3099 3098 3101 3099 3099 3098 3099 3078 3093 3074 3073 3074 3073 3074 3092 3093 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 0 3076 3078 3077 3078 3077 3078 3077 3078 3077 3078 3077 3078 3079 0 3076 3078 3077 3078 3101 3099 3100 3100 3077 3078 3077 3079 0 3076 3077 3078 3077 3078 3077 3078 3077 3078 3077 3078 3079 0 0 3072 3073 3074 3073 3074 3092 3093 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3075 0 3076 3077 3078 3077 3100 3077 3078 3077 3079 0 3076 3077 3078 3098 3098 3077 3078 3077 3079 0 3072 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074 3073 3074
+            3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3094 3081 3097 3096 3096 3081 3082 3081 3082 3081 3082 3081 3097 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3096 3096 3082 3081 3098 3099 3082 3081 3096 3100 3101 3100 3082 3100 3101 3081 3082 3081 3082 3081 3083 0 3080 3081 3082 3081 3082 3081 3097 3081 3097 3081 3082 3081 3082 3081 3094 3081 3083 0 3080 3081 3082 3081 3098 3098 3101 3098 3101 3100 3101 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3083 0 0 3080 3082 3081 3082 3081 3101 3099 3082 3081 3101 3081 3082 3099 3082 3081 3083 0 3080 3081 3082 3095 3100 3101 3100 3081 3082 3083 0 3080 3082 3081 3082 3098 3100 3098 3099 3081 3095 3081 3083 0 3080 3081 3082 3081 3101 3100 3099 3101 3099 3098 3100 3101 3100 3081 3082 3081 3082 3081 3082 3096 3082 3081 3082 3081 3082 3081 3082 3081 3095 3081 3082 3081 3082 3081 3083 0 0 3080 3082 3081 3094 3081 3082 3101 3100 3098 3082 3081 3083 0 0 3080 3082 3081 3082 3101 3099 3101 3101 3099 3082 3081 3083 0 3080 3081 3082 3096 3097 3081 3082 3081 3082 3081 3082 3081 3096 3081 3082 3094 3082 3081 3082 3081 3083 0 3080 3081 3082 3098 3098 3081 3082 3083 0 3080 3082 3081 3082 3101 3082 3081 3083 0 3080 3081 3082 3081 3082 3081 3082 3083 0 3080 3082 3081 3100 3100 3101 3098 3098 3100 3098 3098 3101 3101 3100 3101 3100 3100 3095 3081 3082 3096 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3083 0 0 3080 3082 3081 3097 3081 3082 3098 3082 3081 3099 3081 3082 3083 0 3080 3082 3081 3098 3100 3101 3100 3098 3099 3097 3081 3083 0 3080 3081 3082 3081 3082 3081 3098 3100 3098 3081 3082 3083 0 0 3080 3081 3082 3081 3096 3081 3082 3081 3082 3094 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3083 0 3080 3081 3082 3081 3100 3099 3082 3081 3083 0 3080 3081 3082 3081 3099 3098 3082 3081 3083 0 3080 3081 3082 3081 3082 3081 3095 3081 3082 3081 3082 3081 3082 3095 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3094 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3097 3097 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3082 3081 3095
+            3099 3078 3077 3078 3097 3099 3077 3100 3094 3101 3099 3078 3099 3078 3101 3099 3098 3078 3077 3101 3077 3098 3077 3078 3077 3078 3077 3099 3101 3100 3077 3098 3098 3101 3077 3100 3098 3095 3101 3078 3099 3101 3099 3078 3101 3101 3098 3099 3100 3098 3099 3099 3099 3099 3101 3101 3077 3078 3077 3079 0 3076 3077 3078 3100 3098 3100 3078 3077 3101 3077 3100 3099 3101 3100 3078 3077 3079 0 3076 3077 3078 3101 3101 3099 3099 3098 3101 3101 3100 3077 3078 3077 3099 3077 3098 3077 3078 3077 3098 3077 3078 3101 3078 3077 3079 0 0 3076 3078 3077 3098 3099 3101 3099 3101 3099 3100 3099 3099 3077 3078 3077 3079 0 3076 3077 3078 3077 3101 3098 3078 3077 3078 3079 0 3076 3078 3077 3098 3100 3099 3100 3101 3101 3078 3077 3079 0 3076 3077 3078 3077 3098 3099 3098 3099 3100 3100 3100 3100 3078 3077 3078 3101 3094 3077 3078 3100 3100 3101 3100 3098 3098 3098 3101 3077 3078 3101 3078 3098 3078 3077 3079 0 0 3076 3078 3077 3095 3101 3100 3099 3099 3094 3078 3077 3079 0 0 3076 3078 3077 3099 3100 3101 3099 3099 3077 3078 3077 3079 0 3076 3077 3078 3077 3101 3077 3101 3101 3099 3095 3078 3077 3078 3098 3101 3101 3099 3077 3078 3077 3079 0 3076 3077 3078 3100 3101 3077 3078 3079 0 3076 3078 3077 3078 3077 3078 3077 3079 0 3076 3077 3078 3100 3101 3077 3078 3079 0 3076 3078 3077 3101 3099 3100 3101 3101 3100 3098 3099 3098 3099 3101 3098 3101 3101 3101 3077 3101 3098 3100 3101 3078 3098 3098 3095 3100 3100 3078 3097 3078 3098 3099 3095 3098 3077 3094 3077 3079 0 0 3076 3078 3077 3078 3099 3098 3101 3099 3099 3078 3077 3078 3079 0 3076 3078 3077 3101 3100 3098 3098 3098 3097 3078 3077 3079 0 3076 3077 3078 3077 3099 3098 3101 3099 3078 3077 3078 3079 0 0 3076 3077 3078 3101 3098 3101 3078 3077 3078 3100 3098 3077 3078 3098 3095 3077 3078 3077 3078 3077 3079 0 3076 3077 3078 3077 3098 3077 3078 3077 3079 0 3076 3077 3078 3100 3098 3077 3078 3077 3079 0 3076 3077 3078 3099 3098 3077 3078 3099 3101 3077 3078 3101 3101 3101 3078 3096 3101 3077 3099 3099 3101 3077 3099 3098 3078 3099 3078 3099 3101 3100 3099 3096 3078 3099 3099 3094 3078 3077 3101 3077 3078 3100 3078 3100 3100 3098 3100 3077 3098 3077 3101 3077 3100 3098 3078 3077 3078 3077 3078 3077 3078 3098 3100 3100 3100 3101 3078 3100 3078 3077 3099 3100 3078 3077 3100
+            3098 3100 3100 3101 3101 3101 3100 3099 3100 3100 3101 3098 3099 3099 3099 3100 3099 3098 3098 3101 3100 3099 3098 3101 3099 3100 3099 3099 3098 3098 3100 3099 3100 3101 3101 3099 3099 3099 3098 3101 3099 3099 3101 3101 3099 3100 3098 3100 3098 3099 3099 3101 3100 3098 3100 3101 3081 3082 3081 3083 0 3080 3081 3082 3101 3101 3099 3099 3101 3100 3100 3099 3100 3100 3101 3094 3081 3083 0 3080 3081 3082 3081 3098 3101 3099 3101 3098 3098 3100 3098 3100 3098 3100 3100 3100 3100 3098 3098 3098 3100 3100 3101 3082 3081 3083 0 0 3080 3082 3081 3094 3099 3099 3101 3100 3100 3098 3099 3101 3099 3082 3081 3083 0 3080 3081 3082 3100 3098 3100 3100 3081 3082 3083 0 3080 3082 3081 3082 3101 3101 3098 3101 3081 3082 3081 3083 0 3080 3081 3082 3101 3098 3101 3101 3100 3100 3101 3101 3100 3099 3098 3098 3099 3098 3101 3101 3098 3098 3099 3099 3100 3099 3098 3100 3101 3099 3100 3100 3081 3082 3081 3083 0 0 3080 3082 3081 3082 3101 3101 3098 3098 3081 3082 3081 3083 0 0 3080 3082 3097 3098 3101 3098 3101 3101 3081 3082 3081 3083 0 3080 3081 3082 3100 3101 3098 3101 3099 3100 3099 3098 3101 3098 3098 3101 3100 3099 3099 3094 3081 3083 0 3080 3081 3082 3098 3101 3081 3082 3083 0 3080 3082 3081 3100 3081 3082 3081 3083 0 3080 3081 3082 3081 3101 3081 3082 3083 0 3080 3082 3081 3082 3099 3098 3100 3100 3099 3101 3101 3099 3098 3099 3099 3101 3098 3101 3098 3099 3098 3099 3100 3099 3101 3098 3099 3098 3100 3101 3101 3098 3101 3099 3101 3100 3100 3094 3081 3083 0 0 3080 3082 3081 3100 3099 3099 3098 3100 3099 3082 3081 3082 3083 0 3080 3082 3081 3082 3098 3100 3101 3101 3099 3082 3081 3083 0 3080 3081 3097 3099 3101 3099 3099 3101 3099 3081 3082 3083 0 0 3080 3081 3082 3081 3101 3098 3100 3098 3099 3099 3100 3098 3098 3101 3099 3101 3100 3081 3082 3081 3083 0 3080 3081 3082 3098 3101 3100 3096 3081 3083 0 3080 3081 3082 3100 3099 3100 3082 3081 3083 0 3080 3081 3082 3098 3100 3101 3101 3100 3100 3100 3098 3100 3098 3099 3099 3101 3100 3100 3101 3100 3101 3099 3101 3098 3099 3099 3099 3101 3100 3101 3100 3100 3101 3098 3098 3098 3098 3100 3099 3098 3100 3101 3098 3100 3101 3099 3100 3098 3101 3098 3098 3100 3100 3099 3098 3099 3098 3100 3101 3098 3100 3100 3099 3099 3099 3100 3098 3100 3100 3098 3099 3098 3098 3099 3099
+            3099 3099 3099 3099 3099 3098 3101 3098 3099 3101 3099 3099 3100 3100 3098 3100 3100 3101 3100 3100 3098 3100 3100 3099 3101 3098 3098 3099 3100 3098 3101 3098 3101 3099 3098 3101 3101 3101 3099 3100 3099 3098 3101 3098 3101 3098 3100 3098 3101 3099 3098 3101 3101 3099 3099 3101 3077 3078 3077 3079 0 3076 3077 3078 3100 3098 3100 3099 3100 3099 3100 3098 3098 3098 3100 3078 3077 3079 0 3076 3077 3078 3077 3101 3101 3099 3101 3101 3100 3101 3098 3100 3100 3099 3098 3098 3101 3101 3099 3098 3101 3100 3077 3078 3077 3079 0 0 3076 3078 3077 3078 3098 3099 3098 3098 3099 3101 3098 3098 3077 3094 3077 3079 0 3076 3077 3097 3098 3101 3098 3100 3077 3078 3079 0 3076 3078 3077 3100 3099 3101 3100 3101 3077 3078 3077 3079 0 3076 3077 3078 3077 3101 3099 3098 3099 3100 3101 3099 3100 3099 3100 3101 3100 3100 3099 3098 3099 3099 3098 3099 3101 3099 3101 3099 3101 3098 3098 3101 3098 3078 3077 3079 0 0 3076 3078 3077 3078 3101 3098 3101 3098 3101 3078 3077 3079 0 0 3076 3078 3077 3078 3101 3101 3101 3099 3077 3078 3077 3079 0 3076 3077 3078 3077 3099 3101 3098 3101 3101 3100 3098 3100 3100 3101 3100 3098 3098 3077 3078 3077 3079 0 3076 3077 3078 3101 3078 3077 3078 3079 0 3076 3078 3097 3099 3077 3078 3077 3079 0 3076 3077 3078 3077 3078 3077 3078 3079 0 3076 3078 3077 3078 3098 3098 3100 3101 3101 3099 3098 3100 3100 3099 3100 3098 3099 3098 3098 3101 3098 3101 3100 3099 3098 3101 3101 3099 3100 3101 3098 3098 3101 3099 3099 3101 3101 3078 3077 3079 0 0 3076 3078 3077 3078 3101 3099 3100 3101 3100 3078 3077 3078 3079 0 3076 3078 3077 3100 3099 3100 3099 3099 3101 3078 3077 3079 0 3076 3077 3078 3101 3101 3101 3098 3100 3098 3077 3078 3079 0 0 3076 3077 3096 3077 3100 3101 3101 3100 3100 3098 3098 3098 3098 3099 3098 3098 3100 3077 3078 3077 3079 0 3076 3077 3078 3101 3100 3098 3078 3077 3079 0 3076 3077 3078 3077 3100 3100 3078 3077 3079 0 3076 3077 3078 3094 3101 3101 3099 3101 3100 3101 3099 3101 3099 3099 3099 3098 3099 3098 3101 3099 3101 3099 3100 3098 3099 3101 3099 3098 3101 3098 3098 3101 3100 3100 3101 3100 3099 3099 3101 3100 3101 3101 3101 3101 3100 3101 3100 3100 3098 3099 3101 3100 3101 3100 3099 3100 3098 3098 3098 3100 3100 3099 3101 3099 3101 3101 3100 3099 3101 3100 3100 3099 3098 3101 3098
+            3101 3100 3098 3101 3101 3099 3098 3098 3098 3099 3099 3101 3098 3101 3099 3098 3099 3099 3098 3100 3098 3101 3099 3101 3099 3098 3100 3099 3101 3100 3098 3101 3100 3099 3100 3098 3099 3101 3100 3101 3100 3099 3101 3098 3100 3101 3099 3099 3098 3101 3099 3101 3100 3099 3099 3099 3098 3082 3081 3083 0 3080 3081 3082 3099 3098 3101 3101 3101 3099 3099 3099 3098 3098 3099 3082 3081 3083 0 3080 3081 3082 3098 3099 3100 3099 3101 3101 3098 3099 3098 3100 3099 3101 3101 3100 3101 3101 3100 3098 3098 3098 3081 3082 3081 3083 0 0 3080 3082 3094 3082 3101 3100 3099 3101 3098 3098 3099 3098 3098 3082 3081 3083 0 3080 3081 3082 3100 3099 3100 3099 3096 3082 3083 0 3080 3082 3095 3098 3098 3100 3100 3100 3100 3094 3081 3083 0 3080 3081 3082 3100 3101 3101 3100 3101 3101 3100 3101 3099 3100 3101 3101 3099 3098 3099 3101 3099 3099 3099 3100 3101 3098 3099 3099 3101 3098 3099 3101 3081 3082 3081 3083 0 0 3080 3082 3081 3082 3100 3099 3101 3101 3081 3082 3081 3083 0 0 3080 3082 3081 3098 3100 3099 3099 3099 3098 3082 3081 3083 0 3080 3081 3082 3100 3100 3101 3101 3100 3101 3098 3100 3099 3099 3100 3099 3098 3101 3099 3082 3081 3083 0 3080 3081 3082 3081 3082 3081 3082 3083 0 3080 3082 3081 3082 3101 3082 3081 3083 0 3080 3081 3082 3081 3100 3081 3082 3083 0 3080 3082 3081 3100 3098 3099 3099 3098 3101 3099 3100 3100 3098 3100 3099 3098 3101 3099 3098 3100 3098 3099 3099 3099 3098 3098 3101 3099 3098 3101 3099 3098 3098 3098 3099 3099 3101 3082 3081 3083 0 0 3080 3082 3081 3100 3098 3098 3101 3098 3098 3098 3081 3082 3083 0 3080 3082 3081 3082 3100 3098 3101 3099 3098 3082 3081 3083 0 3080 3081 3082 3081 3100 3101 3100 3101 3100 3081 3082 3083 0 0 3080 3081 3082 3099 3101 3100 3101 3101 3099 3099 3100 3101 3098 3099 3100 3098 3101 3101 3082 3081 3083 0 3080 3081 3095 3099 3100 3100 3082 3081 3083 0 3080 3081 3082 3098 3098 3100 3082 3081 3083 0 3080 3081 3082 3081 3099 3100 3100 3099 3098 3098 3099 3100 3100 3101 3101 3098 3098 3099 3099 3101 3100 3101 3100 3100 3101 3098 3100 3099 3100 3101 3099 3100 3098 3100 3100 3100 3101 3101 3101 3101 3098 3100 3100 3100 3099 3099 3099 3101 3100 3101 3100 3100 3098 3098 3101 3099 3098 3101 3100 3101 3098 3098 3101 3100 3101 3101 3098 3101 3099 3098 3098 3100 3098 3098 3099
+            3098 3098 3098 3101 3100 3098 3101 3099 3099 3098 3099 3098 3098 3100 3101 3100 3098 3100 3098 3098 3098 3098 3099 3099 3099 3100 3101 3100 3098 3098 3100 3101 3099 3101 3098 3099 3101 3099 3099 3101 3099 3101 3100 3101 3099 3098 3099 3098 3100 3098 3098 3100 3100 3099 3099 3099 3098 3078 3077 3079 0 3076 3077 3078 3101 3098 3098 3098 3098 3098 3100 3101 3099 3101 3077 3078 3077 3079 0 3076 3077 3078 3098 3099 3100 3099 3098 3099 3099 3098 3100 3100 3101 3101 3100 3100 3101 3100 3100 3100 3100 3100 3077 3078 3077 3079 0 0 3076 3078 3096 3100 3100 3098 3099 3101 3101 3101 3101 3098 3099 3078 3077 3079 0 3076 3077 3078 3100 3100 3098 3099 3077 3078 3079 0 3076 3078 3077 3078 3100 3099 3099 3099 3077 3078 3077 3079 0 3076 3077 3078 3098 3100 3099 3098 3098 3101 3099 3101 3098 3101 3101 3099 3101 3099 3101 3098 3100 3099 3100 3100 3101 3099 3100 3098 3098 3100 3101 3100 3101 3078 3077 3079 0 0 3076 3078 3077 3100 3098 3100 3099 3099 3099 3078 3077 3079 0 0 3076 3078 3077 3099 3101 3101 3100 3101 3100 3078 3077 3079 0 3076 3077 3078 3077 3100 3098 3101 3100 3099 3099 3099 3101 3099 3101 3101 3101 3099 3077 3078 3077 3079 0 3076 3077 3078 3077 3101 3077 3078 3079 0 3076 3078 3077 3094 3098 3078 3077 3079 0 3076 3077 3078 3098 3098 3096 3078 3079 0 3076 3078 3095 3078 3099 3099 3101 3101 3098 3101 3101 3099 3098 3101 3099 3101 3101 3098 3099 3099 3099 3100 3101 3101 3100 3099 3100 3100 3100 3099 3099 3100 3098 3099 3101 3101 3077 3097 3077 3079 0 0 3076 3078 3077 3100 3101 3100 3100 3101 3101 3078 3077 3078 3079 0 3076 3078 3077 3098 3100 3099 3098 3098 3077 3078 3077 3079 0 3076 3077 3078 3101 3101 3099 3098 3100 3100 3077 3078 3079 0 0 3076 3077 3078 3101 3101 3101 3101 3101 3101 3100 3098 3100 3099 3100 3100 3101 3101 3101 3078 3077 3079 0 3076 3077 3078 3098 3099 3077 3078 3077 3079 0 3076 3077 3078 3099 3099 3098 3094 3077 3079 0 3076 3077 3078 3098 3099 3100 3098 3098 3101 3101 3101 3098 3100 3099 3100 3098 3100 3101 3101 3099 3100 3099 3100 3099 3100 3098 3099 3101 3099 3098 3099 3098 3098 3100 3100 3098 3099 3099 3098 3098 3100 3098 3101 3099 3101 3100 3099 3098 3098 3098 3101 3099 3099 3100 3101 3101 3098 3098 3100 3098 3101 3100 3098 3100 3099 3100 3100 3098 3098 3100 3100 3098 3098 3100 3100
+            3101 3099 3101 3101 3100 3100 3098 3101 3100 3100 3098 3100 3099 3101 3101 3098 3098 3100 3100 3100 3101 3100 3100 3100 3098 3100 3098 3100 3100 3100 3101 3101 3100 3101 3101 3098 3099 3101 3098 3100 3098 3098 3100 3100 3098 3100 3098 3101 3100 3101 3099 3101 3099 3099 3100 3101 3081 3082 3081 3083 0 3080 3081 3082 3100 3099 3101 3101 3100 3099 3101 3098 3098 3098 3081 3082 3081 3083 0 3080 3081 3082 3098 3100 3098 3099 3098 3101 3100 3101 3101 3098 3101 3099 3098 3099 3100 3099 3100 3098 3099 3099 3081 3082 3081 3083 0 0 3080 3082 3081 3082 3100 3099 3100 3100 3099 3099 3099 3098 3098 3082 3081 3083 0 3080 3081 3082 3100 3101 3098 3095 3081 3082 3083 0 3080 3082 3081 3101 3100 3099 3098 3098 3081 3082 3081 3083 0 3080 3081 3082 3081 3098 3101 3100 3098 3101 3100 3100 3099 3101 3099 3099 3100 3101 3100 3098 3100 3100 3099 3101 3098 3098 3101 3100 3098 3099 3098 3101 3095 3082 3081 3083 0 0 3080 3082 3094 3082 3101 3099 3098 3100 3081 3097 3081 3083 0 0 3080 3082 3081 3082 3100 3101 3099 3100 3100 3082 3081 3083 0 3080 3081 3082 3081 3099 3100 3101 3100 3101 3098 3100 3101 3099 3099 3098 3101 3101 3081 3095 3081 3083 0 3080 3081 3082 3081 3099 3081 3082 3083 0 3080 3082 3081 3082 3081 3082 3081 3083 0 3080 3081 3082 3098 3100 3081 3082 3083 0 3080 3082 3081 3082 3101 3100 3098 3101 3101 3098 3100 3101 3098 3099 3101 3098 3100 3101 3101 3101 3101 3099 3101 3099 3101 3100 3101 3101 3099 3099 3100 3098 3099 3099 3098 3100 3101 3082 3081 3083 0 0 3080 3082 3081 3082 3098 3099 3101 3101 3101 3082 3097 3082 3083 0 3080 3082 3081 3099 3099 3098 3098 3099 3098 3082 3081 3083 0 3080 3081 3082 3101 3100 3098 3101 3100 3082 3095 3082 3083 0 0 3080 3081 3082 3081 3100 3100 3101 3098 3100 3100 3101 3100 3100 3099 3100 3100 3098 3101 3082 3081 3083 0 3080 3081 3082 3099 3101 3101 3094 3081 3083 0 3080 3081 3097 3081 3100 3081 3082 3081 3083 0 3080 3081 3082 3101 3100 3098 3098 3101 3098 3098 3099 3101 3098 3100 3101 3099 3098 3100 3101 3098 3098 3100 3101 3099 3101 3098 3099 3098 3098 3098 3100 3100 3098 3098 3099 3099 3101 3099 3100 3098 3100 3101 3099 3100 3098 3100 3101 3098 3099 3100 3098 3100 3099 3099 3098 3098 3099 3099 3100 3101 3100 3101 3098 3101 3099 3098 3101 3100 3099 3098 3100 3100 3100 3099 3101
+            3098 3098 3099 3098 3100 3099 3101 3098 3099 3101 3098 3100 3099 3101 3101 3101 3099 3099 3099 3099 3100 3101 3099 3100 3098 3099 3098 3099 3101 3101 3101 3101 3098 3099 3098 3098 3101 3100 3099 3099 3101 3099 3098 3100 3098 3099 3099 3099 3100 3100 3099 3099 3100 3100 3101 3099 3077 3095 3077 3079 0 3076 3077 3096 3100 3098 3101 3098 3101 3100 3098 3100 3100 3098 3077 3078 3077 3079 0 3076 3077 3097 3077 3101 3101 3101 3098 3099 3101 3100 3098 3098 3098 3099 3101 3099 3098 3099 3100 3100 3098 3101 3098 3078 3077 3079 0 0 3076 3078 3097 3101 3101 3101 3101 3100 3098 3101 3098 3101 3100 3078 3077 3079 0 3076 3077 3078 3077 3099 3098 3078 3077 3078 3079 0 3076 3078 3077 3078 3101 3100 3100 3101 3100 3078 3077 3079 0 3076 3077 3078 3098 3098 3098 3099 3098 3098 3099 3101 3101 3098 3098 3098 3099 3100 3098 3100 3098 3098 3100 3099 3101 3100 3100 3101 3100 3099 3100 3099 3098 3078 3077 3079 0 0 3076 3078 3095 3078 3101 3099 3100 3101 3101 3078 3077 3079 0 0 3076 3078 3077 3078 3098 3100 3099 3100 3077 3078 3077 3079 0 3076 3077 3078 3099 3099 3101 3099 3099 3100 3098 3099 3098 3098 3100 3101 3101 3100 3101 3078 3077 3079 0 3076 3077 3078 3099 3078 3077 3078 3079 0 3076 3078 3077 3078 3077 3078 3077 3079 0 3076 3077 3078 3077 3100 3077 3078 3079 0 3076 3078 3077 3100 3098 3098 3099 3098 3099 3101 3098 3100 3101 3101 3098 3099 3100 3101 3100 3100 3101 3098 3100 3100 3100 3100 3098 3101 3101 3101 3098 3098 3100 3100 3100 3099 3099 3078 3077 3079 0 0 3076 3078 3077 3078 3101 3099 3098 3101 3099 3098 3077 3078 3079 0 3076 3078 3077 3098 3101 3099 3100 3101 3077 3094 3077 3079 0 3076 3077 3078 3099 3098 3100 3100 3098 3078 3097 3078 3079 0 0 3076 3077 3078 3098 3098 3098 3101 3100 3098 3098 3100 3101 3098 3099 3101 3099 3101 3100 3078 3077 3079 0 3076 3077 3078 3077 3099 3100 3078 3077 3079 0 3076 3077 3078 3099 3098 3077 3078 3077 3079 0 3076 3077 3078 3100 3099 3101 3099 3100 3101 3099 3099 3100 3100 3099 3101 3101 3098 3098 3101 3100 3101 3101 3101 3098 3098 3099 3099 3098 3101 3099 3100 3099 3100 3100 3101 3100 3100 3099 3101 3101 3101 3100 3101 3099 3100 3098 3098 3099 3098 3100 3098 3099 3100 3101 3099 3101 3099 3098 3101 3099 3100 3100 3098 3099 3099 3100 3100 3101 3100 3098 3100 3099 3098 3099 3099
+          )
+        )
+      )
+    )
+  )
+)

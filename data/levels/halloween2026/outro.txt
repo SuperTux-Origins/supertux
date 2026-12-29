@@ -1,0 +1,32 @@
+(supertux-text
+  (background "halloween/outro.jpg")
+  (music "music/misc/halloween_1.music")
+  (text "-Home Before Midnight
+
+	The twelfth stroke is still ringing when
+	Tux tumbles through the door, a little
+	singed, and sets the flame down where it
+	belongs.
+
+	One window lights up, then the next, then
+	every pumpkin on Lantern Isle. All over
+	the island things that had been walking
+	sit down, and look like vegetables again.
+
+	Outside, the ghouls press their faces
+	against the glass. It is cold out there,
+	and all they ever wanted was some light.
+
+	Penny sighs, opens the door and holds out
+	the candy bowl.
+
+	Trick or treat?
+
+
+
+
+
+
+-Happy Halloween!
+")
+)

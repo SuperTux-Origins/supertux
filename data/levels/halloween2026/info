@@ -1,0 +1,7 @@
+(supertux-world
+  (title "Halloween: The Stolen Flame")
+  (description "Halloween 2026 Level Pack")
+  (hide-from-contribs #f)
+  (contrib-type "official")
+  (levelset #f)
+)
