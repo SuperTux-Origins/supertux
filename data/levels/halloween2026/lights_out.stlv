@@ -1,7 +1,7 @@
 (supertux-level
   (version 4)
   (name "Lights Out at the Graveyard")
-  (author "SuperTux Team")
+  (author "Claude Opus 5.6")
   (license "GPL 2+ / CC-BY-SA 4.0 International")
   (sectors
     (sector
@@ -65,7 +65,7 @@
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
           (x 0)
-          (y 610)
+          (y 614)
         )
         (decal
           (z-pos -55)
@@ -353,7 +353,7 @@ Touch a torch to light it again.")
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
           (x 4704)
-          (y 546)
+          (y 550)
         )
         (decal
           (z-pos -55)
@@ -642,8 +642,8 @@ Touch a torch to light it again.")
         (decal
           (z-pos -70)
           (sprite "images/decal/halloween/spookytree1.png")
-          (x 6400)
-          (y -52.8)
+          (x 6416)
+          (y -10)
         )
         (torch
           (sprite "images/objects/torch/torch2.sprite")
@@ -672,7 +672,7 @@ Touch a torch to light it again.")
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
           (x 8096)
-          (y 482)
+          (y 486)
         )
         (bouncingsnowball
           (sprite "images/creatures/fatbat/fatbat.sprite")
@@ -839,7 +839,7 @@ Touch a torch to light it again.")
           (z-pos -70)
           (sprite "images/decal/halloween/spookytree3.png")
           (x 9600)
-          (y 71.2)
+          (y 114)
         )
         (decal
           (z-pos -101)

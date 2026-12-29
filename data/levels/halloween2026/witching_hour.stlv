@@ -1,7 +1,7 @@
 (supertux-level
   (version 4)
   (name "The Witching Hour")
-  (author "SuperTux Team")
+  (author "Claude Opus 5.6")
   (license "GPL 2+ / CC-BY-SA 4.0 International")
   (sectors
     (sector
@@ -59,7 +59,7 @@
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
           (x 640)
-          (y 546)
+          (y 550)
         )
         (torch
           (sprite "images/objects/torch/torch2.sprite")
@@ -94,7 +94,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone2.png")
-          (x 1504)
+          (x 1600)
           (y 770)
         )
         (decal
@@ -111,7 +111,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone1.png")
-          (x 2176)
+          (x 2272)
           (y 802)
         )
         (decal
@@ -158,7 +158,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone2.png")
-          (x 5440)
+          (x 5536)
           (y 802)
         )
         (decal
@@ -185,7 +185,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone1.png")
-          (x 7040)
+          (x 7136)
           (y 802)
         )
         (decal
@@ -217,7 +217,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone2.png")
-          (x 8608)
+          (x 8704)
           (y 706)
         )
         (decal
@@ -234,7 +234,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone2.png")
-          (x 9184)
+          (x 9280)
           (y 802)
         )
         (decal
@@ -266,7 +266,7 @@ Hold ACTION to run!")
         (decal
           (z-pos -55)
           (sprite "images/decal/halloween/gravestone1.png")
-          (x 11264)
+          (x 11360)
           (y 802)
         )
         (decal
@@ -802,31 +802,31 @@ Hold ACTION to run!")
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
           (x 3008)
-          (y 546)
+          (y 550)
         )
         (decal
           (z-pos -70)
           (sprite "images/decal/halloween/spookytree2.png")
-          (x 6784)
-          (y -89.8)
+          (x 6768)
+          (y -47)
         )
         (decal
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
-          (x 9056)
-          (y 546)
+          (x 9080)
+          (y 550)
         )
         (decal
           (z-pos -70)
           (sprite "images/decal/halloween/spookytree1.png")
-          (x 11040)
-          (y -20.8)
+          (x 11056)
+          (y 22)
         )
         (decal
           (z-pos -70)
           (sprite "images/decal/halloween/spookytree3.png")
-          (x 3136)
-          (y 71.2)
+          (x 8192)
+          (y 18)
         )
         (scripttrigger
           (x 1408)

@@ -1,7 +1,7 @@
 (supertux-level
   (version 4)
   (name "The Candlewick Catacombs")
-  (author "SuperTux Team")
+  (author "Claude Opus 5.6")
   (license "GPL 2+ / CC-BY-SA 4.0 International")
   (sectors
     (sector
@@ -728,7 +728,7 @@ Cracked blocks will not hold you for long.")
           (z-pos -60)
           (sprite "images/decal/halloween/tree.png")
           (x 9184)
-          (y 834)
+          (y 838)
         )
         (candle
           (color 0.45 1 0.5)

@@ -1,7 +1,7 @@
 (supertux-level
   (version 4)
   (name "The Stolen Flame")
-  (author "SuperTux Team")
+  (author "Claude Opus 5.6")
   (license "CC-BY-SA 4.0 International")
   (sectors
     (sector
